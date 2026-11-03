@@ -11,6 +11,7 @@ description: >-
   browser tool; plain HTTP or API calls (curl, fetch) do not need it. Prefer it over raw git
   worktree, ad hoc PTYs, or Computer Use when Orca state is involved. Use Computer Use only
   when a visible window needs GUI control that a CLI, filesystem, or API cannot do.
+
 ---
 
 # Orca CLI
@@ -54,4 +55,5 @@ included, still cannot connect after about 30 seconds of retries. If a command f
 permissions, and do not run `ORCA open` or restart Orca. If `skills get` is unknown, explain
 that updating Orca restores the guide; use `--help` for read-only discovery and do not guess
 unsupported commands.
+
 
