@@ -1,0 +1,51 @@
+{
+  "collapse-filter": false,
+  "search": "file:-index file:-log path:-wiki",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "humil OR shame",
+      "color": {
+        "a": 1,
+        "rgb": 6422707
+      }
+    },
+    {
+      "query": "section:((fuck OR sex) brother)",
+      "color": {
+        "a": 1,
+        "rgb": 15533831
+      }
+    },
+    {
+      "query": "section:(straight sex)",
+      "color": {
+        "a": 1,
+        "rgb": 5431473
+      }
+    },
+    {
+      "query": "line:(cum ass) OR line:(load hole)",
+      "color": {
+        "a": 1,
+        "rgb": 16514816
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 0.295969199339986,
+  "collapse-forces": false,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.1975308658436845,
+  "close": false
+}

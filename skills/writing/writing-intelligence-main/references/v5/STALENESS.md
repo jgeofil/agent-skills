@@ -350,3 +350,27 @@ Coverage is reported the way every other measurement in this project is reported
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 16 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/ARGUMENT_GRAPH\|ARGUMENT_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/BITEMPORAL_STATE\|BITEMPORAL_STATE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CAPABILITY_SECURITY\|CAPABILITY_SECURITY]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONCEPT_REGISTRY\|CONCEPT_REGISTRY]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COUNTERFACTUAL_SIMULATION\|COUNTERFACTUAL_SIMULATION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/EXECUTABLE_MEANING\|EXECUTABLE_MEANING]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/JUDGMENT_TIER\|JUDGMENT_TIER]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MERGE_PROTOCOL\|MERGE_PROTOCOL]] |
+> | [[skills/writing/writing-intelligence-main/docs/MIGRATION_v4_to_v5\|MIGRATION_v4_to_v5]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_DIFF\|SEMANTIC_DIFF]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_SOURCE_MAPS\|SEMANTIC_SOURCE_MAPS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_VERSION_CONTROL\|SEMANTIC_VERSION_CONTROL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="27944e4d" -->

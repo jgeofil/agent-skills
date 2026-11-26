@@ -448,3 +448,24 @@ The true-negative set is the largest group on purpose. A diff engine that flags 
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 13 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTONOMOUS_EXECUTION\|AUTONOMOUS_EXECUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COMPILER_MODEL\|COMPILER_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONCEPT_REGISTRY\|CONCEPT_REGISTRY]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COUNTERFACTUAL_SIMULATION\|COUNTERFACTUAL_SIMULATION]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/JUDGMENT_TIER\|JUDGMENT_TIER]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MERGE_PROTOCOL\|MERGE_PROTOCOL]] |
+> | [[skills/writing/writing-intelligence-main/docs/MIGRATION_v4_to_v5\|MIGRATION_v4_to_v5]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_IR\|SEMANTIC_IR]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/STALENESS\|STALENESS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="6faf51d7" -->

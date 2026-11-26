@@ -1,0 +1,3847 @@
+/* ---------- shell ---------- */
+
+.skillmanager-view {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background-secondary);
+}
+
+.skillmanager-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 10px;
+  overflow-y: auto;
+  background: var(--background-primary);
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.skillmanager-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- keyboard focus ---------- */
+
+/* One ring for everything keyboard-reachable in the view: buttons, switches, and the rows and
+   cards made activatable in a11y.ts. Mouse clicks never show it (focus-visible only). */
+.skillmanager-view :is(button, [role="button"], [role="switch"], input, select):focus-visible,
+.skillmanager-modal :is(button, [role="button"], [role="switch"]):focus-visible {
+  outline: 2px solid var(--interactive-accent) !important;
+  outline-offset: 1px;
+  box-shadow: none !important;
+}
+
+.skillmanager-view .skillmanager-icon-btn:focus-visible,
+.skillmanager-view .skillmanager-crumb:focus-visible {
+  color: var(--text-normal);
+}
+
+/* ---------- sidebar ---------- */
+
+/* Grid so the icon, name, and install button share the first row and the version line sits
+   under the name without pushing them off-center. */
+.skillmanager-brand {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 1px;
+  padding: 4px 8px 14px;
+}
+
+.skillmanager-brand-icon {
+  display: flex;
+  color: var(--interactive-accent);
+}
+
+.skillmanager-brand-name {
+  font-size: var(--font-ui-medium);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skillmanager-brand-version {
+  grid-column: 2 / 4;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skillmanager-brand-version:hover {
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
+.skillmanager-brand-version.is-outdated {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+.skillmanager-brand-version.is-outdated:hover {
+  color: var(--text-accent-hover);
+}
+
+/* Overrides .skillmanager-icon-btn's forced-transparent background — this is the one icon button
+   meant to stand out (installing is the main way new content enters the library) rather than
+   blend in like the rest of the chrome. */
+.skillmanager-icon-btn.skillmanager-install-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-m);
+  background: var(--interactive-accent) !important;
+  color: var(--text-on-accent);
+}
+
+.skillmanager-icon-btn.skillmanager-install-btn:hover,
+.skillmanager-icon-btn.skillmanager-install-btn:focus-visible {
+  background: var(--interactive-accent-hover) !important;
+  color: var(--text-on-accent);
+}
+
+/* The small-caps group label: sidebar headings, the Workspaces picker's sections, and a workspace
+   page's sections. Each rule below adds only its layout. (The list view's column header repeats
+   it on its own: it's also a list row, whose later font-size would win here.) */
+.skillmanager-sidebar-heading,
+.skillmanager-picker-section,
+.skillmanager-items-section {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.skillmanager-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 8px 6px;
+  font-weight: 600;
+}
+
+.skillmanager-sidebar-heading-collapsible .skillmanager-sidebar-heading-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: grab;
+  /* Without this, Chromium can silently refuse to start a native drag on a text-containing,
+     non-selectable element — draggable="true" alone isn't always enough. */
+  -webkit-user-drag: element;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.skillmanager-sidebar-heading-collapsible .skillmanager-sidebar-heading-left:active {
+  cursor: grabbing;
+}
+
+.skillmanager-sidebar-heading-collapsible.is-drop-target {
+  outline: 2px dashed var(--interactive-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-s);
+}
+
+.skillmanager-chevron {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-chevron .svg-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.skillmanager-sidebar-heading-action {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.skillmanager-sidebar-empty {
+  padding: 2px 10px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.skillmanager-sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.skillmanager-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.skillmanager-nav-item:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-nav-item.is-off {
+  opacity: 0.68;
+}
+
+.skillmanager-nav-item.is-active {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.skillmanager-nav-item-accent {
+  border: 1px solid var(--interactive-accent);
+  color: var(--interactive-accent);
+}
+
+.skillmanager-nav-item-accent .skillmanager-nav-icon {
+  color: var(--interactive-accent);
+}
+
+.skillmanager-nav-item-accent:hover {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.skillmanager-nav-item-accent:hover .skillmanager-nav-icon {
+  color: var(--text-on-accent);
+}
+
+.skillmanager-nav-icon {
+  color: var(--interactive-accent);
+}
+
+.skillmanager-nav-item-accent:hover {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.skillmanager-nav-item-accent:hover .skillmanager-nav-icon {
+  color: var(--text-on-accent);
+}
+
+.skillmanager-nav-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.skillmanager-nav-icon .svg-icon,
+.skillmanager-nav-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.skillmanager-nav-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-nav-count {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+/* Attention badge (e.g. Insights Health count) — same size/weight as the other nav
+ * counts, just colored red so it reads as "needs a look" without standing out structurally. */
+.skillmanager-nav-count-danger {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-error);
+}
+
+/* Replaces the old numeric attention badge on the Dashboard row — a simple "needs a look"
+ * signal rather than a count to parse, since the number itself was never actionable from the
+ * sidebar. See getDashboardAttentionCount and dashboardDisregarded. */
+.skillmanager-nav-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-error);
+}
+
+.skillmanager-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------- content header + toolbar ---------- */
+
+.skillmanager-content-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px 0;
+}
+
+.skillmanager-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skillmanager-title {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: 500;
+}
+
+.skillmanager-subtitle {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* Wraps the subtitle together with an inline filter button (see MCP servers'
+   renderMcpToolFilterButton call) so the button sits on the description's own line, pushed to
+   the row's right edge via .skillmanager-sort-btn's own margin-left: auto, instead of crowding
+   the title row above it. */
+.skillmanager-subtitle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skillmanager-subtitle-link {
+  color: var(--text-accent);
+  cursor: pointer;
+}
+
+.skillmanager-subtitle-link:hover {
+  text-decoration: underline;
+}
+
+/* Workspace-scope banner (see LibraryView.renderWorkspaceBanner) — a one-time nudge shown only
+   while nothing's tracked beyond the vault yet, styled like a quiet info callout rather than a
+   warning (this isn't an error state, just a "you might want to know" note). */
+.skillmanager-workspace-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-primary);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.skillmanager-workspace-banner-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--text-muted);
+}
+
+.skillmanager-workspace-banner-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.skillmanager-workspace-banner-title {
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.skillmanager-workspace-banner-desc {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.skillmanager-workspace-banner-add {
+  padding: 5px 12px;
+  font-size: var(--font-ui-small);
+}
+
+.skillmanager-workspace-banner-close {
+  flex-shrink: 0;
+}
+
+/* Quiet header-row chip that replaces the banner once it's dismissed (or once a workspace
+   already exists) — see LibraryView.renderWorkspaceChip/openWorkspaceScopeMenu. Dashed border
+   when there's nothing beyond the vault yet (an invitation, not a fact), solid once there is. */
+.skillmanager-workspace-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.skillmanager-workspace-chip:hover {
+  color: var(--text-normal);
+  border-color: var(--text-faint);
+}
+
+.skillmanager-workspace-chip-icon {
+  display: flex;
+}
+
+.skillmanager-workspace-chip-icon .svg-icon,
+.skillmanager-workspace-chip-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Always-visible workspace count on the sidebar's "Workspaces" heading (see
+   renderProjectsSection) — the persistent signal that doesn't depend on the banner/chip above,
+   or on the section being expanded. */
+.skillmanager-sidebar-heading-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: calc(var(--font-ui-smaller) - 1px);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.skillmanager-count-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.skillmanager-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px 0;
+  flex-wrap: wrap;
+}
+
+/* Generic right-aligned cluster of toolbar buttons — pushed to the far right of
+   .skillmanager-toolbar's flex row via margin-left: auto. Reused for whatever action set is
+   contextually relevant (bulk sync on the unscoped "All" page, "Install into <tool>" on a
+   tool-filtered page, …), never more than one cluster shown at a time. */
+.skillmanager-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Shared control height for the toolbar row — the search field and the segmented filter need to
+   match exactly, not just look close, so both are pinned to this and use border-box sizing. */
+.skillmanager-search-wrap,
+.skillmanager-segmented {
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.skillmanager-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+}
+
+.skillmanager-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  pointer-events: none;
+  /* Obsidian's own icon styling otherwise wins this fight by specificity and leaves the icon at
+     zero opacity until something (hover/focus on a nearby element) happens to override it — same
+     class of problem .skillmanager-icon-btn already has to force its way past below. */
+  opacity: 1 !important;
+}
+
+.skillmanager-search-icon .svg-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 1 !important;
+}
+
+input.skillmanager-search {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding-left: 32px;
+  padding-right: 28px;
+  background: var(--code-background, var(--background-secondary));
+  border-radius: var(--radius-s);
+}
+
+.skillmanager-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.skillmanager-segmented {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-l);
+  background: var(--background-modifier-hover);
+}
+
+.skillmanager-segment {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.skillmanager-segment.is-active {
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Same treatment as the sort button — rests transparent, so the plain hover tint is already a
+   clear, visible step up. Excludes the active segment, which already has its own solid
+   background/shadow; layering a translucent hover tint on top of that would just look muddy. */
+.skillmanager-segment:not(.is-active):hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  line-height: 1;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.skillmanager-icon-btn:hover,
+.skillmanager-icon-btn:active {
+  color: var(--text-normal);
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.skillmanager-icon-btn .svg-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- tag chips ---------- */
+
+.skillmanager-tagbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 20px;
+}
+
+/* The library's own tagbar (renderTagBar) splits into three regions inside the shared
+   .skillmanager-tagbar row above (also reused, flat, by Discover's own type-filter bar — these
+   three classes are scoped to the library's structure only, so Discover's bar is untouched). */
+.skillmanager-tagbar-anchor {
+  flex-shrink: 0;
+}
+
+.skillmanager-tagbar-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  /* The active chip's outline (2px + 1px offset = 3px past its border box) would otherwise get
+     clipped top/bottom by this container's own overflow-y: hidden regardless of scroll position
+     — this padding gives it room. (Clipping at the left/right edges while actively scrolled to
+     one extreme is normal, expected scroll-container behavior, not a bug — every horizontally
+     scrolling chip row does this.) align-items: center on the parent row absorbs the slightly
+     taller box this adds, so nothing needs compensating. */
+  padding: 4px 3px;
+}
+
+.skillmanager-tagbar-scroll .skillmanager-chip {
+  flex-shrink: 0;
+}
+
+.skillmanager-tagbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* .skillmanager-sort-btn's own margin-left: auto (below) is for Discover's flat toolbar, which has
+   no wrapper to push against — inside this wrapper the scroll region's flex: 1 already does that
+   job, so the auto margin here would just be dead space. */
+.skillmanager-tagbar-controls .skillmanager-sort-btn {
+  margin-left: 0;
+}
+
+.skillmanager-sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* --background-modifier-hover is the variable actually meant for this — a translucent
+   highlight layer, reliably distinct in every theme. It was sitting on the resting state above
+   instead (leaving nothing distinct left for hover to shift to, since the fallback tried here
+   before — --background-modifier-border — is a subtle line color, not built to read as a fill,
+   so in practice it barely differed from the resting color). */
+.skillmanager-sort-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-sort-btn-icon,
+.skillmanager-sort-btn-chevron {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-sort-btn-icon .svg-icon,
+.skillmanager-sort-btn-chevron .svg-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.skillmanager-sort-btn-label {
+  white-space: nowrap;
+}
+
+/* Filter button plus, while any filter is active, an attached accent square holding the x —
+   one click clears everything without opening the menu, and reads as a dismiss action rather
+   than another dropdown. */
+.skillmanager-filter-group {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.skillmanager-filter-group .skillmanager-sort-btn {
+  border-radius: 0;
+}
+
+.skillmanager-filter-group .skillmanager-sort-btn.is-active {
+  color: var(--text-normal);
+}
+
+/* Scoped through the group and the button tag so it outranks Obsidian's own
+   button:not(.clickable-icon) background, which otherwise paints over the accent. Hover matches
+   the install button's accent recipe. */
+.skillmanager-filter-group button.skillmanager-filter-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  cursor: pointer;
+}
+
+.skillmanager-filter-group button.skillmanager-filter-clear:hover,
+.skillmanager-filter-group button.skillmanager-filter-clear:focus-visible {
+  background: var(--interactive-accent-hover);
+  color: var(--text-on-accent);
+}
+
+.skillmanager-filter-clear .svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Shared rest/hover recipe for plain secondary buttons embedded in the plugin's own view chrome
+   (as opposed to Obsidian's native modal dialogs) — same flat fill on hover as the sort button
+   and segmented filter, so no button in the view reads as "stroke highlights on hover" while its
+   neighbors "fill on hover". */
+.skillmanager-btn-neutral {
+  background: var(--background-primary);
+  color: var(--text-muted);
+  border: none;
+  box-shadow: none;
+}
+
+.skillmanager-btn-neutral:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* Demoted sibling of a "mod-cta" button — same shape, but stroked instead of filled, for when
+   another button in the same row has taken over as the primary/filled action (e.g. "Check for
+   updates" once "Update all" appears and becomes the more consequential action). */
+.skillmanager-btn-accent-stroke {
+  background: transparent;
+  color: var(--interactive-accent);
+  border: 1px solid var(--interactive-accent);
+  box-shadow: none;
+}
+
+.skillmanager-btn-accent-stroke:hover {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* Sits right after the sort button (also margin-left: auto) rather than pushing itself further
+   right independently — the sort button's own auto margin already did the work of clearing the
+   search field's space. */
+.skillmanager-discover-refresh-all-btn {
+  margin-left: 0;
+}
+
+.skillmanager-discover-refresh-all-btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.skillmanager-chip {
+  padding: 3px 10px;
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.skillmanager-chip.is-active {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+/* Scoped to the tagbar (the real library's tag filter row, and Discover's type filter row —
+   both use this same container) rather than .skillmanager-chip generally, since a display-only
+   chip elsewhere (a card's own tags, its project badges) isn't clickable and shouldn't look like
+   it might be. Resting grey stays the shared base rule's --background-modifier-hover — that's
+   already "used up" as the resting color, so hover needs the next tier up
+   (--background-modifier-active-hover, the variable Obsidian themes define specifically for
+   "hovering something that already has a hover-style background") rather than the same token,
+   which would be indistinguishable from rest. */
+.skillmanager-tagbar .skillmanager-chip:hover {
+  background: var(--background-modifier-active-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-chip-untagged {
+  border: 1px dashed var(--background-modifier-border);
+  background: transparent;
+}
+
+.skillmanager-tag-c0 { background: rgba(var(--color-blue-rgb), 0.15); color: var(--color-blue); }
+.skillmanager-tag-c1 { background: rgba(var(--color-green-rgb), 0.15); color: var(--color-green); }
+.skillmanager-tag-c2 { background: rgba(var(--color-purple-rgb), 0.15); color: var(--color-purple); }
+.skillmanager-tag-c3 { background: rgba(var(--color-pink-rgb), 0.15); color: var(--color-pink); }
+.skillmanager-tag-c4 { background: rgba(var(--color-red-rgb), 0.15); color: var(--color-red); }
+.skillmanager-tag-c5 { background: rgba(var(--color-orange-rgb), 0.15); color: var(--color-orange); }
+.skillmanager-tag-c6 { background: rgba(var(--color-cyan-rgb), 0.15); color: var(--color-cyan); }
+.skillmanager-tag-c7 { background: rgba(var(--color-yellow-rgb), 0.18); color: var(--color-yellow); }
+
+/* ---------- body: primary (grid or tree) plus an optional docked file panel ---------- */
+
+.skillmanager-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The grid shrinks to a fixed rail as soon as anything's selected, and stays exactly that width
+   for as long as the selection lasts — browsing a multi-file skill's file list, then opening one
+   of its files, never resizes or replaces it. The detail rail beside it is what changes with
+   depth (see .skillmanager-crumbs). The shrink itself animates (see the `transition` on
+   .skillmanager-items below) instead of snapping instantly, so docking/undocking and the rail's
+   fade-in read as one coordinated motion rather than two unrelated ones. */
+.skillmanager-items.is-docked {
+  flex: 0 0 400px;
+  border-right: 1px solid var(--background-modifier-border);
+  grid-template-columns: 1fr;
+}
+
+/* Forward (deeper into the library) slides in from the right; back retraces the same distance
+   from the left, so the two directions read as distinct instead of every swap looking identical
+   regardless of which way navigation is actually going. Timed to match the grid's own dock
+   transition below so both read as one motion. */
+@keyframes skillmanager-panel-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes skillmanager-panel-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skillmanager-panel-enter-forward {
+  animation: skillmanager-panel-in-forward 200ms ease-out;
+}
+
+.skillmanager-panel-enter-back {
+  animation: skillmanager-panel-in-back 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skillmanager-panel-enter-forward,
+  .skillmanager-panel-enter-back {
+    animation: none;
+  }
+}
+
+/* ---------- item grid ---------- */
+
+.skillmanager-items {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  align-content: start;
+  /* Animates the dock/undock width change itself (see .is-docked above) instead of snapping
+     instantly, timed to match the rail's own enter animation. Transitioning the whole `flex`
+     shorthand (not just flex-basis) matters here — grow and shrink also change between the
+     undocked (1 1 0%) and docked (0 0 400px) states, and leaving those un-transitioned means the
+     width still jumps the instant the class toggles instead of easing. */
+  transition: flex 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skillmanager-items {
+    transition: none;
+  }
+}
+
+/* Discover's "Source (grouped)" sort — full-width stacked sections instead of grid cells, each
+   section holding its own mini-grid of cards (see .skillmanager-discover-source-group-grid). */
+/* No gap between sections and no top padding on the scroll container — either one leaves a
+   transparent strip that a sticky header doesn't cover, so scrolling cards are briefly visible
+   sliding past above/between headers instead of being cleanly occluded. Sections butt flush
+   against each other; the header's own (opaque) padding is what supplies breathing room now. */
+.skillmanager-items.is-grouped {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 0;
+}
+
+/* Sticky within its own section only — position: sticky constrains to the containing block, so
+   each header un-sticks and scrolls away with its own cards right as the next section's header
+   reaches the top and takes over. No JS needed for the handoff, just plain stacked sticky boxes. */
+.skillmanager-discover-source-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--background-primary);
+  /* At fractional scroll offsets Chromium can round the sticky box a hair off `top: 0`, leaving a
+     hairline of the scrolling cards visible above the header even though it's flush in layout.
+     A box-shadow isn't subject to that rounding, so paint extra opaque background above the box
+     to cover the seam without affecting layout. 1px wasn't enough margin for the rounding error
+     it was meant to cover — the previous group's last row was still peeking through. */
+  box-shadow: 0 -4px 0 0 var(--background-primary);
+  cursor: pointer;
+}
+
+/* Bigger hit area than the bare 12px icon, and its own hover state, so it reads as a distinct
+   control from the rest of the header's click-to-scroll-to-top behavior. */
+.skillmanager-discover-source-group-header .skillmanager-chevron {
+  cursor: pointer;
+  padding: 4px;
+  margin: -4px;
+  border-radius: var(--radius-s);
+}
+
+.skillmanager-discover-source-group-header .skillmanager-chevron:hover {
+  background: var(--background-modifier-hover);
+}
+
+.skillmanager-discover-source-group-header .skillmanager-card-discover-repo {
+  flex: 1;
+  min-width: 0;
+}
+
+.skillmanager-discover-source-group-header .skillmanager-card-discover-repo img {
+  width: 20px;
+  height: 20px;
+}
+
+.skillmanager-discover-source-group-grid {
+  display: grid;
+  /* Same breakpoint as .skillmanager-items (Library, and Discover's own flat sort modes) — cards
+     should be the same width at the same viewport width regardless of which grid they're in. */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  /* Clears the next section header's `box-shadow: 0 -4px 0 0` (its own seam cover, above) — without
+     this, that opaque strip paints over the bottom few px of this grid's last row, clipping a
+     selected card's ring (.skillmanager-card.is-selected's box-shadow) right where it butts against
+     the following sticky header. */
+  padding-bottom: 6px;
+}
+
+/* Spans every grid column so a one-line message reads across the pane instead of wrapping
+   inside a single 280px card cell. */
+.skillmanager-empty {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* Spans the full grid width (not just one 280px cell) so an icon + heading + description block
+   reads as a centered page state rather than a stray card. */
+.skillmanager-empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 24px;
+}
+
+.skillmanager-empty-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--background-modifier-hover);
+  color: var(--text-faint);
+}
+
+.skillmanager-empty-state-icon .svg-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.skillmanager-empty-state-title {
+  margin: 0 0 6px;
+  font-size: var(--font-ui-medium);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.skillmanager-empty-state-desc {
+  margin: 0;
+  max-width: 520px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+
+/* Scoped to a direct child (not `button` generally) so it doesn't also catch the starter pill
+   buttons nested inside .skillmanager-discover-starters below — those manage their own spacing
+   via that container's gap. */
+.skillmanager-empty-state > button {
+  margin-top: 16px;
+}
+
+.skillmanager-empty-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* One-click "starter" repo suggestions on Discover's true empty state (see
+   STARTER_DISCOVER_SOURCES) — sized and styled like the "All tools" cards (.skillmanager-card)
+   rather than a plain chip, since each carries a name and a short description rather than a
+   single label. Set apart from the primary "Add your own repo" CTA above with generous top
+   margin. */
+.skillmanager-discover-starters-label {
+  margin: 36px 0 10px;
+  max-width: 320px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+
+/* Grid, not flex-wrap: flex-wrap rows each get justify-content'd independently, so a shorter
+   last row centers on its own and its cards land at different x offsets than the rows above.
+   A grid's column tracks are fixed for the whole container, so every card's left edge lines up
+   down each column no matter how the last row fills.
+   Hardcoded to 2 columns rather than repeat(auto-fit, ...): this container is a child of a
+   center-aligned flex parent (.skillmanager-empty-state), so it has no definite width to size
+   itself against, and auto-fit's column count is only well-defined against a definite container
+   width — against an intrinsic/shrink-to-fit width it resolves inconsistently per browser, which
+   is what let column edges drift between rows. */
+.skillmanager-discover-starters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 280px));
+  justify-content: center;
+  gap: 12px;
+  max-width: 600px;
+}
+
+/* Qualified as `.skillmanager-discover-starters button.skillmanager-discover-starter` (not just
+   `.skillmanager-discover-starter`) to out-specificity Obsidian core's own
+   `button:not(.clickable-icon)` rule (element + pseudo-class = one class-equivalent + one
+   element), which otherwise wins over a bare single-class selector and stamps its grey
+   `var(--interactive-normal)` fill straight through ours. .skillmanager-card's div-based cards
+   don't hit this since they were never <button> elements to begin with. */
+.skillmanager-discover-starters button.skillmanager-discover-starter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-primary);
+  box-shadow: none;
+  cursor: pointer;
+  text-align: left;
+  height: auto;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.skillmanager-discover-starters button.skillmanager-discover-starter:hover {
+  border-color: var(--interactive-accent);
+  background: var(--background-primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.skillmanager-discover-starter.is-loading {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.skillmanager-discover-starter-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.skillmanager-discover-starter-icon .svg-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.skillmanager-discover-starter-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.skillmanager-discover-starter-name {
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  color: var(--text-normal);
+  text-align: left;
+}
+
+.skillmanager-discover-starter-desc {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+  text-align: left;
+}
+
+.skillmanager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-primary);
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.skillmanager-card:hover {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.skillmanager-card.is-off {
+  opacity: 0.68;
+}
+
+.skillmanager-card.is-selected {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+.skillmanager-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* GitHub-sync status, not enabled/disabled (the toggle already owns that) — green once confirmed
+   current, orange once confirmed behind, and the same muted/dark tone for both "no sourceRepo"
+   and "has one but not checked this session," since neither is distinguishable from the other
+   without an explicit check (see syncStatusFor). */
+.skillmanager-card-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--background-modifier-border);
+}
+
+.skillmanager-card-dot.is-current {
+  background: var(--color-green);
+}
+
+.skillmanager-card-dot.is-stale {
+  background: var(--color-orange);
+}
+
+/* Same dot, reused on the "All tools" page's cards — lit when a tool's path is actually found on
+   disk, the same muted/dark default otherwise (see toolIsDetected). */
+.skillmanager-card-dot.is-detected {
+  background: var(--color-green);
+}
+
+.skillmanager-card-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* A name followed by its version (mod cards): the name only takes the room it needs, and the
+   version takes up the slack, so it sits right after the name and the pills stay at the right.
+   When room runs short the version gives way first, so the name is the last thing cut. */
+.skillmanager-card-name-fit {
+  flex: 0 1 auto;
+}
+
+/* Same text treatment as the footer meta (version, "Disabled") it moved up from. */
+.skillmanager-card-version {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+/* What this item is for — the tool, and the plugin it's bundled with if any (see
+   sourceLabel.ts's toolLabel) — sits right under the title, small and muted. Type lives up in
+   the head row instead (.skillmanager-card-type-sm, next to the name); where it's scoped (Global
+   vs. one project/vault) lives in the footer, next to the link icon that actually answers
+   "where's it linked" on click. */
+.skillmanager-card-tool {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: -4px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-card-tool span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-card-tool-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-card-tool-icon .svg-icon,
+.skillmanager-card-tool-icon svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* Per-instance link/unlink icon button — same slot and icon as the global card's "manage
+   project links" button, green while linked, red on hover to preview that a click unlinks. */
+.skillmanager-icon-btn.skillmanager-card-link-btn {
+  color: var(--color-green);
+}
+
+.skillmanager-icon-btn.skillmanager-card-link-btn.is-broken {
+  color: var(--color-red);
+}
+
+/* Any "check for updates" trigger (the card header shortcut, or the source row's button below)
+   spins its icon while the on-demand ls-remote check is in flight. */
+.is-syncing .svg-icon {
+  animation: skillmanager-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-syncing .svg-icon {
+    animation-duration: 2.4s;
+  }
+}
+
+@keyframes skillmanager-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skillmanager-icon-btn.skillmanager-card-link-btn:hover,
+.skillmanager-icon-btn.skillmanager-card-link-btn:focus-visible {
+  color: var(--color-red);
+}
+
+.skillmanager-card-star {
+  display: flex;
+  color: var(--color-yellow);
+}
+
+.skillmanager-card-star .svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.skillmanager-card-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+}
+
+.skillmanager-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.skillmanager-card-tags .skillmanager-chip {
+  cursor: default;
+  padding: 1px 7px;
+  font-size: calc(var(--font-ui-smaller) - 1px);
+  line-height: 1.5;
+}
+
+.skillmanager-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  /* Pins the footer to the card's bottom edge regardless of how much content sits above it —
+     matters because cards in the same grid row stretch to match their tallest sibling, and
+     without this a short card leaves the footer floating with dead space below it. */
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.skillmanager-card-source {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.skillmanager-card-source-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-card-source-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-card-source-icon .svg-icon,
+.skillmanager-card-source-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.skillmanager-card-type {
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+}
+
+/* Compact variant for the head row, next to the name — smaller than the standalone pill used
+   elsewhere (e.g. Discover's type filter), so it reads as a quiet tag on the title rather than
+   its own UI element. */
+.skillmanager-card-type-sm {
+  padding: 0 6px;
+  font-size: calc(var(--font-ui-smaller) - 1px);
+  line-height: 1.6;
+}
+
+.skillmanager-mcp-card-command {
+  -webkit-line-clamp: 1;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+/* The MCP preview's "Environment variables" panel (see renderMcpEnvRow): the shared properties
+   grid, with the value and its reveal toggle in one cell. Wider letter-spacing on the masked
+   placeholder keeps it reading as "a hidden value", not a typo. */
+.skillmanager-detail-prop-key.is-mono {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-mcp-env-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.skillmanager-mcp-env-value .is-masked {
+  letter-spacing: 2px;
+  color: var(--text-faint);
+}
+
+.skillmanager-mcp-reveal-btn {
+  flex-shrink: 0;
+}
+
+.skillmanager-card-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.skillmanager-icon-btn.is-present {
+  color: var(--color-green);
+}
+
+/* ---------- Discover card (a not-yet-installed catalog entry) ---------- */
+
+.skillmanager-card-discover-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.skillmanager-card-discover-repo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.skillmanager-card-discover-repo img {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-s);
+  flex-shrink: 0;
+}
+
+.skillmanager-card-discover-repo-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Nested inside .skillmanager-card-discover-repo, right after the owner/repo name, so the star
+   count reads as "belonging to" that repo rather than floating as its own unrelated footer item. */
+.skillmanager-card-discover-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  color: var(--color-yellow);
+}
+
+.skillmanager-card-discover-stars .svg-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- Discover rail (renderDiscoverRail) — deliberately reuses the real detail rail's
+   classes/typography so it reads as "the same kind of thing," but a left accent stripe plus the
+   accent-colored pill below keep it visibly distinct from a real installed item's preview. */
+.skillmanager-discover-pill {
+  background: rgba(var(--color-purple-rgb), 0.16) !important;
+  color: var(--interactive-accent) !important;
+}
+
+/* ---------- toggle switch ---------- */
+
+/* Obsidian's own .checkbox-container draws the track and thumb, so the switch follows the
+   theme's accent and toggle variables. Only the small sidebar variant resizes it. */
+.skillmanager-switch {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.skillmanager-switch-sm {
+  --toggle-width: 28px;
+  --toggle-thumb-width: 12px;
+  --toggle-thumb-height: 12px;
+}
+
+/* In the grid every card carries a switch, and most are on. Resting switches recede so names
+   lead; the card's hover, focus or selection brings its switch back to full strength. */
+.skillmanager-card .skillmanager-switch.is-enabled {
+  opacity: 0.55;
+  transition: opacity 120ms ease;
+}
+
+.skillmanager-card:hover .skillmanager-switch,
+.skillmanager-card:focus-within .skillmanager-switch,
+.skillmanager-card.is-selected .skillmanager-switch {
+  opacity: 1;
+}
+
+/* Tool cards' hide/show eye sits where the switch used to: pinned right, faint until the card is
+   engaged, and always visible once hidden so the state reads at a glance. */
+.skillmanager-tool-visibility-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  opacity: 0.55;
+  transition: opacity 120ms ease;
+}
+
+.skillmanager-card:hover .skillmanager-tool-visibility-btn,
+.skillmanager-card:focus-within .skillmanager-tool-visibility-btn,
+.skillmanager-card.is-selected .skillmanager-tool-visibility-btn,
+.skillmanager-tool-visibility-btn[aria-pressed="true"] {
+  opacity: 1;
+}
+
+/* ---------- detail panel (inline, docked beside the grid) ---------- */
+
+.skillmanager-detail {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 18px 24px 32px;
+}
+
+/* Persistent breadcrumb trail at the top of the rail — Library is always one click away, and
+   the skill segment becomes clickable (back to its file list) only once a file from a tree is
+   open. Plain text, no button chrome, so it reads as a location trail rather than another row
+   of controls; the leading icon is the only affordance, a plain "step up one level". */
+.skillmanager-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  min-width: 0;
+}
+
+.skillmanager-crumb {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  font-size: var(--font-ui-smaller);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-crumb:hover,
+.skillmanager-crumb:active {
+  color: var(--text-normal);
+  text-decoration: underline;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.skillmanager-crumb.is-current {
+  color: var(--text-normal);
+  font-weight: 600;
+  cursor: default;
+}
+
+.skillmanager-crumb.is-current:hover {
+  text-decoration: none;
+}
+
+.skillmanager-crumb-sep {
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+/* Header block above the file body: title row, tool line, description, callouts, properties. */
+.skillmanager-detail-head {
+  margin-bottom: 24px;
+}
+
+.skillmanager-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.skillmanager-detail-head .skillmanager-detail-header {
+  margin-bottom: 0;
+}
+
+.skillmanager-detail-title {
+  margin: 0;
+  font-size: 1.55em;
+  line-height: 1.2;
+  font-weight: 500;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-detail-type-pill,
+.skillmanager-detail-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.skillmanager-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+/* Which tool sees this (Claude Code · plugin · Global), plain text under the title. */
+.skillmanager-detail-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.skillmanager-detail-tool-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-detail-tool-icon .svg-icon,
+.skillmanager-detail-tool-icon svg,
+.skillmanager-detail-tool-icon img {
+  width: 14px;
+  height: 14px;
+}
+
+.skillmanager-detail-desc {
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+
+.skillmanager-detail-path-target {
+  color: var(--text-accent);
+}
+
+/* Tag chips at the top of the band's left column — each with its own remove button, plus a
+   "+ tag" affordance that swaps itself for an inline input while adding. */
+.skillmanager-detail-tags-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skillmanager-tag-chip {
+  box-sizing: border-box;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--background-secondary);
+  border: 1px solid var(--text-faint);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0 6px 0 10px;
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-tag-chip-remove {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 0 3px;
+  line-height: 1;
+  font-size: 1.1em;
+}
+
+.skillmanager-tag-chip-remove:hover {
+  color: var(--text-normal);
+}
+
+.skillmanager-tag-add-btn {
+  box-sizing: border-box;
+  height: 22px;
+  border: 1px dashed var(--text-faint) !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.skillmanager-tag-add-btn:hover {
+  color: var(--text-normal);
+  border-color: var(--text-muted) !important;
+}
+
+/* Obsidian's own text-input styling otherwise wins on height (a fixed --input-height taller than
+   this pill-sized chip row) — box-sizing + an explicit height matching .skillmanager-tag-add-btn's
+   is what actually keeps the "+ tag" button and the input it swaps for the same size. */
+input.skillmanager-tag-add-input {
+  box-sizing: border-box;
+  width: 110px;
+  height: 22px;
+  background: var(--code-background, var(--background-secondary));
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: var(--font-ui-smaller);
+}
+
+/* ---- callout stats: big numbers in one row, divided by hairlines ---- */
+
+.skillmanager-detail-callouts {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 10px;
+  margin-top: 18px;
+}
+
+.skillmanager-detail-callout {
+  padding: 0 18px;
+  border-left: 1px solid var(--background-modifier-border);
+}
+
+.skillmanager-detail-callout:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.skillmanager-detail-callout-value {
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+  white-space: nowrap;
+}
+
+.skillmanager-detail-callout-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.skillmanager-detail-info {
+  display: inline-flex;
+  color: var(--text-faint);
+  cursor: help;
+}
+
+.skillmanager-detail-info svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* Detail rail usage heatmap: weeks as columns, Mon to Sun as rows, spanning the rail's width. */
+.skillmanager-heatmap {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.skillmanager-heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-border);
+}
+
+/* Empty days match the properties panel below (its dark-theme override included). */
+.skillmanager-heatmap-cell.is-level-0 {
+  background: var(--background-secondary);
+}
+
+.theme-dark .skillmanager-heatmap-cell.is-level-0 {
+  background: color-mix(in srgb, var(--background-primary) 55%, black);
+}
+
+.skillmanager-heatmap-cell.is-future {
+  background: transparent;
+}
+
+.skillmanager-heatmap-cell.is-level-1 {
+  background: color-mix(in srgb, var(--interactive-accent) 30%, var(--background-modifier-border));
+}
+
+.skillmanager-heatmap-cell.is-level-2 {
+  background: color-mix(in srgb, var(--interactive-accent) 55%, var(--background-modifier-border));
+}
+
+.skillmanager-heatmap-cell.is-level-3 {
+  background: color-mix(in srgb, var(--interactive-accent) 78%, var(--background-modifier-border));
+}
+
+.skillmanager-heatmap-cell.is-level-4 {
+  background: var(--interactive-accent);
+}
+
+/* Less-to-more key at the right end of the callout row, on the labels' line. */
+.skillmanager-heatmap-legend {
+  display: flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.skillmanager-heatmap-legend .skillmanager-heatmap-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.skillmanager-heatmap-legend span:first-child {
+  margin-right: 3px;
+}
+
+.skillmanager-heatmap-legend span:last-child {
+  margin-left: 3px;
+}
+
+/* Weekly bars, used by the Insights Usage page's Activity chart. */
+.skillmanager-detail-usage-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 28px;
+  max-width: 320px;
+  margin-top: 12px;
+}
+
+.skillmanager-detail-usage-bar {
+  flex: 1;
+  max-width: 10px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-border);
+}
+
+.skillmanager-detail-usage-bar.is-used {
+  background: var(--interactive-accent);
+}
+
+/* ---- properties panel: tinted key/value table, source footer ---- */
+
+.skillmanager-detail-props-panel {
+  margin-top: 20px;
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  overflow: hidden;
+}
+
+/* Secondary reads as lighter grey on dark themes, so go deeper than the page instead. */
+.theme-dark .skillmanager-detail-props-panel {
+  background: color-mix(in srgb, var(--background-primary) 55%, black);
+}
+
+.skillmanager-detail-props {
+  display: grid;
+  grid-template-columns: minmax(110px, max-content) minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 12px 16px;
+  font-size: var(--font-ui-small);
+}
+
+.skillmanager-detail-prop-key {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-faint);
+}
+
+.skillmanager-detail-prop-value {
+  min-width: 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.skillmanager-detail-prop-value.is-mono {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-detail-props-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.skillmanager-detail-props-source-repo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: var(--font-ui-small);
+}
+
+/* Integrity issues, listed under the path in the band's left column. */
+.skillmanager-detail-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 6px 0;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-warning);
+}
+
+.skillmanager-detail-head .skillmanager-detail-issues {
+  margin: 14px 0 0;
+}
+
+.skillmanager-detail-issue {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.skillmanager-detail-issue-icon {
+  display: inline-flex;
+  padding-top: 2px;
+}
+
+.skillmanager-detail-issue-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Inline variant: a full-width row under the tool line, used whenever no file is open to give
+   source status a properties panel (browsing a tree, or mid-review). */
+.skillmanager-detail-source-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.skillmanager-detail-source-inline .skillmanager-detail-source-repo {
+  flex: 1;
+  min-width: 0;
+}
+
+.skillmanager-detail-source-inline .skillmanager-detail-source-actions {
+  flex-shrink: 0;
+}
+
+.skillmanager-detail-source-repo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.skillmanager-detail-source-avatar {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-s);
+  flex-shrink: 0;
+}
+
+/* The link itself carries the truncation now — the row is a flex container, not a single text
+   node, so overflow/ellipsis has to live on the one child that's actually allowed to shrink. */
+.skillmanager-detail-source-repo a {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+
+.skillmanager-detail-source-repo a:hover {
+  color: var(--text-normal);
+  text-decoration: underline;
+}
+
+/* Check for updates (accent) + Restore installed as real buttons, so they don't read as more
+   text; they wrap to a second line only if the rail's too narrow to fit both. */
+.skillmanager-detail-source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.skillmanager-detail-source-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-normal);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.skillmanager-detail-source-btn:first-child {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.skillmanager-detail-source-btn:first-child:hover {
+  background: var(--interactive-accent-hover);
+}
+
+.skillmanager-detail-source-btn-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-detail-source-btn-icon .svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.skillmanager-detail-body {
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 16px;
+}
+
+/* The tinted properties panel already closes off the header, so no divider after it. */
+.skillmanager-detail-head + .skillmanager-detail-body {
+  border-top: none;
+  padding-top: 0;
+}
+
+.skillmanager-review-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.skillmanager-review-status .skillmanager-modal-actions {
+  flex-shrink: 0;
+}
+
+/* The body renders through the same markdown-preview-view/-sizer classes Obsidian's own
+   reading view uses, so the active theme's note styling (headings, code fences, callouts,
+   tables) applies verbatim. These overrides neutralize the full-pane sizing (height, scroll,
+   outer margins) that doesn't make sense once that view is embedded inside our own
+   scrollable, already-padded panel, and drop the readable-line-width cap so content spans
+   the full width of this (usually much narrower than a real pane) panel instead of wrapping
+   early. */
+.skillmanager-detail-body .skillmanager-markdown-preview.markdown-preview-view {
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  contain: none;
+}
+
+/* Code blocks match the properties panel's deeper tint on dark themes (see
+   .skillmanager-detail-props-panel); light themes keep the theme's own code background. */
+.theme-dark .skillmanager-detail-body .skillmanager-markdown-preview pre {
+  --code-background: color-mix(in srgb, var(--background-primary) 55%, black);
+  background: var(--code-background);
+}
+
+.skillmanager-detail-body .skillmanager-markdown-preview .markdown-preview-sizer {
+  max-width: none;
+  margin: 0;
+  width: auto;
+  padding-bottom: 0;
+}
+
+/* Some themes hardcode a blue heading color instead of deriving it from the vault's accent
+   setting. Force headings in this embedded preview to track --interactive-accent so they match
+   the rest of the plugin's UI (and the user's chosen accent) rather than a theme's fixed blue. */
+.skillmanager-detail-body .skillmanager-markdown-preview h1,
+.skillmanager-detail-body .skillmanager-markdown-preview h2,
+.skillmanager-detail-body .skillmanager-markdown-preview h3,
+.skillmanager-detail-body .skillmanager-markdown-preview h4,
+.skillmanager-detail-body .skillmanager-markdown-preview h5,
+.skillmanager-detail-body .skillmanager-markdown-preview h6 {
+  color: var(--interactive-accent);
+}
+
+
+.skillmanager-detail-save-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ---------- file tree (docked panel for a multi-file skill) ---------- */
+
+.skillmanager-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.skillmanager-tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 8px 5px calc(8px + var(--skillmanager-tree-depth, 0) * 16px);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.skillmanager-tree-item:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-tree-item.is-dir {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+/* Which file is currently open beside the tree — otherwise nothing distinguishes it once the
+   tree is docked next to an open file. */
+.skillmanager-tree-item.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.skillmanager-tree-item.is-active:hover {
+  background: var(--interactive-accent-hover);
+  color: var(--text-on-accent);
+}
+
+.skillmanager-tree-chevron,
+.skillmanager-tree-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-tree-chevron {
+  width: 12px;
+}
+
+.skillmanager-tree-chevron .svg-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.skillmanager-tree-icon .svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.skillmanager-tree-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-tree-hint {
+  margin-top: 10px;
+  padding: 0 8px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  font-style: italic;
+}
+
+/* ---------- modals ---------- */
+
+.skillmanager-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skillmanager-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.skillmanager-modal-meta {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.skillmanager-modal-meta.skillmanager-modal-meta-error {
+  color: var(--text-error);
+}
+
+.skillmanager-modal-body {
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.skillmanager-file-input-hidden {
+  display: none;
+}
+
+.skillmanager-tool-logo-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.skillmanager-tool-logo-preview svg {
+  width: 100%;
+  height: 100%;
+  color: var(--text-muted);
+}
+
+.skillmanager-tool-logo-textarea textarea {
+  width: 100%;
+  min-height: 70px;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Obsidian's own source-mode editor has no box around it — it's just text sitting directly
+   on the note background, set in the note font (not monospace) at the note's own size and
+   line-height. We match that instead of leaving this looking like a plain form field. */
+.skillmanager-edit-wrap {
+  min-height: 40vh;
+}
+
+.skillmanager-edit-textarea {
+  display: block;
+  width: 100%;
+  min-height: 40vh;
+  padding: 0;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  resize: none;
+  overflow: hidden;
+  font-family: var(--font-text, var(--font-interface));
+  font-size: var(--font-text-size, 1em);
+  line-height: var(--line-height-normal, 1.5);
+  color: var(--text-normal);
+  caret-color: var(--text-accent);
+}
+
+.skillmanager-edit-textarea:focus,
+.skillmanager-edit-textarea:focus-visible {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.skillmanager-collection-picker {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.skillmanager-modal .skillmanager-search-wrap {
+  margin-bottom: 8px;
+}
+
+.skillmanager-collection-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+/* Workspaces picker: the "Kept in" and "Linked into" groups, and the source row, which is
+   stated rather than offered (a lock in the checkbox's place). */
+.skillmanager-picker-section {
+  margin-top: var(--size-4-3);
+  font-weight: var(--font-semibold);
+}
+
+.skillmanager-collection-picker-row.is-source {
+  color: var(--text-muted);
+}
+
+.skillmanager-picker-path {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  overflow-wrap: anywhere;
+}
+
+.skillmanager-picker-lock {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-picker-lock input {
+  visibility: hidden;
+}
+
+.skillmanager-picker-lock-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+}
+
+.skillmanager-picker-lock-icon .svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.skillmanager-path-status {
+  margin-left: 8px;
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.skillmanager-path-status.is-found {
+  color: var(--color-green);
+}
+
+.skillmanager-path-status.is-missing {
+  color: var(--text-faint);
+}
+
+/* ---------- diff (update review) ---------- */
+/* Ported from the sibling plugin Terminus's src/diff/renderDiff.ts styling — same gutter layout,
+   renamed to the skillmanager- prefix and switched to this plugin's own --color-green/--color-red
+   theme variables instead of introducing a new pair. */
+
+/* No inner scroll: the rail scrolls, so the tabs and dock around the diff can stay pinned. */
+.skillmanager-diff-gutter-body {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-diff-body-wrapper {
+  position: relative;
+}
+
+.skillmanager-diff-line {
+  display: flex;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.skillmanager-diff-gutter-num {
+  flex: 0 0 auto;
+  min-width: 2.5em;
+  text-align: right;
+  padding-right: 8px;
+  color: var(--text-faint);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.skillmanager-diff-marker {
+  flex: 0 0 auto;
+  width: 1em;
+  text-align: center;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.skillmanager-diff-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.skillmanager-diff-line-add {
+  background-color: rgba(var(--color-green-rgb), 0.06);
+}
+
+.skillmanager-diff-line-remove {
+  background-color: rgba(var(--color-red-rgb), 0.1);
+}
+
+.skillmanager-diff-add {
+  background-color: rgba(var(--color-green-rgb), 0.35);
+  border-radius: var(--radius-s);
+}
+
+.skillmanager-diff-remove {
+  background-color: rgba(var(--color-red-rgb), 0.45);
+  text-decoration: line-through;
+  border-radius: var(--radius-s);
+}
+
+.skillmanager-diff-stat-add {
+  color: var(--color-green);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-diff-stat-remove {
+  color: var(--color-red);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Version diff (see LibraryView.renderHistoryDiff): file tabs pinned to the top of the rail and a
+   dock pinned to the bottom, so switching files, stepping through changes and Restore never
+   scroll away. Negative margins bleed both to the rail's edges (.skillmanager-detail pads
+   18px 24px 32px) so the diff can't show beside or past them while it scrolls underneath. */
+.skillmanager-vtabs {
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 12px -24px 0;
+  padding: 8px 24px 0;
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.skillmanager-vtabs-scroll {
+  display: flex;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.skillmanager-vtabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Edge fades only where tabs are hidden past that edge (toggled from scroll position). */
+.skillmanager-vtabs.has-more-left .skillmanager-vtabs-scroll {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px);
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+
+.skillmanager-vtabs.has-more-right .skillmanager-vtabs-scroll {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 32px);
+  mask-image: linear-gradient(to left, transparent, #000 32px);
+}
+
+.skillmanager-vtabs.has-more-left.has-more-right .skillmanager-vtabs-scroll {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+
+.skillmanager-vtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: auto;
+  padding: 6px 10px 7px;
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.skillmanager-vtab:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-vtab.is-active {
+  border-bottom-color: var(--interactive-accent);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+}
+
+.skillmanager-vtab-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.skillmanager-vtab-dot.is-added {
+  background: var(--color-green);
+}
+
+.skillmanager-vtab-dot.is-removed {
+  background: var(--color-red);
+}
+
+.skillmanager-vtab-dot.is-modified {
+  background: var(--color-orange);
+}
+
+.skillmanager-vtab-stats {
+  display: inline-flex;
+  gap: 4px;
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.skillmanager-vtabs-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: auto;
+  margin-bottom: 4px;
+  padding: 4px 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.skillmanager-vtabs-all:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-vdiff-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 10px 0 8px;
+}
+
+.skillmanager-vdiff-path-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.skillmanager-vdock {
+  position: sticky;
+  bottom: -32px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px -24px -32px;
+  padding: 10px 24px 42px;
+  background: var(--background-primary);
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.skillmanager-vdock:focus {
+  outline: none;
+}
+
+.skillmanager-vdock-stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.skillmanager-vdiff-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.skillmanager-vdiff-btn-icon {
+  display: flex;
+  color: var(--text-muted);
+}
+
+.skillmanager-vdiff-btn-icon .svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.skillmanager-vdiff-counter {
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.skillmanager-vdiff-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* The change J/K last landed on: its line numbers take the accent, so the eye finds it after
+   the scroll without another block of color on top of the diff's own red/green. */
+.skillmanager-diff-line.is-focused-change .skillmanager-diff-gutter-num {
+  color: var(--interactive-accent);
+  font-weight: 600;
+}
+
+.skillmanager-diff-fold {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 2px 0;
+  padding: 3px 8px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  box-shadow: none;
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-smaller);
+  text-align: left;
+  cursor: pointer;
+}
+
+.skillmanager-diff-fold:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* Version history list (see LibraryView.renderHistory), same row feel as the file tree. */
+.skillmanager-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.skillmanager-history-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.skillmanager-history-row:hover,
+.skillmanager-history-row:focus-visible {
+  background: var(--background-modifier-hover);
+}
+
+.skillmanager-history-icon {
+  display: flex;
+  flex-shrink: 0;
+  padding-top: 2px;
+  color: var(--text-muted);
+}
+
+.skillmanager-history-icon .svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.skillmanager-history-text {
+  min-width: 0;
+}
+
+.skillmanager-history-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+}
+
+.skillmanager-history-meta {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.skillmanager-diff-companion-badge {
+  flex: 0 0 auto;
+  font-size: var(--font-ui-smaller);
+  padding: 1px 6px;
+  border-radius: var(--radius-s);
+}
+
+.skillmanager-diff-companion-badge.is-added {
+  background: rgba(var(--color-green-rgb), 0.15);
+  color: var(--color-green);
+}
+
+.skillmanager-diff-companion-badge.is-removed {
+  background: rgba(var(--color-red-rgb), 0.15);
+  color: var(--color-red);
+}
+
+.skillmanager-diff-companion-badge.is-modified {
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+/* Cancel/Update/Restore row at the bottom of an inline diff review — pushed down from the
+   companion list (or the diff itself, when there are no companions) and right-aligned so the
+   primary action lands under the reader's eye after scanning down the diff, not floating at the
+   left edge. */
+/* ---------- source / install ----------
+   Source status (repo + Check for updates/Restore installed) lives in the detail header; see
+   .skillmanager-detail-props-source and .skillmanager-detail-source* above. */
+
+/* ---------- "All agents" tools page ---------- */
+
+.skillmanager-tool-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.skillmanager-tool-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.skillmanager-tool-stat-value {
+  font-size: var(--font-ui-medium);
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.skillmanager-tool-stat-label {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.skillmanager-tool-card-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.skillmanager-tool-card-icon .svg-icon,
+.skillmanager-tool-card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.skillmanager-tool-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.skillmanager-tool-actions .skillmanager-sort-btn {
+  margin-left: 0;
+}
+
+.skillmanager-add-tool-btn {
+  margin-left: 0;
+}
+
+.skillmanager-toolpath-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.skillmanager-toolpath-label {
+  flex-shrink: 0;
+  width: 90px;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.skillmanager-toolpath-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.skillmanager-toolpath-row .skillmanager-path-status {
+  flex-shrink: 0;
+}
+
+/* Extra rule path rows (see renderRuleAdditionalPaths) reuse .skillmanager-toolpath-row, plus a
+   "Single file" checkbox between the input and its found/not-found status. */
+.skillmanager-toolpath-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.skillmanager-toolpath-checkbox input[type="checkbox"] {
+  margin: 0;
+}
+
+.skillmanager-toolpath-add-btn {
+  border: 1px dashed var(--text-faint) !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text-muted);
+  border-radius: var(--radius-m);
+  padding: 2px 10px;
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.skillmanager-toolpath-add-btn:hover {
+  color: var(--text-normal);
+  border-color: var(--text-muted) !important;
+}
+
+/* ---------- Dashboard: context cost, ranked, plus prune/overlap flags ---------- */
+
+/* Overrides .skillmanager-body's grid+rail flex row — the dashboard is a single scrollable column
+   of stacked sections, not an item grid beside a docked detail rail. */
+.skillmanager-dash-body {
+  flex-direction: column;
+  overflow-y: auto;
+  gap: 36px;
+  padding: 4px 24px 24px;
+}
+
+.skillmanager-dash-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* One spacing rhythm for every Insights section: title, 4px, description line(s) 2px apart,
+   16px, then the section's content. Sections themselves sit 36px apart (.skillmanager-dash-body). */
+.skillmanager-insights-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.skillmanager-insights-block > .skillmanager-subtitle {
+  margin: 4px 0 0;
+}
+
+.skillmanager-insights-block > .skillmanager-subtitle + .skillmanager-subtitle {
+  margin-top: 2px;
+}
+
+.skillmanager-insights-block > :not(.skillmanager-subtitle):not(.skillmanager-dash-section-head):not(.skillmanager-dash-toggle):not(.skillmanager-dash-disregarded) {
+  margin-top: 16px;
+}
+
+.skillmanager-dash-section-title {
+  font-size: var(--font-ui-medium);
+  font-weight: 500;
+  color: var(--text-normal);
+}
+
+.skillmanager-dash-section-right {
+  flex-shrink: 0;
+}
+
+.skillmanager-dash-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 4px;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.skillmanager-dash-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.skillmanager-dash-row-info {
+  flex-shrink: 0;
+  width: 220px;
+  min-width: 0;
+}
+
+.skillmanager-dash-row-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-dash-row-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.skillmanager-dash-row-icon .svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.skillmanager-dash-row-meta {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.skillmanager-dash-bar-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--background-modifier-border);
+  overflow: hidden;
+}
+
+.skillmanager-dash-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--interactive-accent);
+}
+
+.skillmanager-dash-row-cost {
+  flex-shrink: 0;
+  width: 80px;
+  text-align: right;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.skillmanager-dash-action-btn {
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.skillmanager-dash-action-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* ---- Dashboard header: title + description on the left, stat cluster on the right ---- */
+
+.skillmanager-dash-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.skillmanager-dash-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.skillmanager-dash-header-stats {
+  display: flex;
+  gap: 28px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.skillmanager-dash-stat-label {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.skillmanager-dash-stat-info {
+  display: inline-flex;
+  cursor: help;
+}
+
+.skillmanager-dash-stat-info svg {
+  width: 11px;
+  height: 11px;
+}
+
+.skillmanager-dash-stat-value {
+  font-size: var(--font-ui-larger);
+  font-weight: 500;
+  color: var(--text-normal);
+}
+
+.skillmanager-dash-stat-danger {
+  color: var(--text-error);
+}
+
+.skillmanager-dash-stat-accent {
+  color: var(--interactive-accent);
+}
+
+.skillmanager-dash-divider {
+  margin: 16px 0 24px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ---- Source size by tool: clickable cards, a type legend, spans full width, scrolls if crowded ---- */
+
+.skillmanager-dash-legend {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+
+.skillmanager-dash-type-filter {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.skillmanager-dash-type-pill {
+  padding: 3px 9px;
+  border-radius: var(--radius-l);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.skillmanager-dash-type-pill:hover {
+  color: var(--text-normal);
+}
+
+.skillmanager-dash-type-pill.is-active {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.skillmanager-dash-legend-entry {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.skillmanager-dash-legend-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-s);
+}
+
+.skillmanager-dash-tiles {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  /* Without this, a flex item with non-visible overflow gets an automatic min-height of 0
+     instead of its content size, so the parent column's default shrinking collapses this row
+     down to almost nothing instead of scrolling the page. Keeps its full content height and lets
+     .skillmanager-dash-body's own overflow-y handle the page-level scroll instead. */
+  flex-shrink: 0;
+}
+
+.skillmanager-dash-tile {
+  /* Grows to fill the full row when there's room; never shrinks below its basis, so once tiles
+     stop fitting the row scrolls instead of squeezing them. */
+  flex: 1 1 160px;
+  flex-shrink: 0;
+  padding: 12px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+}
+
+.skillmanager-dash-tile.is-active {
+  border-color: var(--interactive-accent);
+}
+
+.skillmanager-dash-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.skillmanager-dash-tile-name {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.skillmanager-dash-tile-value {
+  font-size: var(--font-ui-large);
+  font-weight: 500;
+  color: var(--text-normal);
+  margin: 2px 0 8px;
+}
+
+.skillmanager-dash-tile-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin: -2px 0 8px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-dash-tile-dot {
+  display: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.skillmanager-dash-tile.is-active .skillmanager-dash-tile-dot {
+  display: block;
+}
+
+.skillmanager-dash-tile-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--background-modifier-border);
+  overflow: hidden;
+}
+
+.skillmanager-dash-stack-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* ---- Ranked: card rows, collapsed to a handful by default ---- */
+
+.skillmanager-dash-ranked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skillmanager-dash-ranked-list .skillmanager-dash-row {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 10px 12px;
+}
+
+/* Bar-chart lists (Ranked by cost, Top Skills & Agents): one divided list instead of separate
+   cards, so every bar starts on the same baseline and lengths compare at a glance. */
+.skillmanager-dash-bar-list {
+  gap: 0;
+}
+
+.skillmanager-dash-ranked-list.skillmanager-dash-bar-list .skillmanager-dash-row {
+  border: none;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  padding: 9px 8px;
+}
+
+.skillmanager-dash-bar-list .skillmanager-dash-row:last-child {
+  border-bottom: none;
+}
+
+.skillmanager-dash-bar-list .skillmanager-dash-bar-track {
+  height: 10px;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.skillmanager-dash-bar-list .skillmanager-dash-bar-fill {
+  border-radius: 2px;
+}
+
+.skillmanager-dash-bar-list .skillmanager-dash-row-cost {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 136px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.skillmanager-dash-row-pct {
+  width: 32px;
+  color: var(--text-faint);
+}
+
+.skillmanager-insight-summary {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-insight-section .skillmanager-dash-section-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skillmanager-insight-box {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-primary);
+  overflow: hidden;
+}
+
+.skillmanager-insight-row + .skillmanager-insight-row {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.skillmanager-insight-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.skillmanager-insight-line:hover {
+  background: var(--background-modifier-hover);
+}
+
+.skillmanager-insight-row.is-static .skillmanager-insight-line {
+  cursor: default;
+}
+
+.skillmanager-insight-row.is-static .skillmanager-insight-line:hover {
+  background: transparent;
+}
+
+.skillmanager-insight-row.is-dimmed .skillmanager-insight-info {
+  opacity: 0.6;
+}
+
+.skillmanager-insight-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.skillmanager-insight-name {
+  min-width: 0;
+  font-weight: 500;
+}
+
+.skillmanager-insight-name > span:not(.skillmanager-insight-pill):not(.skillmanager-dash-row-icon) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-insight-pill {
+  flex-shrink: 0;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: calc(var(--font-ui-smaller) - 1px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-muted);
+  background: var(--background-modifier-border);
+}
+
+.skillmanager-insight-pill.is-danger {
+  color: var(--color-red);
+  background: color-mix(in srgb, var(--color-red) 14%, transparent);
+}
+
+.skillmanager-insight-pill.is-warn {
+  color: var(--color-orange);
+  background: color-mix(in srgb, var(--color-orange) 14%, transparent);
+}
+
+.skillmanager-insight-problem {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-insight-row.is-open .skillmanager-insight-problem {
+  white-space: normal;
+}
+
+.skillmanager-insight-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.skillmanager-insight-figure {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+
+.skillmanager-insight-chevron {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+
+.skillmanager-insight-chevron svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Same tint as the detail page's properties panel and code blocks. */
+.skillmanager-insight-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.theme-dark .skillmanager-insight-panel {
+  background: color-mix(in srgb, var(--background-primary) 55%, black);
+}
+
+.skillmanager-insight-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 4px;
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-insight-label {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-insight-value {
+  min-width: 0;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-insight-value.is-multiline {
+  white-space: pre-line;
+}
+
+.skillmanager-insight-value.is-clamped {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Paths ellipsize from the start (rtl box, ltr text) so the distinctive tail stays visible. */
+.skillmanager-insight-value.is-path {
+  direction: rtl;
+  text-align: left;
+  font-family: var(--font-monospace);
+}
+
+.skillmanager-insight-value.is-path > span {
+  direction: ltr;
+  unicode-bidi: bidi-override;
+}
+
+.skillmanager-insight-value.is-missing {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.skillmanager-insight-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.skillmanager-insight-side {
+  min-width: 0;
+}
+
+.skillmanager-insight-side + .skillmanager-insight-side {
+  padding-left: 20px;
+  border-left: 1px solid var(--background-modifier-border);
+}
+
+.skillmanager-insight-side-name {
+  width: fit-content;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.skillmanager-insight-side-name:hover {
+  text-decoration: underline;
+}
+
+.skillmanager-insight-side-desc {
+  margin: 6px 0 10px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-insight-side-path {
+  margin-top: 2px;
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-insight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.skillmanager-insight-actions > button {
+  height: auto;
+  padding: 4px 12px;
+  font-size: var(--font-ui-smaller);
+}
+
+.skillmanager-insight-text-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.skillmanager-insight-text-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* "Show disregarded (N)" in a section head, and the dimmed list it reveals at the section's end. */
+.skillmanager-dash-disregarded-toggle {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px 4px;
+  height: auto;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.skillmanager-dash-disregarded-toggle:hover {
+  color: var(--text-normal);
+  background: transparent;
+}
+
+.skillmanager-dash-disregarded {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--background-modifier-border);
+}
+
+.skillmanager-dash-disregarded-label {
+  margin-bottom: 8px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+}
+
+.skillmanager-dash-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  padding: 8px;
+  border-radius: var(--radius-m);
+  text-align: center;
+}
+
+.skillmanager-dash-toggle:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* ---------- grid/list layout toggle (tag bar, next to sort) ---------- */
+
+.skillmanager-layout-toggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+}
+
+.skillmanager-layout-btn {
+  display: flex;
+  align-items: center;
+  padding: 3px 6px;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.skillmanager-layout-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-layout-btn.is-active {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.skillmanager-layout-btn .svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- list layout: one bordered row per item, styled like the Dashboard's lists ---------- */
+
+.skillmanager-items.is-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* A workspace page's "Mods" heading under its items (see renderWorkspaceModsSection): spans the
+   whole grid row so the mod cards start on a line of their own. */
+.skillmanager-items-section {
+  grid-column: 1 / -1;
+  margin-top: var(--size-4-2);
+  font-weight: var(--font-semibold);
+}
+
+.skillmanager-items-section:first-child {
+  margin-top: 0;
+}
+
+.skillmanager-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  font-size: var(--font-ui-small);
+}
+
+.skillmanager-list-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.skillmanager-list-row.is-selected {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+.skillmanager-list-row.is-off {
+  opacity: 0.68;
+}
+
+/* The header lines up with row content but isn't a box itself. */
+.skillmanager-list-head {
+  position: sticky;
+  top: -16px;
+  z-index: 1;
+  padding: 6px 13px;
+  border: none;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background: var(--background-primary);
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: default;
+}
+
+.skillmanager-list-head:hover {
+  background: var(--background-primary);
+}
+
+.skillmanager-list-head .is-sortable {
+  cursor: pointer;
+}
+
+.skillmanager-list-head .is-sortable:hover {
+  color: var(--text-normal);
+}
+
+.skillmanager-list-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.skillmanager-list-cell.col-name { flex: 2 1 0; }
+.skillmanager-list-cell.col-tool { flex: 1.4 1 0; color: var(--text-muted); }
+.skillmanager-list-cell.col-type { flex: 0 0 64px; }
+.skillmanager-list-cell.col-scope { flex: 1 1 0; color: var(--text-muted); }
+.skillmanager-list-cell.col-sessions { flex: 0 0 72px; justify-content: flex-end; }
+.skillmanager-list-cell.col-last { flex: 0 0 92px; justify-content: flex-end; }
+.skillmanager-list-cell.col-actions { flex: 0 0 72px; justify-content: flex-end; }
+
+/* Docked beside the detail rail: Name + Sessions only, so the narrow column stays scannable. */
+.skillmanager-items.is-list.is-docked .is-wide {
+  display: none;
+}
+
+.skillmanager-list-name {
+  color: var(--text-normal);
+  font-weight: var(--font-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-list-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-list-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+
+.skillmanager-list-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.skillmanager-list-star {
+  color: var(--color-yellow);
+}
+
+.skillmanager-list-none {
+  color: var(--text-faint);
+}
+
+/* Sessions: accent shades scaled to the busiest item shown (like the heatmap). Last used: green
+   within a week, yellow within the 30-day prune window, orange past it, red for never. */
+.skillmanager-list-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.skillmanager-list-pill.is-heat-0 {
+  color: var(--text-faint);
+  background: var(--background-modifier-hover);
+}
+
+.skillmanager-list-pill.is-heat-1 {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+}
+
+.skillmanager-list-pill.is-heat-2 {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--interactive-accent) 30%, transparent);
+}
+
+.skillmanager-list-pill.is-heat-3 {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--interactive-accent) 50%, transparent);
+}
+
+.skillmanager-list-pill.is-heat-4 {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+}
+
+.skillmanager-list-pill.is-fresh {
+  color: var(--color-green);
+  background: color-mix(in srgb, var(--color-green) 14%, transparent);
+}
+
+.skillmanager-list-pill.is-recent {
+  color: var(--color-yellow);
+  background: color-mix(in srgb, var(--color-yellow) 14%, transparent);
+}
+
+.skillmanager-list-pill.is-stale {
+  color: var(--color-orange);
+  background: color-mix(in srgb, var(--color-orange) 14%, transparent);
+}
+
+.skillmanager-list-pill.is-never {
+  color: var(--color-red);
+  background: color-mix(in srgb, var(--color-red) 12%, transparent);
+}
+
+/* ---------- Insights: Usage switcher and activity chart ---------- */
+
+/* A page control, not a section: sits closer to the section it switches. */
+.skillmanager-insights-switcher {
+  align-self: flex-start;
+  flex-shrink: 0;
+  margin-bottom: -16px;
+}
+
+/* Page-sized version of the detail rail's weekly bars. */
+.skillmanager-insights-activity {
+  height: 96px;
+  max-width: none;
+  gap: 4px;
+}
+
+.skillmanager-insights-activity .skillmanager-detail-usage-bar {
+  max-width: none;
+  border-radius: var(--radius-s);
+}
+
+/* ---------- settings: related plugins ----------
+   An app-icon style tile in front of each related plugin: a near-black tile with the accent
+   icon in dark mode (matching how these plugins present themselves), and an accent-tinted tile
+   in light mode, where a black block would read as a hole in the page. */
+.skillmanager-related-plugin {
+  gap: 14px;
+}
+
+.skillmanager-related-plugin-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  border-radius: 10px;
+  color: var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 10%, var(--background-primary));
+  border: 1px solid color-mix(in srgb, var(--interactive-accent) 22%, transparent);
+}
+
+.theme-dark .skillmanager-related-plugin-icon {
+  background: linear-gradient(180deg, #232323, #161616);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.skillmanager-related-plugin-icon .svg-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.25;
+}
+
+/* Detail rail banner for an item the last update check found stale (see renderUpdateBanner).
+   Orange matches the card's stale dot, so the two read as the same signal. */
+.skillmanager-update-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--color-orange-rgb), 0.35);
+  border-radius: var(--radius-m);
+  background: rgba(var(--color-orange-rgb), 0.08);
+}
+
+.skillmanager-update-banner-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--color-orange);
+}
+
+.skillmanager-update-banner-icon .svg-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.skillmanager-update-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.skillmanager-update-banner-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+}
+
+.skillmanager-update-banner-meta {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillmanager-update-banner button {
+  flex-shrink: 0;
+}
+
+/* Same banner for a symlinked item whose repo isn't a workspace yet (see renderRepoBanner): an
+   invitation, not a problem, so it takes the accent instead of orange. */
+.skillmanager-update-banner.is-repo {
+  border-color: color-mix(in srgb, var(--interactive-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--interactive-accent) 8%, transparent);
+}
+
+.skillmanager-update-banner.is-repo .skillmanager-update-banner-icon {
+  color: var(--interactive-accent);
+}

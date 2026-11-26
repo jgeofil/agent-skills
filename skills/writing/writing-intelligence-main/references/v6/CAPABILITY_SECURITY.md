@@ -585,3 +585,22 @@ The last row is worth reading beside the threat table in [`../v5/SECURITY_MODEL.
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 11 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTHORITY_MODEL\|AUTHORITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTONOMOUS_EXECUTION\|AUTONOMOUS_EXECUTION]] |
+> | [[skills/writing/writing-intelligence-main/CHEATSHEET\|CHEATSHEET]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/FEDERATION\|FEDERATION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/NON_GOALS\|NON_GOALS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PACKAGE_SYSTEM\|PACKAGE_SYSTEM]] |
+> | [[skills/writing/writing-intelligence-main/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/ROADMAP\|ROADMAP]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="50e34400" -->

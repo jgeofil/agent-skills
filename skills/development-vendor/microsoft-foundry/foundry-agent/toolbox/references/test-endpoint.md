@@ -97,3 +97,27 @@ For an **OAuth2** MCP connection (BYO custom app or Foundry-managed connector) w
 
 - [toolbox.md § MCP endpoint URL format](../toolbox.md#mcp-endpoint-url-format)
 - [toolbox.md § The flow](../toolbox.md#the-flow) — the create→deploy steps
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 16 Notes link here
+> | Note |
+> | --- |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/mcp-protocol\|mcp-protocol]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-azure-ai-search\|tool-azure-ai-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-browser-automation\|tool-browser-automation]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-code-interpreter\|tool-code-interpreter]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-fabric-iq\|tool-fabric-iq]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-file-search\|tool-file-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-custom-oauth\|tool-mcp-custom-oauth]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-key-auth\|tool-mcp-key-auth]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-managed-oauth\|tool-mcp-managed-oauth]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-noauth\|tool-mcp-noauth]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-user-entra-token\|tool-mcp-user-entra-token]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-openapi\|tool-openapi]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-tool-search\|tool-tool-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-web-search\|tool-web-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-work-iq\|tool-work-iq]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/toolbox\|toolbox]] |
+<!-- /vault-operator:incoming-links sha="3e2d2fed" -->

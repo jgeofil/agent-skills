@@ -1,4 +1,23 @@
 [
   "obsidian-git",
-  "agentfiles"
+  "agentfiles",
+  "ai-skills-manager",
+  "vault-operator",
+  "voice",
+  "obsidian-tasks-plugin",
+  "tars",
+  "tag-wrangler",
+  "obsidian-style-settings",
+  "regex-replace",
+  "mermaid-tools",
+  "obsidian-linter",
+  "obsidian-link-embed",
+  "obsidian-icon-folder",
+  "extract-url",
+  "obsidian-excalidraw-plugin",
+  "colored-tags",
+  "color-preview",
+  "ai-tagger-universe",
+  "agent-client",
+  "advanced-canvas"
 ]

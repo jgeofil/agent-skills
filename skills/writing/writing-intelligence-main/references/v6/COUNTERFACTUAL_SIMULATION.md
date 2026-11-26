@@ -567,3 +567,25 @@ The asymmetry from [`../v5/STALENESS.md`](../v5/STALENESS.md) §8 applies unchan
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 14 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/examples/v6/01-simulate-before-you-edit\|01-simulate-before-you-edit]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/ARGUMENT_GRAPH\|ARGUMENT_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/BUILD_MANIFEST\|BUILD_MANIFEST]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COMPILER_MODEL\|COMPILER_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MERGE_PROTOCOL\|MERGE_PROTOCOL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PACKAGE_SYSTEM\|PACKAGE_SYSTEM]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_OBLIGATIONS\|PROOF_OBLIGATIONS]] |
+> | [[skills/writing/writing-intelligence-main/examples/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/examples/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_SOURCE_MAPS\|SEMANTIC_SOURCE_MAPS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_VERSION_CONTROL\|SEMANTIC_VERSION_CONTROL]] |
+> | [[skills/writing/writing-intelligence-main/SKILL\|SKILL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+<!-- /vault-operator:incoming-links sha="2ee8a85a" -->

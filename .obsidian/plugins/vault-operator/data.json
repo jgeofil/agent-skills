@@ -1,0 +1,4540 @@
+{
+  "activeModels": [],
+  "activeModelKey": "",
+  "helperModelKey": "",
+  "defaultProvider": "anthropic",
+  "providers": {},
+  "mcpServers": {},
+  "currentMode": "agent",
+  "customModes": [],
+  "modeModelKeys": {},
+  "globalCustomInstructions": "",
+  "modeToolOverrides": {},
+  "activeMcpServers": [],
+  "forcedSkills": {},
+  "modeSkillAllowList": {},
+  "forcedWorkflow": {},
+  "modeMcpServers": {},
+  "modeMcpOverrides": {},
+  "autoApproval": {
+    "enabled": true,
+    "noteEdits": true,
+    "vaultChanges": false,
+    "web": true,
+    "mcp": true,
+    "subtasks": true,
+    "skills": true,
+    "pluginApiRead": true,
+    "pluginApiWrite": true,
+    "recipes": true,
+    "sandbox": true
+  },
+  "paranoidMode": false,
+  "autoApprovalRules": {
+    "readOperations": true,
+    "writeToTempFiles": false,
+    "whitelistedPaths": []
+  },
+  "advancedApi": {
+    "consecutiveMistakeLimit": 3,
+    "rateLimitMs": 500,
+    "approvalTimeoutMinutes": 10,
+    "condensingEnabled": true,
+    "condensingThreshold": 80,
+    "powerSteeringFrequency": 0,
+    "maxIterations": 25,
+    "maxSubtaskDepth": 2,
+    "subtaskTokenBudget": 8000,
+    "microcompactionEnabled": true,
+    "rollingSummaryThreshold": 50,
+    "costWarnThresholdEur": 0,
+    "telemetryRecordPromptPreview": false
+  },
+  "enableSemanticIndex": true,
+  "embeddingModel": "",
+  "embeddingModels": [
+    {
+      "name": "nvidia/llama-nemotron-embed-vl-1b-v2:free",
+      "provider": "openrouter",
+      "displayName": "text-embedding-3-small (1 536 dims, recommended) (text-embedding-3-small)",
+      "apiKey": "enc:v1:djExp3ypCDefj8jlYrFBI2mLWfkMxZmBoZCdW7A8CjRJSxB645euVGhWW7hujxW2bqYxKUEZ448bZ35bS32hBcbd0bagUbSjGJb0kdVEfjeQO6g=",
+      "enabled": true,
+      "isBuiltIn": false,
+      "apiVersion": "2024-10-21",
+      "promptCachingEnabled": false
+    }
+  ],
+  "activeEmbeddingModelKey": "nvidia/llama-nemotron-embed-vl-1b-v2:free|openrouter",
+  "semanticBatchSize": 20,
+  "semanticAutoIndex": "startup",
+  "semanticExcludedFolders": [
+    "wiki",
+    "wiki-obsi-ext",
+    "_resources"
+  ],
+  "semanticIndexPdfs": false,
+  "_layoutUpgradePromptShown": false,
+  "_pdfReindexHintShown": false,
+  "_pdfReindexCompleted": false,
+  "semanticChunkSize": 2000,
+  "enableContextualRetrieval": true,
+  "contextualModelKey": "",
+  "hydeEnabled": false,
+  "weightedFusionEnabled": true,
+  "semanticAutoIndexOnChange": false,
+  "embeddingKeepAlive": "",
+  "enableGraphExpansion": true,
+  "graphExpansionHops": 1,
+  "mocPropertyNames": [
+    "moc"
+  ],
+  "enableImplicitConnections": true,
+  "implicitThreshold": 0.7,
+  "enableSuggestionBanner": true,
+  "categoryProperty": "type",
+  "backlinksProperty": "related",
+  "summaryProperty": "description",
+  "sourceNamingConvention": "Author-Year_Title",
+  "enableSynthesisButton": true,
+  "enableVaultHealthCheck": true,
+  "enableReranking": true,
+  "rerankCandidates": 20,
+  "grantProvenance": {
+    "autoApproval:web": {
+      "origin": "card",
+      "at": 1791221244420
+    },
+    "autoApproval:sandbox": {
+      "origin": "card",
+      "at": 1792303290157
+    },
+    "autoApproval:noteEdits": {
+      "origin": "card",
+      "at": 1793142391970
+    }
+  },
+  "executeCommandAllowedIds": [
+    {
+      "id": "editor:insert-embed",
+      "name": "Add embed",
+      "at": 1792303625002
+    },
+    {
+      "id": "editor:insert-tag",
+      "name": "Add tag",
+      "at": 1792303636217
+    },
+    {
+      "id": "editor:insert-wikilink",
+      "name": "Add internal link",
+      "at": 1792303639019
+    },
+    {
+      "id": "markdown:add-metadata-property",
+      "name": "Add file property",
+      "at": 1792303642800
+    },
+    {
+      "id": "markdown:add-alias",
+      "name": "Add alias",
+      "at": 1792303646655
+    },
+    {
+      "id": "agentfiles:open",
+      "name": "Agentfiles: Open",
+      "at": 1792303667758
+    },
+    {
+      "id": "aloud-tts:play-selection",
+      "name": "Aloud: Play selection",
+      "at": 1792303680922
+    },
+    {
+      "id": "aloud-tts:play-pause",
+      "name": "Aloud: Play/pause",
+      "at": 1792303686873
+    },
+    {
+      "id": "file-explorer:new-file-in-current-tab",
+      "name": "Create new note in current tab",
+      "at": 1792303721013
+    }
+  ],
+  "executeCommandDisabledBuiltIns": [],
+  "webFetchAllowedHosts": [],
+  "enableMcpServer": false,
+  "mcpAllowWriteTools": true,
+  "enableRemoteRelay": false,
+  "relayUrl": "",
+  "relayToken": "",
+  "mcpServerToken": "enc:v1:djExG2lOczqMRbNmEQfFoVp4uV9IHVmXcicqS/fyQGXBLqtQ0xHPI7zOHqtWy6sdqBx0",
+  "cloudflareApiToken": "",
+  "cloudflareAccountId": "",
+  "enableCheckpoints": true,
+  "checkpointTimeoutSeconds": 30,
+  "checkpointAutoCleanup": true,
+  "respectObsidianExcludedFiles": true,
+  "webTools": {
+    "enabled": true,
+    "provider": "brave",
+    "braveApiKey": "enc:v1:djEx5KMFKdneE8QGWwKOuX43jYh+WrQX6gcBAjfIjXqcvWU=",
+    "tavilyApiKey": ""
+  },
+  "enableChatHistory": true,
+  "memory": {
+    "enabled": true,
+    "autoExtractSessions": true,
+    "memoryModelKey": "",
+    "extractionThreshold": 6,
+    "v2MigrationStatus": "completed",
+    "v2MigrationReport": null,
+    "crossSurface": {
+      "defaultSyncMode": "auto",
+      "perProvider": {
+        "obsilo": "global",
+        "claude-ai": "global",
+        "claude-code": "global",
+        "chatgpt": "manual",
+        "perplexity": "manual",
+        "unknown": "manual"
+      },
+      "livingDocumentByDefault": true,
+      "strictSourceIsolation": false
+    },
+    "lastAgingRunAt": "2026-11-24T23:57:51.970Z",
+    "lastCapabilityHash": "ae633956",
+    "tokenBudgetState": {
+      "day": "2026-10-19",
+      "inputTokens": 5649,
+      "outputTokens": 12176
+    }
+  },
+  "chatLinking": {
+    "enabled": true,
+    "titlingModelKey": "",
+    "excludedPaths": [
+      "wiki-obsi-ext",
+      "wiki/sources",
+      "_resources",
+      "wiki"
+    ]
+  },
+  "chatHistoryFolder": "",
+  "autoAddActiveFileContext": true,
+  "resolveEmbedsInAttachments": false,
+  "sendWithEnter": true,
+  "lastChatModelByProvider": {
+    "gemini-main": "gemini-3.8-flash",
+    "gemini-2": "gemini-3.8-flash",
+    "openrouter-main": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "persistChatModel": true,
+  "includeCurrentTimeInContext": true,
+  "rulesToggles": {},
+  "workflowToggles": {},
+  "manualSkillToggles": {},
+  "customPrompts": [
+    {
+      "id": "builtin-meeting-summary",
+      "name": "Meeting Summary",
+      "slug": "meeting-summary",
+      "enabled": true,
+      "isBuiltIn": true,
+      "content": "## Goal\n\nA compact, well-structured summary of {{activeFile}} that can be grasped in no more than 1 minute. Strictly adhere to the transcribed content: **No interpretations, no additions**!\n\n## Focus\n\n- What were the topics, theses, discussion points? -> One section per topic\n- What happened / was discussed? -> Assign to topics\n- Were there different positions and perspectives? If so, what arguments were put forward? -> Assign to topics\n- What is the **result or key takeaway**? -> Assign to topics\n- Why is it relevant? -> Very briefly assign to individual discussion points\n- Tasks and todos? -> Use - [ ] formatting with responsible persons assigned\n\n## Style and Structure\n\n- Clear, professional tone -- the goal is to **quickly recall the meeting content** and have the **key statements at hand**.\n- Not purely bullet-point format -- use short sentences for explanations where appropriate.\n- Start with the goal, core statement, and/or key outcome (graspable in 15 seconds), then present the most important points in logical order, organized in thematic blocks.\n- Use active verbs and short main clauses.\n- No filler words, no repetitions.\n- Summary content should be graspable in approximately 1 minute.\n- **Bold** important statements.\n- Use headings ## and ### for structure.\n- Always create a blank line between heading and body text.\n- Attribute statements to speakers where this is unambiguously possible.\n- Create a todo list at the end with tasks from the meeting, if these were clearly discussed.\n- Write in a **neutral, informative style**.\n\n## Actions\n\n- Provide the summary as a Markdown text in the chat response (without code block).\n- Do not create new notes and do not insert anything into the note.\n\n**MANDATORY**: Execute all steps of these instructions completely without further questions and stop only when finished. Keep existing content unchanged.\n**FORBIDDEN**: Never delete existing content. Do not repeat the transcript in the summary."
+    },
+    {
+      "id": "builtin-metadata-summary",
+      "name": "Metadata Summary & Tags",
+      "slug": "metadata-tags",
+      "enabled": true,
+      "isBuiltIn": true,
+      "content": "**Instructions:**\n\nCreate **a single summary in exactly one sentence** for {{activeFile}}.\n\nThe output must contain **no more than 25 words**.\n\nOutput **only the sentence** -- no explanations, no additional text.\nIf the summary would be longer, **shorten it radically**.\n\nUse update_frontmatter to set the \"summary\" property in the YAML frontmatter of the active note. update_frontmatter preserves all existing fields automatically.\n\nGenerate 5-10 keywords for the active note that help recall the note later (associations, memory aids, meta-topics, semantics) and improve discoverability in semantic search. Use hyphenated format \"Word1-Word2\", maximum 2 connected words. If technical terms are more commonly used in English, use the English variant (e.g., \"AI-Agent\").\n\nCreate 2-3 suggestions for \"Topics\" and 2-3 suggestions for \"Concepts\" matching the note content as taxonomy. First search the vault for matching existing topics and concepts. Only create a new topic or concept if no suitable one exists.\n\n**Tool routing:**\n- For ALL frontmatter changes (summary, tags, Topics, Concepts): use a single update_frontmatter call with all updates combined.\n- For body content changes: use edit_file or append_to_file.\n- NEVER use a tool called \"replaceInFile\" -- it does not exist.\n\n**Important:** If a property already exists (e.g., \"tags\"), merge new values with existing ones in the update_frontmatter call.\n\n**Forbidden:** NEVER delete or change existing content in the YAML frontmatter or body. If something already exists in the YAML frontmatter or body, supplement it.\n\n**Format:**\n```\n\"summary\": <sentence with 20-25 words>\n\"tags\":\n- Keyword 1\n- Keyword 2\n- Keyword n\n```"
+    },
+    {
+      "id": "builtin-insights-relevance",
+      "name": "Insights & Relevance",
+      "slug": "insights-relevance",
+      "enabled": true,
+      "isBuiltIn": true,
+      "content": "## Requirements\n\n**Source fidelity:**\n- Use exclusively content from the transcript\n- No invented or researched facts\n- No interpretations or speculation\n\n**Personalization:**\n- Read the user's current profile from Memory\n- Connect transcript content with the user's goals, projects, and activities\n- Show concrete follow-up opportunities\n\n**Quality:**\n- Precise, understandable language\n- Expert-level but accessible\n- Well-structured and readable\n- Concrete, actionable insights\n\n---\n\n## Personalization through Memory\n\nRead the Memory and extract:\n\n1. **Current goals and priorities**\n   - Which projects have the highest priority?\n   - What goals are being pursued?\n\n2. **Ongoing projects, activities, interests**\n   - What concrete projects are being worked on?\n   - Which topics are of interest?\n   - Which activities or ideas are currently being pursued?\n\n3. **Work style and quality criteria**\n   - Which perspective is preferred (practical/theoretical)?\n   - Which quality standards are important?\n\n4. **Technologies and frameworks**\n   - Which tools/frameworks are relevant?\n   - Which technologies are in use?\n\n5. **Learning and deepening topics**\n   - What should be deepened?\n   - What knowledge gaps exist?\n\nUse this information to connect the transcript content.\n\n---\n\n## Output Structure\n\nCreate the summary in this format:\n\n# Summary\n\n## Core Message\n\n[One coherent paragraph, 3-5 sentences]\n\nDescribe:\n- The central message of the content\n- Why it is relevant to the user's work and goals\n- The main context and objective\n\nUse **bold** for key terms.\n\n---\n\n## Key Insights from the Transcript\n\n[2-4 bullet points, each 2-3 sentences]\n\n- **Insight 1**: [Description of the insight with context]\n- **Insight 2**: [Description of the insight with context]\n- **Insight 3**: [Description of the insight with context]\n- **Insight 4**: [Optional, if relevant]\n\nFocus on:\n- Central facts and statements from the transcript\n- New, surprising information\n- Concrete numbers, names, frameworks\n- No speculation or additions\n\n---\n\n## Connection to My Work and Goals\n\n[Multiple bullet points, each 2-4 sentences]\n\n- **Relation to [Project/Topic]**: [How does the transcript connect with current projects? What concrete use cases exist?] Optional: reference to existing notes [[Note]].\n- **Deepening field: [Topic]**: [What learning or deepening area emerges? How can work continue there?]\n- **Technology/Framework: [Name]**: [Which tools/technologies from the transcript are relevant to the user's work? How can they be used?]\n- **Further connection points**: [Additional connections to goals and activities]\n\nFocus on:\n- Clear relation to current projects from the user's profile\n- References to existing notes with [[Wikilinks]]\n- Concrete description of how to continue working\n- 2-4 meaningful deepening areas\n\n---\n\n## Practical Next Steps\n\n[ONLY include if meaningful steps can be derived from the transcript]\n\n- [ ] **[Action]**: [Brief description of why this fits the user's goals]\n- [ ] **[Action]**: [Optional, if further steps make sense]\n- [ ] **[Action]**: [Optional, if further steps make sense]\n\nIf no concrete steps can be derived: omit this section.\n\n---\n\n## Quality Standards\n\n**Lengths:**\n- Core message: 3-5 sentences (approx. 300-500 characters)\n- Key insights: 2-4 points of 2-3 sentences each\n- Connections: 2-4 points of 2-4 sentences each\n- Next steps: 1-3 todos (if meaningful)\n\n**Formatting:**\n- **Bold** for important terms (min. 3-5 per section)\n- Highlight numbers, names, frameworks, technologies\n- Blank line after headings\n- Separator line --- between main sections\n- Clear, short sentences (max. 20 words)\n- Only generate and output the summary, no hints like \"For insertion:\" or similar\n\n**Tone:**\n- Professional and technically precise\n- Factual, no colloquial language\n- Understandable despite technical terminology\n- Concrete and action-oriented\n\n**Wikilinks:**\n- Set [[Wikilinks]] to relevant projects\n- Link to technologies/frameworks\n- Use information from the user's profile\n\n---\n\n## Step-by-Step Execution\n\n1. **Read user profile** - Read from Memory information about the user. Identify projects, goals, technologies. Note work style and quality criteria.\n2. **Analyze transcript** - Find transcript in {{activeFile}}. If no transcript found: stop and inform. Analyze content completely.\n3. **Establish connections** - Which transcript content fits the user's projects? Which technologies/frameworks are relevant? Which learning/deepening areas emerge?\n4. **Write summary** - Create all sections according to the structure. Check quality standards. Set Wikilinks.\n5. **Output in chat** - Output the complete summary in the chat. Format as copyable Markdown text.\n\n---\n\n## Forbidden\n\n- Changing or deleting YAML frontmatter\n- Overwriting or deleting existing notes\n- Changing, deleting, or shortening the transcript\n- Inventing content or supplementing from web search\n- Speculation or interpretations without basis in the transcript\n\n## Allowed\n\n- Outputting the summary in the chat\n- Using Markdown formatting\n- Setting Wikilinks to existing notes\n- Using bold for important terms\n- Rephrasing for better clarity\n- Connecting with the user's profile"
+    }
+  ],
+  "vaultDNA": {
+    "enabled": true,
+    "skillToggles": {},
+    "lastScanAt": ""
+  },
+  "skillVersioning": {
+    "retentionCount": 20
+  },
+  "backup": {
+    "autoDailyEnabled": true,
+    "autoDailyTargetPath": ".vault-operator/cache/backups",
+    "retentionCount": 7,
+    "lastAutoBackupAt": 1795570048302
+  },
+  "pluginApi": {
+    "enabled": true,
+    "safeMethodOverrides": {},
+    "defaultTimeoutMs": 10000,
+    "pluginTimeoutMs": {},
+    "autoPromotionEnabled": true,
+    "autoPromotionThreshold": 3,
+    "approvalCounts": {}
+  },
+  "recipes": {
+    "enabled": true,
+    "recipeToggles": {
+      "pandoc-docx": false
+    },
+    "customRecipes": []
+  },
+  "mastery": {
+    "enabled": true,
+    "recipeBudget": 2000,
+    "learnedRecipesEnabled": true,
+    "recipeToggles": {}
+  },
+  "onboarding": {
+    "completed": false,
+    "currentStep": "backup",
+    "skippedSteps": [],
+    "startedAt": "2026-09-15T07:33:29.974Z",
+    "firstRunModalShownCount": 1,
+    "dontShowFirstRunAgain": false,
+    "modalCompleted": true
+  },
+  "optionalAssets": {
+    "reranker": {},
+    "selfDevelopmentSource": {}
+  },
+  "sandboxMode": "auto",
+  "safeStoragePlaintextFallbackAcknowledged": false,
+  "frontmatterOperatorHintDismissed": false,
+  "taskExtraction": {
+    "enabled": true,
+    "taskFolder": "Tasks",
+    "preferTaskNotesPlugin": true,
+    "taskNotesHintDismissed": false
+  },
+  "githubCopilotAccessToken": "",
+  "githubCopilotToken": "",
+  "githubCopilotTokenExpiresAt": 0,
+  "githubCopilotCustomClientId": "",
+  "githubCopilotModelMeta": {},
+  "kiloToken": "",
+  "kiloAuthMode": "",
+  "kiloOrganizationId": "",
+  "kiloAccountLabel": "",
+  "kiloLastValidatedAt": 0,
+  "chatgptOAuthAccessToken": "",
+  "chatgptOAuthRefreshToken": "",
+  "chatgptOAuthIdToken": "",
+  "chatgptOAuthAccountId": "",
+  "chatgptOAuthEmail": "",
+  "chatgptOAuthPlanTier": "",
+  "chatgptOAuthExpiresAt": 0,
+  "chatgptOAuthModel": "gpt-5-codex",
+  "chatgptOAuthDisclaimerAcknowledgedAt": 0,
+  "debugMode": true,
+  "agentFolderPath": ".vault-operator",
+  "defaultOutputFolder": "Inbox/",
+  "autoTaskRouter": {
+    "enabled": true
+  },
+  "leanSystemPrompt": true,
+  "vaultIngest": {
+    "summaryPrompt": {
+      "template": "Write a single one-sentence summary of the active note.\n\nThe output must not exceed 25 words. Return only the sentence, no explanations.\nIf the summary would be longer, shorten it aggressively.\n\nAlso produce 5-10 keywords in hyphenated style (\"word1-word2\", max two joined words). Prefer the English form for technical terms (e.g. \"AI-agent\" not \"KI-Agent\"). Mixed-language vaults: stick to the language of the note for the keywords.\n\nSuggest 2-3 entries for \"Themen\" (topics) and 2-3 entries for \"Konzepte\" (concepts) matching the note. Search the vault first for matching existing topics and concepts; only create a new entry if none fits."
+    },
+    "autoSummary": {
+      "enabled": true,
+      "writeFrontmatter": true,
+      "frontmatterProperty": "description"
+    },
+    "autoTrigger": {
+      "enabled": true,
+      "propertyName": "type",
+      "propertyValue": [
+        "entity",
+        "concept"
+      ],
+      "notification": true
+    },
+    "pdfStrategy": "page-refs",
+    "topHubBlock": {
+      "enabled": true,
+      "privacyAcknowledged": true
+    },
+    "incomingLinksBlock": {
+      "enabled": true,
+      "threshold": 10
+    },
+    "templates": {
+      "templatesLanguage": "en"
+    },
+    "stufe2Hint": {
+      "enabled": true,
+      "hintThresholdScore": 70,
+      "minDaysSinceCheck": 30,
+      "perClusterCooldownDays": 7,
+      "maxHintsPerDay": 5
+    },
+    "stufe3PeriodicJob": {
+      "enabled": true,
+      "lastRunIso": "2026-11-24T17:57:52.130Z"
+    }
+  },
+  "freshness": {
+    "writeFrontmatter": true,
+    "externalSources": {
+      "enabled": true
+    },
+    "allowFrontierEscalation": true,
+    "frontierConfidenceThreshold": 0.7,
+    "frontierSeverityFilter": [
+      "contradicts",
+      "outdated"
+    ],
+    "excludePaths": [
+      "wiki/",
+      "Templates/"
+    ],
+    "excludeClusters": [],
+    "weeklyBudgetUsd": 2,
+    "writeReport": true
+  },
+  "vaultHealth": {
+    "silenceWithContextOrphans": true,
+    "orphanExcludePathPrefixes": [
+      "TaskNotes/"
+    ],
+    "reciprocalProperties": [
+      [
+        "Notizen",
+        "Quellen"
+      ]
+    ]
+  },
+  "providerConfigs": [
+    {
+      "id": "openrouter-main",
+      "type": "openrouter",
+      "displayName": "OpenRouter",
+      "enabled": true,
+      "apiKey": "enc:v1:djExp3ypCDefj8jlYrFBI2mLWfkMxZmBoZCdW7A8CjRJSxB645euVGhWW7hujxW2bqYxKUEZ448bZ35bS32hBcbd0bagUbSjGJb0kdVEfjeQO6g=",
+      "apiVersion": "2024-10-21",
+      "discoveredModels": [
+        {
+          "id": "@preset/alibaba",
+          "displayName": "Preset: qwen",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.47,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "@preset/clip",
+          "displayName": "Preset: clip",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 12,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "@preset/freetier",
+          "displayName": "Preset: freetier",
+          "contextWindow": 256000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "@preset/role",
+          "displayName": "Preset: role",
+          "contextWindow": 131072,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.029,
+          "pricingCompletionUsd": 0.03,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~anthropic/claude-fable-latest",
+          "displayName": "Anthropic: Claude Fable Latest",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 8,
+          "pricingCompletionUsd": 40,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "~anthropic/claude-haiku-latest",
+          "displayName": "Anthropic: Claude Haiku Latest",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "~anthropic/claude-opus-latest",
+          "displayName": "Anthropic: Claude Opus Latest",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 20,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "~anthropic/claude-sonnet-latest",
+          "displayName": "Anthropic: Claude Sonnet Latest",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "~deepseek/deepseek-flash-latest",
+          "displayName": "DeepSeek: DeepSeek Flash Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.036,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~deepseek/deepseek-pro-latest",
+          "displayName": "DeepSeek: DeepSeek Pro Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 393216,
+          "pricingPromptUsd": 0.0999,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~deepseek/deepseek-v4-flash-latest",
+          "displayName": "DeepSeek: DeepSeek V4 Flash Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.047,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "~google/gemini-flash-latest",
+          "displayName": "Google: Gemini Flash Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1.5,
+          "pricingCompletionUsd": 7.5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~google/gemini-pro-latest",
+          "displayName": "Google: Gemini Pro Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "~moonshotai/kimi-latest",
+          "displayName": "MoonshotAI: Kimi Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.18239999999999998,
+          "pricingCompletionUsd": 11.0055,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~openai/gpt-astra-latest",
+          "displayName": "OpenAI: GPT Astra Latest",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 8,
+          "pricingCompletionUsd": 40,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~openai/gpt-luna-latest",
+          "displayName": "OpenAI: GPT Luna Latest",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~openai/gpt-mini-latest",
+          "displayName": "OpenAI: GPT Mini Latest",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.75,
+          "pricingCompletionUsd": 4.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~openai/gpt-sol-latest",
+          "displayName": "OpenAI: GPT Sol Latest",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~openai/gpt-terra-latest",
+          "displayName": "OpenAI: GPT Terra Latest",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~unbiased/pareto-latest",
+          "displayName": "Pareto Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.7999999999999999,
+          "pricingCompletionUsd": 3.1999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~x-ai/grok-latest",
+          "displayName": "xAI: Grok Latest",
+          "contextWindow": 500000,
+          "maxOutputTokens": 450000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~z-ai/glm-flash-latest",
+          "displayName": "Z.ai: GLM Flash Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.0356,
+          "pricingCompletionUsd": 0.08149999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "~z-ai/glm-latest",
+          "displayName": "Z.ai: GLM Latest",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.0699,
+          "pricingCompletionUsd": 1.4,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "aion-labs/aion-2.0",
+          "displayName": "AionLabs: Aion-2.0",
+          "contextWindow": 131072,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.7999999999999999,
+          "pricingCompletionUsd": 1.5999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "aion-labs/aion-3.0",
+          "displayName": "AionLabs: Aion-3.0",
+          "contextWindow": 131072,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 3,
+          "pricingCompletionUsd": 6,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "aion-labs/aion-3.0-mini",
+          "displayName": "AionLabs: Aion-3.0-Mini",
+          "contextWindow": 131072,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.7,
+          "pricingCompletionUsd": 1.4,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "aion-labs/aion-3.5",
+          "displayName": "AionLabs: Aion 3.5",
+          "contextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 3,
+          "pricingCompletionUsd": 6,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "aion-labs/aion-3.5-mini",
+          "displayName": "AionLabs: Aion 3.5 Mini",
+          "contextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.7,
+          "pricingCompletionUsd": 1.4,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "amazon/nova-2-lite-v1",
+          "displayName": "Amazon: Nova 2 Lite",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65535,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "amazon/nova-lite-v1",
+          "displayName": "Amazon: Nova Lite 1.0",
+          "contextWindow": 300000,
+          "maxOutputTokens": 5120,
+          "pricingPromptUsd": 0.06,
+          "pricingCompletionUsd": 0.24,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "amazon/nova-micro-v1",
+          "displayName": "Amazon: Nova Micro 1.0",
+          "contextWindow": 128000,
+          "maxOutputTokens": 5120,
+          "pricingPromptUsd": 0.035,
+          "pricingCompletionUsd": 0.14,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "amazon/nova-premier-v1",
+          "displayName": "Amazon: Nova Premier 1.0",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 12.5,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "amazon/nova-pro-v1",
+          "displayName": "Amazon: Nova Pro 1.0",
+          "contextWindow": 300000,
+          "maxOutputTokens": 5120,
+          "pricingPromptUsd": 0.7999999999999999,
+          "pricingCompletionUsd": 3.1999999999999997,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-fable-5",
+          "displayName": "Anthropic: Claude Fable 5",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 10,
+          "pricingCompletionUsd": 50,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-fable-5.1",
+          "displayName": "Anthropic: Claude Fable 5.1",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 10,
+          "pricingCompletionUsd": 50,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-fable-5.1:batch",
+          "displayName": "Anthropic: Claude Fable 5.1 (batch)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 25,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-fable-5.2",
+          "displayName": "Anthropic: Claude Fable 5.2",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 8,
+          "pricingCompletionUsd": 40,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-fable-5.2:batch",
+          "displayName": "Anthropic: Claude Fable 5.2 (batch)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 20,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-haiku-4.5",
+          "displayName": "Anthropic: Claude Haiku 4.5",
+          "contextWindow": 200000,
+          "maxOutputTokens": 64000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-haiku-5.5",
+          "displayName": "Anthropic: Claude Haiku 5.5",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-haiku-5.5:batch",
+          "displayName": "Anthropic: Claude Haiku 5.5 (batch)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.25,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-4.1",
+          "displayName": "Anthropic: Claude Opus 4.1",
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000,
+          "pricingPromptUsd": 15,
+          "pricingCompletionUsd": 75,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-4.5",
+          "displayName": "Anthropic: Claude Opus 4.5",
+          "contextWindow": 200000,
+          "maxOutputTokens": 64000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 25,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-4.6",
+          "displayName": "Anthropic: Claude Opus 4.6",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 25,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-4.7",
+          "displayName": "Anthropic: Claude Opus 4.7",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 25,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-4.8",
+          "displayName": "Anthropic: Claude Opus 4.8",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 25,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-5",
+          "displayName": "Anthropic: Claude Opus 5",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 25,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-5:batch",
+          "displayName": "Anthropic: Claude Opus 5 (batch)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 12.5,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-5.5",
+          "displayName": "Anthropic: Claude Opus 5.5",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 20,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-opus-5.5:batch",
+          "displayName": "Anthropic: Claude Opus 5.5 (batch)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.5",
+          "displayName": "Anthropic: Claude Sonnet 4.5",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "pricingPromptUsd": 3,
+          "pricingCompletionUsd": 15,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.6",
+          "displayName": "Anthropic: Claude Sonnet 4.6",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 3,
+          "pricingCompletionUsd": 15,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5",
+          "displayName": "Anthropic: Claude Sonnet 5",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.5",
+          "displayName": "Anthropic: Claude Sonnet 5.5",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.5:batch",
+          "displayName": "Anthropic: Claude Sonnet 5.5 (batch)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "baidu/ernie-5.5-flash-preview:free",
+          "displayName": "Baidu: ERNIE-5.5-Flash-Preview (free)",
+          "contextWindow": 1024000,
+          "maxOutputTokens": 921600,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "baidu/ernie-light-dt-1.0-intl",
+          "displayName": "Baidu: ERNIE-Light-DT-1.0",
+          "contextWindow": 1024000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1.13,
+          "pricingCompletionUsd": 3.9400000000000004,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "bytedance-seed/seed-2-1-turbo",
+          "displayName": "ByteDance Seed: Seed 2.1 Turbo",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.5,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "bytedance-seed/seed-2.0-lite",
+          "displayName": "ByteDance Seed: Seed-2.0-Lite",
+          "contextWindow": 262144,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 2,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "bytedance-seed/seed-2.0-mini",
+          "displayName": "ByteDance Seed: Seed-2.0-Mini",
+          "contextWindow": 262144,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "cohere/command-a",
+          "displayName": "Cohere: Command A",
+          "contextWindow": 256000,
+          "maxOutputTokens": 8192,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "cohere/command-a-plus",
+          "displayName": "Cohere: Command A+",
+          "contextWindow": 192000,
+          "maxOutputTokens": 64000,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 1.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "cohere/command-r-08-2024",
+          "displayName": "Cohere: Command R (08-2024)",
+          "contextWindow": 128000,
+          "maxOutputTokens": 4000,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "cohere/command-r-plus-08-2024",
+          "displayName": "Cohere: Command R+ (08-2024)",
+          "contextWindow": 128000,
+          "maxOutputTokens": 4000,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "cohere/command-r7b-12-2024",
+          "displayName": "Cohere: Command R7B (12-2024)",
+          "contextWindow": 128000,
+          "maxOutputTokens": 4000,
+          "pricingPromptUsd": 0.0375,
+          "pricingCompletionUsd": 0.15,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "deepseek/deepseek-chat",
+          "displayName": "DeepSeek: DeepSeek V3",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16000,
+          "pricingPromptUsd": 0.2574,
+          "pricingCompletionUsd": 1.0287,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-chat-v3-0324",
+          "displayName": "DeepSeek: DeepSeek V3 0324",
+          "contextWindow": 163840,
+          "maxOutputTokens": 147456,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 1,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-chat-v3.1",
+          "displayName": "DeepSeek: DeepSeek V3.1",
+          "contextWindow": 163840,
+          "maxOutputTokens": 147456,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 0.95,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-r1-0528",
+          "displayName": "DeepSeek: R1 0528",
+          "contextWindow": 128000,
+          "maxOutputTokens": 32000,
+          "pricingPromptUsd": 0.5710000000000001,
+          "pricingCompletionUsd": 2.2859999999999996,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v3.1-terminus",
+          "displayName": "DeepSeek: DeepSeek V3.1 Terminus",
+          "contextWindow": 163840,
+          "maxOutputTokens": 147456,
+          "pricingPromptUsd": 0.27,
+          "pricingCompletionUsd": 1,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v3.2",
+          "displayName": "DeepSeek: DeepSeek V3.2",
+          "contextWindow": 163840,
+          "maxOutputTokens": 147456,
+          "pricingPromptUsd": 0.26,
+          "pricingCompletionUsd": 0.38,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v3.2-exp",
+          "displayName": "DeepSeek: DeepSeek V3.2 Exp",
+          "contextWindow": 163840,
+          "maxOutputTokens": 147456,
+          "pricingPromptUsd": 0.27,
+          "pricingCompletionUsd": 0.41,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash",
+          "displayName": "DeepSeek: DeepSeek V4 Flash 0423",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 393216,
+          "pricingPromptUsd": 0.09,
+          "pricingCompletionUsd": 0.18,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-0731",
+          "displayName": "DeepSeek: DeepSeek V4 Flash 0731",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.047,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-0731:batch",
+          "displayName": "DeepSeek: DeepSeek V4 Flash 0731 (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 384000,
+          "pricingPromptUsd": 0.048,
+          "pricingCompletionUsd": 0.144,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-vision-exp",
+          "displayName": "DeepSeek: DeepSeek V4 Flash Vision Exp",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 393216,
+          "pricingPromptUsd": 0.44,
+          "pricingCompletionUsd": 1.32,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro",
+          "displayName": "DeepSeek: DeepSeek V4 Pro 0423",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 393216,
+          "pricingPromptUsd": 1.28,
+          "pricingCompletionUsd": 2.56,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro-0813",
+          "displayName": "DeepSeek: DeepSeek V4 Pro 0813",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.111,
+          "pricingCompletionUsd": 4.4399999999999995,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "displayName": "DeepSeek: DeepSeek V4.1 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 393216,
+          "pricingPromptUsd": 0.14,
+          "pricingCompletionUsd": 0.42,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "displayName": "DeepSeek: DeepSeek V4.1 Flash 1017",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 393216,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 1.2,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017:batch",
+          "displayName": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.035,
+          "pricingCompletionUsd": 0.149,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash:batch",
+          "displayName": "DeepSeek: DeepSeek V4.1 Flash (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 384000,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.15,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "elorian/glimpse",
+          "displayName": "Elorian: Glimpse",
+          "contextWindow": 262144,
+          "maxOutputTokens": 256000,
+          "pricingPromptUsd": 0.6,
+          "pricingCompletionUsd": 3,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "fireworks/ember-1",
+          "displayName": "Fireworks: Ember-1",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 3,
+          "pricingCompletionUsd": 15,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "displayName": "Google: Gemini 2.5 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65535,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-2.5-flash-lite",
+          "displayName": "Google: Gemini 2.5 Flash Lite",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65535,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-2.5-pro",
+          "displayName": "Google: Gemini 2.5 Pro",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-2.5-pro-preview",
+          "displayName": "Google: Gemini 2.5 Pro Preview 06-05",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3-flash-preview",
+          "displayName": "Google: Gemini 3 Flash Preview",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.5,
+          "pricingCompletionUsd": 3,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3-flash-preview:batch",
+          "displayName": "Google: Gemini 3 Flash Preview (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 1.5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3-pro-image",
+          "displayName": "Google: Nano Banana Pro (Gemini 3 Pro Image)",
+          "contextWindow": 65536,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 12
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite",
+          "displayName": "Google: Gemini 3.1 Flash Lite",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 1.5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite-preview",
+          "displayName": "Google: Gemini 3.1 Flash Lite Preview",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 1.5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite:batch",
+          "displayName": "Google: Gemini 3.1 Flash Lite (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.125,
+          "pricingCompletionUsd": 0.75,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview",
+          "displayName": "Google: Gemini 3.1 Pro Preview",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 12,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview-customtools",
+          "displayName": "Google: Gemini 3.1 Pro Preview Custom Tools",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 12,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview:batch",
+          "displayName": "Google: Gemini 3.1 Pro Preview (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.5-flash",
+          "displayName": "Google: Gemini 3.5 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 1.5,
+          "pricingCompletionUsd": 9,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.5-flash-lite",
+          "displayName": "Google: Gemini 3.5 Flash Lite",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.5-flash-lite:batch",
+          "displayName": "Google: Gemini 3.5 Flash Lite (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 1.25,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.5-flash:batch",
+          "displayName": "Google: Gemini 3.5 Flash (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.75,
+          "pricingCompletionUsd": 4.5,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.6-flash",
+          "displayName": "Google: Gemini 3.6 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.75,
+          "pricingCompletionUsd": 3.75,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.6-flash:batch",
+          "displayName": "Google: Gemini 3.6 Flash (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.375,
+          "pricingCompletionUsd": 1.875,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.7-flash",
+          "displayName": "Google: Gemini 3.7 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.75,
+          "pricingCompletionUsd": 3.75,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.7-flash:batch",
+          "displayName": "Google: Gemini 3.7 Flash (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.375,
+          "pricingCompletionUsd": 1.875,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.8-flash",
+          "displayName": "Google: Gemini 3.8 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.75,
+          "pricingCompletionUsd": 3.75,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-3.8-flash:batch",
+          "displayName": "Google: Gemini 3.8 Flash (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.375,
+          "pricingCompletionUsd": 1.875,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "google/gemini-4-argon",
+          "displayName": "Google: Gemini 4 Argon",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-4-argon:batch",
+          "displayName": "Google: Gemini 4 Argon (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-4-carbon",
+          "displayName": "Google: Gemini 4 Carbon",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-4-carbon:batch",
+          "displayName": "Google: Gemini 4 Carbon (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-4-hydrogen",
+          "displayName": "Google: Gemini 4 Hydrogen",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1.5,
+          "pricingCompletionUsd": 7.5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-4-hydrogen:batch",
+          "displayName": "Google: Gemini 4 Hydrogen (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.75,
+          "pricingCompletionUsd": 3.75,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-4-neon",
+          "displayName": "Google: Gemini 4 Neon",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 3,
+          "pricingCompletionUsd": 15,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-4-neon:batch",
+          "displayName": "Google: Gemini 4 Neon (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1.5,
+          "pricingCompletionUsd": 7.5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemini-nano-banana-2.1",
+          "displayName": "Google: Nano Banana 2.1",
+          "contextWindow": 65536,
+          "maxOutputTokens": 58982,
+          "pricingPromptUsd": 1.5,
+          "pricingCompletionUsd": 7.5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemma-3-12b-it",
+          "displayName": "Google: Gemma 3 12B",
+          "contextWindow": 131072,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.15,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemma-3-27b-it",
+          "displayName": "Google: Gemma 3 27B",
+          "contextWindow": 131072,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.08,
+          "pricingCompletionUsd": 0.16,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it",
+          "displayName": "Google: Gemma 4 26B A4B ",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.0765,
+          "pricingCompletionUsd": 0.255,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "displayName": "Google: Gemma 4 26B A4B  (free)",
+          "contextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemma-4-31b-it",
+          "displayName": "Google: Gemma 4 31B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.19999999999999998,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "google/gemma-4-31b-it:free",
+          "displayName": "Google: Gemma 4 31B (free)",
+          "contextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "ibm-granite/granite-4.2-8b",
+          "displayName": "IBM: Granite 4.2 8B",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.06,
+          "pricingCompletionUsd": 0.15,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "inclusionai/ling-3.0-flash",
+          "displayName": "inclusionAI: Ling 3.0 Flash",
+          "contextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.020999999999999998,
+          "pricingCompletionUsd": 0.063,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "inclusionai/ling-3.0-flash-vl",
+          "displayName": "inclusionAI: Ling 3.0 Flash VL",
+          "contextWindow": 131072,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.06,
+          "pricingCompletionUsd": 0.18,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "inclusionai/ling-3.0-tiny",
+          "displayName": "inclusionAI: Ling 3.0 Tiny",
+          "contextWindow": 262144,
+          "maxOutputTokens": 250000,
+          "pricingPromptUsd": 0.015,
+          "pricingCompletionUsd": 0.045,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "inclusionai/ling-3.1-flash",
+          "displayName": "inclusionAI: Ling 3.1 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 262144,
+          "pricingPromptUsd": 0.075,
+          "pricingCompletionUsd": 0.22499999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "inclusionai/ling-3.2-flash:free",
+          "displayName": "inclusionAI: Ling 3.2 Flash (free)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 262144,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "kt/midm-k-3.0-pro",
+          "displayName": "KT: Mi:dm K 3.0 Pro",
+          "contextWindow": 261795,
+          "maxOutputTokens": 235615,
+          "pricingPromptUsd": 0.19999999999999998,
+          "pricingCompletionUsd": 0.7999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "liquid/lfm-2.5-24b-a2b",
+          "displayName": "LiquidAI: LFM2.5-24B-A2B",
+          "contextWindow": 128000,
+          "maxOutputTokens": 8192,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.7,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "liquid/lfm-3-1.7b",
+          "displayName": "LiquidAI: LFM3-1.7B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 8192,
+          "pricingPromptUsd": 0.08,
+          "pricingCompletionUsd": 0.19999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "liquid/lfm-3-1.7b:free",
+          "displayName": "LiquidAI: LFM3-1.7B (free)",
+          "contextWindow": 262144,
+          "maxOutputTokens": 8192,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta-llama/llama-3.1-70b-instruct",
+          "displayName": "Meta: Llama 3.1 70B Instruct",
+          "contextWindow": 131072,
+          "maxOutputTokens": 8192,
+          "pricingPromptUsd": 0.72,
+          "pricingCompletionUsd": 0.72,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "meta-llama/llama-3.1-8b-instruct",
+          "displayName": "Meta: Llama 3.1 8B Instruct",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.08,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "meta-llama/llama-3.3-70b-instruct",
+          "displayName": "Meta: Llama 3.3 70B Instruct",
+          "contextWindow": 128000,
+          "maxOutputTokens": 115200,
+          "pricingPromptUsd": 0.71,
+          "pricingCompletionUsd": 0.71,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "meta-llama/llama-4-maverick",
+          "displayName": "Meta: Llama 4 Maverick",
+          "contextWindow": 524288,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.35,
+          "pricingCompletionUsd": 1,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "meta-llama/llama-4-scout",
+          "displayName": "Meta: Llama 4 Scout",
+          "contextWindow": 327680,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "meta/muse-ember",
+          "displayName": "Meta: Muse Ember",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-glimmer-30b",
+          "displayName": "Meta: Muse Glimmer 30B",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.35,
+          "pricingCompletionUsd": 1.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-glimmer-30b:batch",
+          "displayName": "Meta: Muse Glimmer 30B (batch)",
+          "contextWindow": 131072,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.24,
+          "pricingCompletionUsd": 0.96,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-spark-1.1",
+          "displayName": "Meta: Muse Spark 1.1",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 4.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-spark-1.2",
+          "displayName": "Meta: Muse Spark 1.2",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 4.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-spark-1.2-contributor",
+          "displayName": "Meta: Muse Spark 1.2 Contributor",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.19999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-spark-1.3",
+          "displayName": "Meta: Muse Spark 1.3",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 4.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-spark-1.3-contributor",
+          "displayName": "Meta: Muse Spark 1.3 Contributor",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.19999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-spark-open",
+          "displayName": "Meta: Muse Spark Open",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 4.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "meta/muse-wonder",
+          "displayName": "Meta: Muse Wonder",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 20,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "minimax/minimax-m2.5",
+          "displayName": "MiniMax: MiniMax M2.5",
+          "contextWindow": 65536,
+          "maxOutputTokens": 58982,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 1.2,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "minimax/minimax-m2.7",
+          "displayName": "MiniMax: MiniMax M2.7",
+          "contextWindow": 196608,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.6,
+          "pricingCompletionUsd": 1.7999999999999998,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "minimax/minimax-m3",
+          "displayName": "MiniMax: MiniMax M3",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.22999999999999998,
+          "pricingCompletionUsd": 0.96,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "minimax/minimax-m3:batch",
+          "displayName": "MiniMax: MiniMax M3 (batch)",
+          "contextWindow": 524288,
+          "maxOutputTokens": 512000,
+          "pricingPromptUsd": 0.224,
+          "pricingCompletionUsd": 0.88,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "minimax/minimax-m3.1-flash",
+          "displayName": "MiniMax: MiniMax M3.1 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.075,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "mistralai/codestral-2508",
+          "displayName": "Mistral: Codestral 2508",
+          "contextWindow": 256000,
+          "maxOutputTokens": 204800,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 0.8999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/devstral-2512",
+          "displayName": "Mistral: Devstral 2 2512",
+          "contextWindow": 262144,
+          "maxOutputTokens": 209715,
+          "pricingPromptUsd": 0.39999999999999997,
+          "pricingCompletionUsd": 2,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/ministral-14b-2512",
+          "displayName": "Mistral: Ministral 3 14B 2512",
+          "contextWindow": 262144,
+          "maxOutputTokens": 209715,
+          "pricingPromptUsd": 0.19999999999999998,
+          "pricingCompletionUsd": 0.19999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/ministral-3b-2512",
+          "displayName": "Mistral: Ministral 3 3B 2512",
+          "contextWindow": 131072,
+          "maxOutputTokens": 104857,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.09999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/ministral-8b-2512",
+          "displayName": "Mistral: Ministral 3 8B 2512",
+          "contextWindow": 262144,
+          "maxOutputTokens": 209715,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.15,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-large",
+          "displayName": "Mistral Large",
+          "contextWindow": 128000,
+          "maxOutputTokens": 102400,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-large-2407",
+          "displayName": "Mistral Large 2407",
+          "contextWindow": 131072,
+          "maxOutputTokens": 104857,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-large-2512",
+          "displayName": "Mistral: Mistral Large 3 2512",
+          "contextWindow": 262144,
+          "maxOutputTokens": 209715,
+          "pricingPromptUsd": 0.5,
+          "pricingCompletionUsd": 1.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-large-4-0",
+          "displayName": "Mistral: Mistral Large 4",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 262144,
+          "pricingPromptUsd": 0.7,
+          "pricingCompletionUsd": 2.0999999999999996,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-medium-3-5",
+          "displayName": "Mistral: Mistral Medium 3.5",
+          "contextWindow": 262144,
+          "maxOutputTokens": 209715,
+          "pricingPromptUsd": 1.5,
+          "pricingCompletionUsd": 7.5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-medium-3-5:batch",
+          "displayName": "Mistral: Mistral Medium 3.5 (batch)",
+          "contextWindow": 262144,
+          "maxOutputTokens": 209715,
+          "pricingPromptUsd": 0.75,
+          "pricingCompletionUsd": 3.75,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-nemo",
+          "displayName": "Mistral: Mistral Nemo",
+          "contextWindow": 131072,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.029,
+          "pricingCompletionUsd": 0.03,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-saba",
+          "displayName": "Mistral: Saba",
+          "contextWindow": 32768,
+          "maxOutputTokens": 26214,
+          "pricingPromptUsd": 0.19999999999999998,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-small-2603",
+          "displayName": "Mistral: Mistral Small 4",
+          "contextWindow": 262144,
+          "maxOutputTokens": 209715,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-small-3.1-24b-instruct",
+          "displayName": "Mistral: Mistral Small 3.1 24B",
+          "contextWindow": 128000,
+          "maxOutputTokens": 102400,
+          "pricingPromptUsd": 0.351,
+          "pricingCompletionUsd": 0.5549999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mistral-small-3.2-24b-instruct",
+          "displayName": "Mistral: Mistral Small 3.2 24B",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.075,
+          "pricingCompletionUsd": 0.19999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/mixtral-8x22b-instruct",
+          "displayName": "Mistral: Mixtral 8x22B Instruct",
+          "contextWindow": 65536,
+          "maxOutputTokens": 52428,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "mistralai/voxtral-small-24b-2507",
+          "displayName": "Mistral: Voxtral Small 24B 2507",
+          "contextWindow": 32768,
+          "maxOutputTokens": 26214,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "moonshotai/kimi-k2.5",
+          "displayName": "MoonshotAI: Kimi K2.5",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.5,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "moonshotai/kimi-k2.6",
+          "displayName": "MoonshotAI: Kimi K2.6",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.65,
+          "pricingCompletionUsd": 3.41,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "moonshotai/kimi-k2.7-code",
+          "displayName": "MoonshotAI: Kimi K2.7 Code",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.6,
+          "pricingCompletionUsd": 3,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "moonshotai/kimi-k3",
+          "displayName": "MoonshotAI: Kimi K3",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.192,
+          "pricingCompletionUsd": 16,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "moonshotai/kimi-k3:batch",
+          "displayName": "MoonshotAI: Kimi K3 (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 2.2800000000000002,
+          "pricingCompletionUsd": 11.399999999999999,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro",
+          "displayName": "MoonshotAI: Kimi K3.1 Pro",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.2403,
+          "pricingCompletionUsd": 8.402299999999999,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro:batch",
+          "displayName": "MoonshotAI: Kimi K3.1 Pro (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.372,
+          "pricingCompletionUsd": 5.582999999999999,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "motif-technologies/motif-3",
+          "displayName": "Motif Technologies: Motif 3",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 1.2,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nex-agi/nex-n2.5-pro",
+          "displayName": "Nex AGI: Nex-N2.5-Pro",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.075,
+          "pricingCompletionUsd": 0.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nex-agi/nex-n2.6",
+          "displayName": "Nex AGI: Nex-N2.6",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.12,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-30b-a3b",
+          "displayName": "NVIDIA: Nemotron 3 Nano 30B A3B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.06,
+          "pricingCompletionUsd": 0.24,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "displayName": "NVIDIA: Nemotron 3 Nano Omni (free)",
+          "contextWindow": 256000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b",
+          "displayName": "NVIDIA: Nemotron 3 Super",
+          "contextWindow": 262144,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.075,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "displayName": "NVIDIA: Nemotron 3 Ultra",
+          "contextWindow": 262144,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.5,
+          "pricingCompletionUsd": 2.2,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "displayName": "NVIDIA: Nemotron 3 Ultra (free)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning",
+          "displayName": "NVIDIA: Nemotron 3.5 Lightning",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.19999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "displayName": "NVIDIA: Nemotron 3.5 Lightning (free)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl",
+          "displayName": "NVIDIA: Nemotron 3.5 Super VL",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.47,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl:free",
+          "displayName": "NVIDIA: Nemotron 3.5 Super VL (free)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "nvidia/switchyard",
+          "displayName": "NVIDIA: Switchyard",
+          "contextWindow": 1000000,
+          "pricingPromptUsd": -1000000,
+          "pricingCompletionUsd": -1000000,
+          "autoTier": "fast",
+          "autoTierSource": "capability"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo-0613",
+          "displayName": "OpenAI: GPT-3.5 Turbo (older v0613)",
+          "contextWindow": 4095,
+          "maxOutputTokens": 3685,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 2,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo-16k",
+          "displayName": "OpenAI: GPT-3.5 Turbo 16k",
+          "contextWindow": 16385,
+          "maxOutputTokens": 4096,
+          "pricingPromptUsd": 3,
+          "pricingCompletionUsd": 4,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4",
+          "displayName": "OpenAI: GPT-4",
+          "contextWindow": 8191,
+          "maxOutputTokens": 4096,
+          "pricingPromptUsd": 30,
+          "pricingCompletionUsd": 60,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4.1",
+          "displayName": "OpenAI: GPT-4.1",
+          "contextWindow": 1047576,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 8,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4.1-mini",
+          "displayName": "OpenAI: GPT-4.1 Mini",
+          "contextWindow": 1047576,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.39999999999999997,
+          "pricingCompletionUsd": 1.5999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4.1-nano",
+          "displayName": "OpenAI: GPT-4.1 Nano",
+          "contextWindow": 1047576,
+          "maxOutputTokens": 942818,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4o",
+          "displayName": "OpenAI: GPT-4o",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4o-2024-05-13",
+          "displayName": "OpenAI: GPT-4o (2024-05-13)",
+          "contextWindow": 128000,
+          "maxOutputTokens": 4096,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 15,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4o-2024-08-06",
+          "displayName": "OpenAI: GPT-4o (2024-08-06)",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4o-2024-11-20",
+          "displayName": "OpenAI: GPT-4o (2024-11-20)",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4o-mini",
+          "displayName": "OpenAI: GPT-4o-mini",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-4o-mini-2024-07-18",
+          "displayName": "OpenAI: GPT-4o-mini (2024-07-18)",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5",
+          "displayName": "OpenAI: GPT-5",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5-mini",
+          "displayName": "OpenAI: GPT-5 Mini",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 2,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5-nano",
+          "displayName": "OpenAI: GPT-5 Nano",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5-nano:batch",
+          "displayName": "OpenAI: GPT-5 Nano (batch)",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.024999999999999998,
+          "pricingCompletionUsd": 0.19999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5-pro",
+          "displayName": "OpenAI: GPT-5 Pro",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 15,
+          "pricingCompletionUsd": 120,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.1",
+          "displayName": "OpenAI: GPT-5.1",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.1-codex",
+          "displayName": "OpenAI: GPT-5.1-Codex",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.1-codex-max",
+          "displayName": "OpenAI: GPT-5.1-Codex-Max",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.1-codex-mini",
+          "displayName": "OpenAI: GPT-5.1-Codex-Mini",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 2,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-5.2",
+          "displayName": "OpenAI: GPT-5.2",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1.75,
+          "pricingCompletionUsd": 14,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.2-codex",
+          "displayName": "OpenAI: GPT-5.2-Codex",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1.75,
+          "pricingCompletionUsd": 14,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.2-pro",
+          "displayName": "OpenAI: GPT-5.2 Pro",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 21,
+          "pricingCompletionUsd": 168,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.3-codex",
+          "displayName": "OpenAI: GPT-5.3-Codex",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1.75,
+          "pricingCompletionUsd": 14,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.4",
+          "displayName": "OpenAI: GPT-5.4",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 15,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.4-mini",
+          "displayName": "OpenAI: GPT-5.4 Mini",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.75,
+          "pricingCompletionUsd": 4.5,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.4-nano",
+          "displayName": "OpenAI: GPT-5.4 Nano",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.19999999999999998,
+          "pricingCompletionUsd": 1.25,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.4-pro",
+          "displayName": "OpenAI: GPT-5.4 Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 30,
+          "pricingCompletionUsd": 180,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.5",
+          "displayName": "OpenAI: GPT-5.5",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 30,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.5-pro",
+          "displayName": "OpenAI: GPT-5.5 Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 30,
+          "pricingCompletionUsd": 180,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-luna",
+          "displayName": "OpenAI: GPT-5.6 Luna",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.19999999999999998,
+          "pricingCompletionUsd": 1.2,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-luna-pro",
+          "displayName": "OpenAI: GPT-5.6 Luna Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.19999999999999998,
+          "pricingCompletionUsd": 1.2,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-luna-pro:batch",
+          "displayName": "OpenAI: GPT-5.6 Luna Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-luna:batch",
+          "displayName": "OpenAI: GPT-5.6 Luna (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-sol",
+          "displayName": "OpenAI: GPT-5.6 Sol",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 20,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-sol-pro",
+          "displayName": "OpenAI: GPT-5.6 Sol Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 20,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-sol-pro:batch",
+          "displayName": "OpenAI: GPT-5.6 Sol Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-sol:batch",
+          "displayName": "OpenAI: GPT-5.6 Sol (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-terra",
+          "displayName": "OpenAI: GPT-5.6 Terra",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 12,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-terra-pro",
+          "displayName": "OpenAI: GPT-5.6 Terra Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 12,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-terra-pro:batch",
+          "displayName": "OpenAI: GPT-5.6 Terra Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-5.6-terra:batch",
+          "displayName": "OpenAI: GPT-5.6 Terra (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/gpt-6-astra",
+          "displayName": "OpenAI: GPT-6 Astra",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 10,
+          "pricingCompletionUsd": 50,
+          "autoTier": "flagship",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-astra-pro",
+          "displayName": "OpenAI: GPT-6 Astra Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 10,
+          "pricingCompletionUsd": 50,
+          "autoTier": "flagship",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-astra-pro:batch",
+          "displayName": "OpenAI: GPT-6 Astra Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 25,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-astra:batch",
+          "displayName": "OpenAI: GPT-6 Astra (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 25,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-luna",
+          "displayName": "OpenAI: GPT-6 Luna",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-luna-pro",
+          "displayName": "OpenAI: GPT-6 Luna Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-luna-pro:batch",
+          "displayName": "OpenAI: GPT-6 Luna Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-luna:batch",
+          "displayName": "OpenAI: GPT-6 Luna (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-sol",
+          "displayName": "OpenAI: GPT-6 Sol",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-sol-pro",
+          "displayName": "OpenAI: GPT-6 Sol Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-sol-pro:batch",
+          "displayName": "OpenAI: GPT-6 Sol Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6-sol:batch",
+          "displayName": "OpenAI: GPT-6 Sol (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.1-sol",
+          "displayName": "OpenAI: GPT-6.1 Sol",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.1-sol-pro",
+          "displayName": "OpenAI: GPT-6.1 Sol Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.1-sol-pro:batch",
+          "displayName": "OpenAI: GPT-6.1 Sol Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.1-sol:batch",
+          "displayName": "OpenAI: GPT-6.1 Sol (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.1-terra",
+          "displayName": "OpenAI: GPT-6.1 Terra",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.1-terra-pro",
+          "displayName": "OpenAI: GPT-6.1 Terra Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.1-terra-pro:batch",
+          "displayName": "OpenAI: GPT-6.1 Terra Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.5,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.1-terra:batch",
+          "displayName": "OpenAI: GPT-6.1 Terra (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.5,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.2-astra",
+          "displayName": "OpenAI: GPT-6.2 Astra",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 8,
+          "pricingCompletionUsd": 40,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.2-astra-pro",
+          "displayName": "OpenAI: GPT-6.2 Astra Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 8,
+          "pricingCompletionUsd": 40,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.2-astra-pro:batch",
+          "displayName": "OpenAI: GPT-6.2 Astra Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 20,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.2-astra:batch",
+          "displayName": "OpenAI: GPT-6.2 Astra (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 20,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.2-sol",
+          "displayName": "OpenAI: GPT-6.2 Sol",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.2-sol-pro",
+          "displayName": "OpenAI: GPT-6.2 Sol Pro",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 10,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.2-sol-pro:batch",
+          "displayName": "OpenAI: GPT-6.2 Sol Pro (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-6.2-sol:batch",
+          "displayName": "OpenAI: GPT-6.2 Sol (batch)",
+          "contextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-audio",
+          "displayName": "OpenAI: GPT Audio",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 10
+        },
+        {
+          "id": "openai/gpt-audio-mini",
+          "displayName": "OpenAI: GPT Audio Mini",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.6,
+          "pricingCompletionUsd": 2.4
+        },
+        {
+          "id": "openai/gpt-chat-latest",
+          "displayName": "OpenAI: GPT Chat Latest",
+          "contextWindow": 400000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 30,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "displayName": "OpenAI: gpt-oss-120b",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-oss-120b:batch",
+          "displayName": "OpenAI: gpt-oss-120b (batch)",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.0296,
+          "pricingCompletionUsd": 0.136,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "displayName": "OpenAI: gpt-oss-20b",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.03,
+          "pricingCompletionUsd": 0.13,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-oss-20b:batch",
+          "displayName": "OpenAI: gpt-oss-20b (batch)",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.024,
+          "pricingCompletionUsd": 0.112,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "displayName": "OpenAI: gpt-oss-safeguard-20b",
+          "contextWindow": 131072,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.075,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openai/o3",
+          "displayName": "OpenAI: o3",
+          "contextWindow": 200000,
+          "maxOutputTokens": 100000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 8,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openai/o3-pro",
+          "displayName": "OpenAI: o3 Pro",
+          "contextWindow": 200000,
+          "maxOutputTokens": 100000,
+          "pricingPromptUsd": 20,
+          "pricingCompletionUsd": 80,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "openrouter/auto",
+          "displayName": "Auto Router",
+          "contextWindow": 2000000,
+          "pricingPromptUsd": -1000000,
+          "pricingCompletionUsd": -1000000,
+          "autoTier": "fast",
+          "autoTierSource": "capability"
+        },
+        {
+          "id": "openrouter/auto-beta",
+          "displayName": "Auto Router (Beta)",
+          "contextWindow": 2000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": -1000000,
+          "pricingCompletionUsd": -1000000,
+          "autoTier": "flagship",
+          "autoTierSource": "capability"
+        },
+        {
+          "id": "openrouter/auto-code",
+          "displayName": "Auto Code",
+          "contextWindow": 2000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": -1000000,
+          "pricingCompletionUsd": -1000000,
+          "autoTier": "flagship",
+          "autoTierSource": "capability"
+        },
+        {
+          "id": "openrouter/bodybuilder",
+          "displayName": "Body Builder (beta)",
+          "contextWindow": 128000,
+          "pricingPromptUsd": -1000000,
+          "pricingCompletionUsd": -1000000,
+          "autoTier": "fast",
+          "autoTierSource": "capability"
+        },
+        {
+          "id": "openrouter/free",
+          "displayName": "Free Models Router",
+          "contextWindow": 200000,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "openrouter/fusion",
+          "displayName": "OpenRouter: Fusion",
+          "contextWindow": 1000000,
+          "pricingPromptUsd": -1000000,
+          "pricingCompletionUsd": -1000000,
+          "autoTier": "fast",
+          "autoTierSource": "capability"
+        },
+        {
+          "id": "openrouter/pareto-code",
+          "displayName": "Pareto Code Router",
+          "contextWindow": 2000000,
+          "pricingPromptUsd": -1000000,
+          "pricingCompletionUsd": -1000000,
+          "autoTier": "fast",
+          "autoTierSource": "capability"
+        },
+        {
+          "id": "particle-ai/particle-1",
+          "displayName": "Particle AI: Particle-1",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.07,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "particle-ai/particle-1:free",
+          "displayName": "Particle AI: Particle-1 (free)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "perceptron/perceptron-mk1.5",
+          "displayName": "Perceptron: Perceptron Mk1.5",
+          "contextWindow": 36864,
+          "maxOutputTokens": 8192,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 1.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "prism-ml/ternary-bonsai-2-27b",
+          "displayName": "PrismML: Ternary Bonsai 2 27B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.075,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "prism-ml/ternary-bonsai-2-9b",
+          "displayName": "PrismML: Ternary Bonsai 2 9B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.08,
+          "pricingCompletionUsd": 0.13,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen-2.5-72b-instruct",
+          "displayName": "Qwen2.5 72B Instruct",
+          "contextWindow": 32768,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.36,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen-plus",
+          "displayName": "Qwen: Qwen-Plus",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.26,
+          "pricingCompletionUsd": 0.78,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-14b",
+          "displayName": "Qwen: Qwen3 14B",
+          "contextWindow": 40960,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.12,
+          "pricingCompletionUsd": 0.24,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b-2507",
+          "displayName": "Qwen: Qwen3 235B A22B Instruct 2507",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.14,
+          "pricingCompletionUsd": 0.7999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b-thinking-2507",
+          "displayName": "Qwen: Qwen3 235B A22B Thinking 2507",
+          "contextWindow": 128000,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.44999999999999996,
+          "pricingCompletionUsd": 3.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b",
+          "displayName": "Qwen: Qwen3 30B A3B",
+          "contextWindow": 40960,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.12,
+          "pricingCompletionUsd": 0.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b-instruct-2507",
+          "displayName": "Qwen: Qwen3 30B A3B Instruct 2507",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-32b",
+          "displayName": "Qwen: Qwen3 32B",
+          "contextWindow": 40960,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.08,
+          "pricingCompletionUsd": 0.28,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-coder",
+          "displayName": "Qwen: Qwen3 Coder 480B A35B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 1,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-coder-30b-a3b-instruct",
+          "displayName": "Qwen: Qwen3 Coder 30B A3B Instruct",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.07,
+          "pricingCompletionUsd": 0.28,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-coder-flash",
+          "displayName": "Qwen: Qwen3 Coder Flash",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.195,
+          "pricingCompletionUsd": 0.975,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-coder-next",
+          "displayName": "Qwen: Qwen3 Coder Next",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.12,
+          "pricingCompletionUsd": 0.7999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-next-80b-a3b-instruct",
+          "displayName": "Qwen: Qwen3 Next 80B A3B Instruct",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 1.1,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-vl-235b-a22b-instruct",
+          "displayName": "Qwen: Qwen3 VL 235B A22B Instruct",
+          "contextWindow": 131072,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.21,
+          "pricingCompletionUsd": 1.9,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-vl-30b-a3b-instruct",
+          "displayName": "Qwen: Qwen3 VL 30B A3B Instruct",
+          "contextWindow": 262144,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3-vl-8b-instruct",
+          "displayName": "Qwen: Qwen3 VL 8B Instruct",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 0.75,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.5-122b-a10b",
+          "displayName": "Qwen: Qwen3.5-122B-A10B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.26,
+          "pricingCompletionUsd": 2.08,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.5-27b",
+          "displayName": "Qwen: Qwen3.5-27B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 81920,
+          "pricingPromptUsd": 0.26,
+          "pricingCompletionUsd": 2.6,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.5-35b-a3b",
+          "displayName": "Qwen: Qwen3.5-35B-A3B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 81920,
+          "pricingPromptUsd": 0.14,
+          "pricingCompletionUsd": 1,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.5-397b-a17b",
+          "displayName": "Qwen: Qwen3.5 397B A17B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 81920,
+          "pricingPromptUsd": 0.44999999999999996,
+          "pricingCompletionUsd": 3,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.5-9b",
+          "displayName": "Qwen: Qwen3.5-9B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.16999999999999998,
+          "pricingCompletionUsd": 0.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.5-flash-02-23",
+          "displayName": "Qwen: Qwen3.5-Flash",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.065,
+          "pricingCompletionUsd": 0.26,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.5-plus-02-15",
+          "displayName": "Qwen: Qwen3.5 Plus 2026-02-15",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.26,
+          "pricingCompletionUsd": 1.56,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.5-plus-20260420",
+          "displayName": "Qwen: Qwen3.5 Plus 2026-04-20",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 1.7999999999999998,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.6-27b",
+          "displayName": "Qwen: Qwen3.6 27B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 81920,
+          "pricingPromptUsd": 0.32,
+          "pricingCompletionUsd": 3.1999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.6-35b-a3b",
+          "displayName": "Qwen: Qwen3.6 35B A3B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.8899999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.6-flash",
+          "displayName": "Qwen: Qwen3.6 Flash",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.1875,
+          "pricingCompletionUsd": 1.125,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.6-plus",
+          "displayName": "Qwen: Qwen3.6 Plus",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.325,
+          "pricingCompletionUsd": 1.95,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.7-flash",
+          "displayName": "Qwen: Qwen3.7 Flash",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.03,
+          "pricingCompletionUsd": 0.13,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.7-max",
+          "displayName": "Qwen: Qwen3.7 Max",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1.475,
+          "pricingCompletionUsd": 4.425,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.7-plus",
+          "displayName": "Qwen: Qwen3.7 Plus",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.32,
+          "pricingCompletionUsd": 1.28,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.7-plus:batch",
+          "displayName": "Qwen: Qwen3.7 Plus (batch)",
+          "contextWindow": 262144,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.22999999999999998,
+          "pricingCompletionUsd": 0.9199999999999999,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.8-2.4t-a95b",
+          "displayName": "Qwen: Qwen3.8 2.4T A95B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "displayName": "Qwen: Qwen3.8 27B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.035,
+          "pricingCompletionUsd": 1.5,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.8-27b:batch",
+          "displayName": "Qwen: Qwen3.8 27B (batch)",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.16,
+          "pricingCompletionUsd": 2,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen3.8-flash",
+          "displayName": "Qwen: Qwen3.8 Flash",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.47,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.8-max-0902",
+          "displayName": "Qwen: Qwen3.8 Max (0902)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.8-max-0902:batch",
+          "displayName": "Qwen: Qwen3.8 Max (0902) (batch)",
+          "contextWindow": 262144,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1.15,
+          "pricingCompletionUsd": 3.45,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.8-max-prime",
+          "displayName": "Qwen: Qwen3.8 Max Prime",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 4,
+          "pricingCompletionUsd": 12,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "qwen/qwen3.8-omni-flash",
+          "displayName": "Qwen: Qwen3.8 Omni Flash",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.47,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "qwen/qwen4-max",
+          "displayName": "Qwen: Qwen4 Max",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1.4249999999999998,
+          "pricingCompletionUsd": 4.2749999999999995,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "radixark/daisyrose-27b",
+          "displayName": "RadixArk: DaisyRose 27B",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 1.875,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "recursive/flint-v1.0:free",
+          "displayName": "Recursive: Flint (free)",
+          "contextWindow": 262144,
+          "maxOutputTokens": 235929,
+          "pricingPromptUsd": 0,
+          "pricingCompletionUsd": 0,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "reflection/beam-1.0-501b-a23b",
+          "displayName": "Reflection: Beam 1.0 501B A23B",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.25,
+          "pricingCompletionUsd": 1,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "rekaai/reka-edge",
+          "displayName": "Reka Edge",
+          "contextWindow": 16384,
+          "maxOutputTokens": 14745,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.09999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "relace/relace-search",
+          "displayName": "Relace: Relace Search",
+          "contextWindow": 256000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 3,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "ricursiveai/ripple-65b-preview",
+          "displayName": "Ricursive: Ripple 65B Preview",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.09999999999999999,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "sakana/fugu-max",
+          "displayName": "Sakana: Fugu Max",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "sakana/fugu-ultra",
+          "displayName": "Sakana: Fugu Ultra",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 30,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "sakana/fugu-ultra-v2",
+          "displayName": "Sakana: Fugu Ultra v2",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 5,
+          "pricingCompletionUsd": 30,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "sakana/sakana-namazu",
+          "displayName": "Sakana: Sakana Namazu",
+          "contextWindow": 262144,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.95,
+          "pricingCompletionUsd": 4,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "stepfun/step-3.7-flash",
+          "displayName": "StepFun: Step 3.7 Flash",
+          "contextWindow": 256000,
+          "maxOutputTokens": 230400,
+          "pricingPromptUsd": 0.19999999999999998,
+          "pricingCompletionUsd": 1.15,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "stepfun/step-5-preview",
+          "displayName": "StepFun: Step 5 Preview",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 2.7,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "tencent/hy3",
+          "displayName": "Tencent: Hy3",
+          "contextWindow": 262144,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": 0.13199999999999998,
+          "pricingCompletionUsd": 0.5279999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "tencent/hy4",
+          "displayName": "Tencent: Hy4",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.417,
+          "pricingCompletionUsd": 1.2505,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "tencent/hy4-flash",
+          "displayName": "Tencent: Hy4 flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.035,
+          "pricingCompletionUsd": 0.14049999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "tencent/hy4-preview",
+          "displayName": "Tencent: Hy4 preview",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 64000,
+          "pricingPromptUsd": 0.834,
+          "pricingCompletionUsd": 2.501,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "thinkingmachines/inkling",
+          "displayName": "Thinking Machines: Inkling",
+          "contextWindow": 524288,
+          "maxOutputTokens": 471859,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 4.05,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "thinkingmachines/inkling-2-mini",
+          "displayName": "Thinking Machines: Inkling 2 Mini",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "pricingPromptUsd": 0.075,
+          "pricingCompletionUsd": 0.3,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "thinkingmachines/inkling-2-small",
+          "displayName": "Thinking Machines: Inkling 2 Small",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 1,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "thinkingmachines/inkling-small",
+          "displayName": "Thinking Machines: Inkling Small",
+          "contextWindow": 524288,
+          "maxOutputTokens": 262144,
+          "pricingPromptUsd": 0.44999999999999996,
+          "pricingCompletionUsd": 1.2,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "thinkingmachines/inkling-small:batch",
+          "displayName": "Thinking Machines: Inkling Small (batch)",
+          "contextWindow": 524288,
+          "maxOutputTokens": 262144,
+          "pricingPromptUsd": 0.36,
+          "pricingCompletionUsd": 0.96,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "typesafe/jev-router",
+          "displayName": "TypeSafe: Jev Router",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "pricingPromptUsd": -1000000,
+          "pricingCompletionUsd": -1000000,
+          "autoTier": "flagship",
+          "autoTierSource": "capability"
+        },
+        {
+          "id": "unbiased/pareto-26.10",
+          "displayName": "Pareto 26.10",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.7999999999999999,
+          "pricingCompletionUsd": 3.1999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "unbiased/pareto-26.10-preview",
+          "displayName": "Pareto 26.10 Preview",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.7999999999999999,
+          "pricingCompletionUsd": 3.1999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "unbiased/pareto-26.9",
+          "displayName": "Pareto 26.9",
+          "contextWindow": 262144,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 2.5,
+          "pricingCompletionUsd": 7.5,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "upstage/solar-mini-4-5",
+          "displayName": "Upstage: Solar Mini 4.5 (Preview)",
+          "contextWindow": 524288,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.01,
+          "pricingCompletionUsd": 0.04,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "upstage/solar-mini4",
+          "displayName": "Upstage: Solar Mini 4",
+          "contextWindow": 524288,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.049999999999999996,
+          "pricingCompletionUsd": 0.19999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "upstage/solar-pro-4-contributor",
+          "displayName": "Upstage: Solar Pro 4 Contributor",
+          "contextWindow": 524288,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.09,
+          "pricingCompletionUsd": 0.36,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "upstage/solar-pro4",
+          "displayName": "Upstage: Solar Pro 4",
+          "contextWindow": 524288,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.6,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "x-ai/grok-4.20",
+          "displayName": "SpaceXSI: Grok 4.20",
+          "contextWindow": 2000000,
+          "maxOutputTokens": 1800000,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "x-ai/grok-4.3",
+          "displayName": "SpaceXSI: Grok 4.3",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 900000,
+          "pricingPromptUsd": 1.25,
+          "pricingCompletionUsd": 2.5,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "x-ai/grok-4.3:batch",
+          "displayName": "SpaceXSI: Grok 4.3 (batch)",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 900000,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 2,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "x-ai/grok-4.5",
+          "displayName": "SpaceXSI: Grok 4.5",
+          "contextWindow": 500000,
+          "maxOutputTokens": 450000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "x-ai/grok-4.6",
+          "displayName": "SpaceXSI: Grok 4.6",
+          "contextWindow": 500000,
+          "maxOutputTokens": 450000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "x-ai/grok-4.6:batch",
+          "displayName": "SpaceXSI: Grok 4.6 (batch)",
+          "contextWindow": 500000,
+          "maxOutputTokens": 450000,
+          "pricingPromptUsd": 1.5999999999999999,
+          "pricingCompletionUsd": 4.8,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "x-ai/grok-4.7",
+          "displayName": "SpaceXSI: Grok 4.7",
+          "contextWindow": 500000,
+          "maxOutputTokens": 450000,
+          "pricingPromptUsd": 2,
+          "pricingCompletionUsd": 6,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "x-ai/grok-4.7:batch",
+          "displayName": "SpaceXSI: Grok 4.7 (batch)",
+          "contextWindow": 500000,
+          "maxOutputTokens": 450000,
+          "pricingPromptUsd": 1.5999999999999999,
+          "pricingCompletionUsd": 4.8,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "xiaomi/mimo-v2.6-flash",
+          "displayName": "Xiaomi: MiMo-V2.6-Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.14,
+          "pricingCompletionUsd": 0.28,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "xiaomi/mimo-v2.6-flash-mopd",
+          "displayName": "Xiaomi: MiMo-V2.6-Flash-MOPD",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.15,
+          "pricingCompletionUsd": 0.42,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "xiaomi/mimo-v2.6-pro",
+          "displayName": "Xiaomi: MiMo-V2.6-Pro",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.435,
+          "pricingCompletionUsd": 0.87,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+          "displayName": "Xiaomi: MiMo-V2.6-Pro-UltraSpeed",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 4.35,
+          "pricingCompletionUsd": 8.7,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "z-ai/glm-4.5",
+          "displayName": "Z.ai: GLM 4.5",
+          "contextWindow": 131072,
+          "maxOutputTokens": 98304,
+          "pricingPromptUsd": 0.6,
+          "pricingCompletionUsd": 2.2,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-4.5-air",
+          "displayName": "Z.ai: GLM 4.5 Air",
+          "contextWindow": 131072,
+          "maxOutputTokens": 98304,
+          "pricingPromptUsd": 0.13,
+          "pricingCompletionUsd": 0.85,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "z-ai/glm-4.5v",
+          "displayName": "Z.ai: GLM 4.5V",
+          "contextWindow": 65536,
+          "maxOutputTokens": 16384,
+          "pricingPromptUsd": 0.6,
+          "pricingCompletionUsd": 1.7999999999999998,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "z-ai/glm-4.6",
+          "displayName": "Z.ai: GLM 4.6",
+          "contextWindow": 202752,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.5,
+          "pricingCompletionUsd": 2,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-4.6v",
+          "displayName": "Z.ai: GLM 4.6V",
+          "contextWindow": 131072,
+          "maxOutputTokens": 32768,
+          "pricingPromptUsd": 0.3,
+          "pricingCompletionUsd": 0.8999999999999999,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "z-ai/glm-4.7",
+          "displayName": "Z.ai: GLM 4.7",
+          "contextWindow": 204800,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.6,
+          "pricingCompletionUsd": 2.2,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-4.7-flash",
+          "displayName": "Z.ai: GLM 4.7 Flash",
+          "contextWindow": 131072,
+          "maxOutputTokens": 117964,
+          "pricingPromptUsd": 0.060500000000000005,
+          "pricingCompletionUsd": 0.39999999999999997,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5",
+          "displayName": "Z.ai: GLM 5",
+          "contextWindow": 202752,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1,
+          "pricingCompletionUsd": 3.1999999999999997,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5-turbo",
+          "displayName": "Z.ai: GLM 5 Turbo",
+          "contextWindow": 202752,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1.2,
+          "pricingCompletionUsd": 4,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "z-ai/glm-5.1",
+          "displayName": "Z.ai: GLM 5.1",
+          "contextWindow": 202752,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1.4,
+          "pricingCompletionUsd": 4.4,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5.2",
+          "displayName": "Z.ai: GLM 5.2",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.62,
+          "pricingCompletionUsd": 2.42,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5.2:batch",
+          "displayName": "Z.ai: GLM 5.2 (batch)",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.322,
+          "pricingCompletionUsd": 0.989,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5.3",
+          "displayName": "Z.ai: GLM 5.3",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.0699,
+          "pricingCompletionUsd": 1.4,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "displayName": "Z.ai: GLM 5.3 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 943718,
+          "pricingPromptUsd": 0.12,
+          "pricingCompletionUsd": 0.38,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5.3-flash:batch",
+          "displayName": "Z.ai: GLM 5.3 Flash (batch)",
+          "contextWindow": 1048575,
+          "maxOutputTokens": 943717,
+          "pricingPromptUsd": 0.023,
+          "pricingCompletionUsd": 0.068,
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5.3-flashx",
+          "displayName": "Z.ai: GLM 5.3 FlashX",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.37,
+          "pricingCompletionUsd": 1.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "z-ai/glm-5.3-flashx-legal",
+          "displayName": "Z.ai: GLM 5.3 FlashX Legal",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 0.37,
+          "pricingCompletionUsd": 1.25,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "z-ai/glm-5.3-prime",
+          "displayName": "Z.ai: GLM 5.3 Prime",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1.68,
+          "pricingCompletionUsd": 5.28,
+          "autoTier": "mid",
+          "autoTierSource": "pricing"
+        },
+        {
+          "id": "z-ai/glm-5.3:batch",
+          "displayName": "Z.ai: GLM 5.3 (batch)",
+          "contextWindow": 1048575,
+          "maxOutputTokens": 943717,
+          "pricingPromptUsd": 0.28,
+          "pricingCompletionUsd": 1.249,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "z-ai/glm-5v-turbo",
+          "displayName": "Z.ai: GLM 5V Turbo",
+          "contextWindow": 202752,
+          "maxOutputTokens": 131072,
+          "pricingPromptUsd": 1.2,
+          "pricingCompletionUsd": 4,
+          "autoTier": "fast",
+          "autoTierSource": "pricing"
+        }
+      ],
+      "lastRefreshAt": 1795569988176,
+      "tierMapping": {
+        "flagship": "~anthropic/claude-fable-latest",
+        "mid": "@preset/clip",
+        "fast": "@preset/alibaba"
+      },
+      "tierOverrides": {
+        "fast": "openrouter/free",
+        "mid": "qwen/qwen3.8-flash",
+        "flagship": "google/gemini-3.8-flash"
+      },
+      "awsAuthMode": "api-key"
+    },
+    {
+      "id": "gemini-2",
+      "type": "gemini",
+      "displayName": "Google Gemini",
+      "enabled": true,
+      "apiKey": "enc:v1:djEx47Sbt5FwdEnbF94Z9QsOsJ56JqU5h33yV6yk72WWHhR4/u4+BwwhF+i9UVvkM77kqz4beAF3cLwRv5zlW3g21Q==",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "awsAuthMode": "api-key",
+      "discoveredModels": [
+        {
+          "id": "gemini-robotics-er-2-streaming-preview",
+          "displayName": "Gemini Robotics-ER 2 Streaming Preview"
+        },
+        {
+          "id": "gemini-robotics-er-2-preview",
+          "displayName": "Gemini Robotics-ER 2 Preview"
+        },
+        {
+          "id": "gemini-pro-latest",
+          "displayName": "Gemini Pro Latest",
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-omni-flash-preview",
+          "displayName": "Gemini Omni Flash Preview"
+        },
+        {
+          "id": "gemini-omni-1.1-flash",
+          "displayName": "Gemini Omni 1.1 Flash"
+        },
+        {
+          "id": "gemini-nano-banana-2.1",
+          "displayName": "Nano Banana 2.1"
+        },
+        {
+          "id": "gemini-flash-lite-latest",
+          "displayName": "Gemini Flash-Lite Latest",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-flash-latest",
+          "displayName": "Gemini Flash Latest"
+        },
+        {
+          "id": "gemini-embedding-2-preview",
+          "displayName": "Gemini Embedding 2 Preview"
+        },
+        {
+          "id": "gemini-embedding-2",
+          "displayName": "Gemini Embedding 2"
+        },
+        {
+          "id": "gemini-embedding-001",
+          "displayName": "Gemini Embedding 001"
+        },
+        {
+          "id": "gemini-4-argon",
+          "displayName": "Gemini 4 Argon"
+        },
+        {
+          "id": "gemini-3.8-live-extended-thinking",
+          "displayName": "Gemini 3.8 Live Extended Thinking"
+        },
+        {
+          "id": "gemini-3.8-live",
+          "displayName": "Gemini 3.8 Live"
+        },
+        {
+          "id": "gemini-3.8-flash-tts",
+          "displayName": "Gemini 3.8 Flash TTS"
+        },
+        {
+          "id": "gemini-3.8-flash-lite-tts",
+          "displayName": "Gemini 3.8 Flash Lite TTS"
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.7-flash",
+          "displayName": "Gemini 3.7 Flash",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.6-flash",
+          "displayName": "Gemini 3.6 Flash",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.5-transcribe-live",
+          "displayName": "Gemini 3.5 Transcribe Live"
+        },
+        {
+          "id": "gemini-3.5-transcribe",
+          "displayName": "Gemini 3.5 Transcribe"
+        },
+        {
+          "id": "gemini-3.5-live-translate-preview",
+          "displayName": "Gemini 3.5 Live Translate Preview"
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "displayName": "Gemini 3.5 Flash Lite",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.5-flash",
+          "displayName": "Gemini 3.5 Flash",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.1-pro-preview-customtools",
+          "displayName": "Gemini 3.1 Pro Preview Custom Tools",
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "displayName": "Gemini 3.1 Pro Preview",
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.1-flash-tts-preview",
+          "displayName": "Gemini 3.1 Flash TTS Preview"
+        },
+        {
+          "id": "gemini-3.1-flash-live-preview",
+          "displayName": "Gemini 3.1 Flash Live Preview",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "displayName": "Gemini 3.1 Flash Lite Preview",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.1-flash-lite-image",
+          "displayName": "Nano Banana 2 Lite"
+        },
+        {
+          "id": "gemini-3.1-flash-lite",
+          "displayName": "Gemini 3.1 Flash Lite",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-3.1-flash-image-preview",
+          "displayName": "Nano Banana 2"
+        },
+        {
+          "id": "gemini-3.1-flash-image",
+          "displayName": "Nano Banana 2"
+        },
+        {
+          "id": "gemini-3-pro-image-preview",
+          "displayName": "Nano Banana Pro"
+        },
+        {
+          "id": "gemini-3-pro-image",
+          "displayName": "Nano Banana Pro"
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "displayName": "Gemini 3 Flash Preview",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-2.5-pro-preview-tts",
+          "displayName": "Gemini 2.5 Pro Preview TTS"
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "displayName": "Gemini 2.5 Pro",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 8192,
+          "autoTier": "flagship",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-2.5-flash-preview-tts",
+          "displayName": "Gemini 2.5 Flash Preview TTS"
+        },
+        {
+          "id": "gemini-2.5-flash-native-audio-preview-12-2025",
+          "displayName": "Gemini 2.5 Flash Native Audio Preview 12-2025"
+        },
+        {
+          "id": "gemini-2.5-flash-native-audio-preview-09-2025",
+          "displayName": "Gemini 2.5 Flash Native Audio Preview 09-2025"
+        },
+        {
+          "id": "gemini-2.5-flash-native-audio-latest",
+          "displayName": "Gemini 2.5 Flash Native Audio Latest"
+        },
+        {
+          "id": "gemini-2.5-flash-lite",
+          "displayName": "Gemini 2.5 Flash-Lite",
+          "autoTier": "fast",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-2.5-flash-image",
+          "displayName": "Nano Banana"
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "displayName": "Gemini 2.5 Flash",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 8192,
+          "autoTier": "mid",
+          "autoTierSource": "pattern"
+        },
+        {
+          "id": "gemini-2.5-computer-use-preview-10-2025",
+          "displayName": "Gemini 2.5 Computer Use Preview 10-2025"
+        }
+      ],
+      "lastRefreshAt": 1792725020816,
+      "tierMapping": {
+        "flagship": "gemini-pro-latest",
+        "fast": "gemini-flash-lite-latest",
+        "mid": "gemini-2.5-flash"
+      },
+      "tierOverrides": {
+        "mid": "gemini-3.8-flash",
+        "flagship": "gemini-3.8-flash",
+        "fast": "gemini-3.8-flash"
+      }
+    }
+  ],
+  "activeProviderId": "openrouter-main",
+  "defaultMainModelTier": "mid",
+  "_layoutMigrationStatus": "complete",
+  "_globalStorageMigrated": true,
+  "_forcedWorkflowVaultMigrated": true,
+  "_mcpPerModeMigrated": true,
+  "_orphanExcludeLegacyCleaned": true,
+  "_freshnessVerdictLiteralsMigrated": true,
+  "_parentDirMigrated": true,
+  "_pluginDataDirsMigrated": true,
+  "_legacyVaultDirsCleaned": true,
+  "_historyRepairStatus": "complete",
+  "schemaVersion": "2026.5.15",
+  "inlineActions": {
+    "floatingMenuEnabled": true
+  },
+  "_encrypted": true
+}

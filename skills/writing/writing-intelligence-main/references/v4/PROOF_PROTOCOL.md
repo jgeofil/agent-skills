@@ -106,3 +106,24 @@ A waiver dies when its sentence changes. You cannot waive a claim and then rewri
 **It does not adjudicate source quality.** Surface what is knowable — date, origin, conflicts with other supplied sources — and leave the judgment with the author and their reviewers.
 
 **It does not search for sources.** If no source supports a claim, the answer is `needs_source`, not a constructed citation. Offering to search, where searching is available, is fine. Inventing is never.
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 13 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/AUTHORSHIP_GRAPH\|AUTHORSHIP_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CANONICAL_HASHING\|CANONICAL_HASHING]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONCEPT_REGISTRY\|CONCEPT_REGISTRY]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/EVIDENCE_ANCHORS\|EVIDENCE_ANCHORS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/JUDGMENT_TIER\|JUDGMENT_TIER]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_CAPSULES\|PROOF_CAPSULES]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_OBLIGATIONS\|PROOF_OBLIGATIONS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/RIGHTS_AND_CONSENT\|RIGHTS_AND_CONSENT]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_IR\|SEMANTIC_IR]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/STALENESS\|STALENESS]] |
+<!-- /vault-operator:incoming-links sha="245db791" -->

@@ -464,3 +464,25 @@ When local files under `datasets/<suite>/` or `evaluators/<suite>/` change, run 
 
 - Hosted: always pass `--no-prompt`.
 - Prompt: all required values (project endpoint, agent name, model deployment) must come from the user message or `azd env get-values`; missing values should fail loudly rather than prompt.
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 14 Notes link here
+> | Note |
+> | --- |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/agent-optimizer/agent-optimizer\|agent-optimizer]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/observe/references/continuous-eval\|continuous-eval]] |
+> | [[skills/development-vendor/microsoft-foundry/project/create/create-foundry-project\|create-foundry-project]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/create-hosted\|create-hosted]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/create-managed-harness\|create-managed-harness]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/create-voice\|create-voice]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/observe/references/deploy-and-setup\|deploy-and-setup]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/eval-datasets/eval-datasets\|eval-datasets]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/eval-datasets/references/eval-regression\|eval-regression]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/invocations-ws/invocations-ws\|invocations-ws]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/references/local-run\|local-run]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/observe/observe\|observe]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/routine/routine\|routine]] |
+> | [[skills/development-vendor/microsoft-foundry/SKILL\|SKILL]] |
+<!-- /vault-operator:incoming-links sha="4a33056c" -->

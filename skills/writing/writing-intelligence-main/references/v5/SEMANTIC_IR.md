@@ -389,3 +389,27 @@ against the prior table version with the period named in the text.
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 16 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/ARGUMENT_GRAPH\|ARGUMENT_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/AUTHORSHIP_GRAPH\|AUTHORSHIP_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CANONICAL_HASHING\|CANONICAL_HASHING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COMPILER_MODEL\|COMPILER_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONCEPT_REGISTRY\|CONCEPT_REGISTRY]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/EVIDENCE_ANCHORS\|EVIDENCE_ANCHORS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/EXECUTABLE_MEANING\|EXECUTABLE_MEANING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MERGE_PROTOCOL\|MERGE_PROTOCOL]] |
+> | [[skills/writing/writing-intelligence-main/docs/MIGRATION_v4_to_v5\|MIGRATION_v4_to_v5]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_OBLIGATIONS\|PROOF_OBLIGATIONS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_DIFF\|SEMANTIC_DIFF]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_IR\|SEMANTIC_IR]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/STORYWORLD_OS\|STORYWORLD_OS]] |
+<!-- /vault-operator:incoming-links sha="2764bc80" -->

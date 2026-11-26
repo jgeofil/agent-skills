@@ -1,0 +1,45 @@
+{
+  "editorStatus": {
+    "isTextInserting": false
+  },
+  "providers": [
+    {
+      "tag": "OpenRouter",
+      "vendor": "OpenRouter",
+      "options": {
+        "apiKey": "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",
+        "baseURL": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "mistralai/mistral-medium-3-5",
+        "parameters": {}
+      }
+    }
+  ],
+  "systemTags": [
+    "System"
+  ],
+  "newChatTags": [
+    "NewChat",
+    "Session"
+  ],
+  "userTags": [
+    "User"
+  ],
+  "roleEmojis": {
+    "assistant": "✨",
+    "system": "🔧",
+    "newChat": "🚀",
+    "user": "💬"
+  },
+  "promptTemplates": [],
+  "enableInternalLink": true,
+  "enableInternalLinkForAssistantMsg": false,
+  "answerDelayInMilliseconds": 2000,
+  "confirmRegenerate": true,
+  "enableTagSuggest": true,
+  "tagSuggestMaxLineLength": 24,
+  "enableExportToJSONL": true,
+  "enableReplaceTag": false,
+  "enableDefaultSystemMsg": true,
+  "defaultSystemMsg": "",
+  "enableStreamLog": false
+}
