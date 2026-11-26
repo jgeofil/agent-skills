@@ -137,6 +137,7 @@ Verification checklist:
 - [Toolbox Docs](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/toolbox)
 - [Configure tools in a toolbox](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/toolbox#configure-tools)
 - [Supported Toolbox Scenarios (sample-side reference)](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/SUPPORTED_TOOLBOX_SCENARIOS.md)
+<<<<<<< HEAD
 
 
 <!-- vault-operator:incoming-links -->
@@ -157,3 +158,5 @@ Verification checklist:
 > | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-work-iq\|tool-work-iq]] |
 > | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/toolbox\|toolbox]] |
 <!-- /vault-operator:incoming-links sha="65861f34" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4

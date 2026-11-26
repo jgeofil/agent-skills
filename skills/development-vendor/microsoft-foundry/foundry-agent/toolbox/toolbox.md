@@ -106,6 +106,7 @@ Toolboxes speak **MCP** (JSON-RPC 2.0 over HTTP POST). For protocol methods, too
 - [Tool Catalog](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)
 - [Foundry Toolkit (VS Code)](https://code.visualstudio.com/docs/intelligentapps/tool-catalog)
 - [Foundry Portal](https://ai.azure.com/)
+<<<<<<< HEAD
 
 
 <!-- vault-operator:incoming-links -->
@@ -127,3 +128,5 @@ Toolboxes speak **MCP** (JSON-RPC 2.0 over HTTP POST). For protocol methods, too
 > | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/toolbox-azd\|toolbox-azd]] |
 > | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/references/use-toolbox-in-hosted-agent\|use-toolbox-in-hosted-agent]] |
 <!-- /vault-operator:incoming-links sha="4ba40ca5" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4

@@ -464,6 +464,7 @@ When local files under `datasets/<suite>/` or `evaluators/<suite>/` change, run 
 
 - Hosted: always pass `--no-prompt`.
 - Prompt: all required values (project endpoint, agent name, model deployment) must come from the user message or `azd env get-values`; missing values should fail loudly rather than prompt.
+<<<<<<< HEAD
 
 
 <!-- vault-operator:incoming-links -->
@@ -486,3 +487,5 @@ When local files under `datasets/<suite>/` or `evaluators/<suite>/` change, run 
 > | [[skills/development-vendor/microsoft-foundry/foundry-agent/routine/routine\|routine]] |
 > | [[skills/development-vendor/microsoft-foundry/SKILL\|SKILL]] |
 <!-- /vault-operator:incoming-links sha="4a33056c" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4

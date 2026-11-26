@@ -97,6 +97,7 @@ For an **OAuth2** MCP connection (BYO custom app or Foundry-managed connector) w
 
 - [toolbox.md § MCP endpoint URL format](../toolbox.md#mcp-endpoint-url-format)
 - [toolbox.md § The flow](../toolbox.md#the-flow) — the create→deploy steps
+<<<<<<< HEAD
 
 
 <!-- vault-operator:incoming-links -->
@@ -121,3 +122,5 @@ For an **OAuth2** MCP connection (BYO custom app or Foundry-managed connector) w
 > | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-work-iq\|tool-work-iq]] |
 > | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/toolbox\|toolbox]] |
 <!-- /vault-operator:incoming-links sha="3e2d2fed" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4

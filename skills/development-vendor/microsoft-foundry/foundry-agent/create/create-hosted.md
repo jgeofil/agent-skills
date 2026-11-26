@@ -353,6 +353,7 @@ Run `azd ai agent doctor --output json` to surface failing checks with `suggesti
 - Invoke the deployed agent -> [invoke/invoke.md](../invoke/invoke.md)
 - Evaluate / optimize -> [observe/observe.md](../observe/observe.md)
 - Diagnose failures -> [troubleshoot/troubleshoot.md](../troubleshoot/troubleshoot.md)
+<<<<<<< HEAD
 
 
 <!-- vault-operator:incoming-links -->
@@ -371,3 +372,5 @@ Run `azd ai agent doctor --output json` to surface failing checks with `suggesti
 > | [[skills/development-vendor/microsoft-foundry/SKILL\|SKILL]] |
 > | [[skills/development-vendor/microsoft-foundry/references/standard-agent-setup\|standard-agent-setup]] |
 <!-- /vault-operator:incoming-links sha="244fa38b" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4

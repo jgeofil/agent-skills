@@ -62,6 +62,7 @@ For generated insights, follow [Agent Insights](../insights/insights.md) directl
 7. **Scope to the selected environment.** App Insights may contain traces from multiple agents or environments. Filter with the selected environment's agent name first, then add an environment tag filter if the telemetry emits one.
 8. **Resolve hosted-agent identity from `requests` first.** For hosted agents, prefer `requests`-scoped `gen_ai.agent.name` or `azure.ai.agentserver.agent_name` as the Foundry-facing filter. When `gen_ai.agent.id` is emitted in `<agent-name>:<version>` format, parse it to surface `agentVersion`, but do not treat `dependencies.gen_ai.agent.name` as the top-level hosted-agent name.
 9. **Use `operation_Id` to fan out hosted-agent traces.** After isolating the hosted-agent `requests` rows, materialize their `operation_Id` values and join other telemetry tables on `operation_Id`. When conversation IDs are sparse, use `coalesce(gen_ai.conversation.id, azure.ai.agentserver.conversation_id, operation_Id)` so every row still rolls up to a stable conversation key.
+<<<<<<< HEAD
 
 
 <!-- vault-operator:incoming-links -->
@@ -80,3 +81,5 @@ For generated insights, follow [Agent Insights](../insights/insights.md) directl
 > | [[skills/development-vendor/microsoft-foundry/SKILL\|SKILL]] |
 > | [[skills/development-vendor/microsoft-foundry/foundry-agent/eval-datasets/references/trace-to-dataset\|trace-to-dataset]] |
 <!-- /vault-operator:incoming-links sha="278a4dba" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4
