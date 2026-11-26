@@ -1,0 +1,260 @@
+{
+  "defaultFlags": "g",
+  "historyLimit": 10,
+  "showPreview": true,
+  "defaultSelectionOnly": false,
+  "vaultExcludeGlobs": "",
+  "vaultMatchTimeoutMs": 2000,
+  "vaultApplyWarnFiles": 1000,
+  "lastVaultReplace": {
+    "startedAt": 1793154102266,
+    "pattern": "\"Sexuality ::",
+    "flags": "g",
+    "replacement": "- \"Sexuality ::",
+    "files": [
+      {
+        "path": "StoryLine/Lee's Humilation/Codex/Characters/Sarah.md",
+        "afterHash": 193917451,
+        "matchCount": 5,
+        "edits": [
+          {
+            "index": 326,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 366,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 407,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 437,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 466,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          }
+        ]
+      },
+      {
+        "path": "StoryLine/Lee's Humilation/Codex/Characters/Dominatrix.md",
+        "afterHash": 2694273280,
+        "matchCount": 6,
+        "edits": [
+          {
+            "index": 245,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 285,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 325,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 366,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 396,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 425,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          }
+        ]
+      },
+      {
+        "path": "StoryLine/Lee's Humilation/Codex/Characters/Toby.md",
+        "afterHash": 4249821920,
+        "matchCount": 6,
+        "edits": [
+          {
+            "index": 1318,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 1383,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 1471,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 1555,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 1638,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 1703,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          }
+        ]
+      },
+      {
+        "path": "StoryLine/Lee's Humilation/Codex/Characters/Chris.md",
+        "afterHash": 1056348947,
+        "matchCount": 6,
+        "edits": [
+          {
+            "index": 347,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 387,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 427,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 468,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 498,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 527,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          }
+        ]
+      },
+      {
+        "path": "StoryLine/Lee's Humilation/Codex/Characters/Lee.md",
+        "afterHash": 3794308685,
+        "matchCount": 6,
+        "edits": [
+          {
+            "index": 2970,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 3056,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 3142,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 3229,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 3291,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          },
+          {
+            "index": 3357,
+            "before": "\"Sexuality ::",
+            "after": "- \"Sexuality ::"
+          }
+        ]
+      }
+    ]
+  },
+  "recentPatterns": [
+    {
+      "search": "Chapter",
+      "replace": "### Chapter",
+      "flags": "gm",
+      "timestamp": 1793905260764
+    },
+    {
+      "search": "\\n\\n",
+      "replace": "\\n- ",
+      "flags": "gm",
+      "timestamp": 1793851541746
+    },
+    {
+      "search": "\\n\\n",
+      "replace": "\\n",
+      "flags": "g",
+      "timestamp": 1793849834091
+    },
+    {
+      "search": "^([A-Z])",
+      "replace": "- $1",
+      "flags": "gm",
+      "timestamp": 1793849804273
+    },
+    {
+      "search": " 16",
+      "replace": " 18",
+      "flags": "g",
+      "timestamp": 1793439137496
+    },
+    {
+      "search": "cock",
+      "replace": "#cock",
+      "flags": "gi",
+      "timestamp": 1793143326193
+    },
+    {
+      "search": "(London|Cock|Dick|Penis|Cum|Fuck)",
+      "replace": "#$1",
+      "flags": "g",
+      "timestamp": 1793143245158
+    },
+    {
+      "search": "(Chris|Toby|Tobie|Jamie|Rebecca)",
+      "replace": "#$1",
+      "flags": "g",
+      "timestamp": 1793142951198
+    },
+    {
+      "search": "Lee",
+      "replace": "#Lee",
+      "flags": "g",
+      "timestamp": 1793142849590
+    },
+    {
+      "search": "\"",
+      "replace": "`",
+      "flags": "g",
+      "timestamp": 1792986607911
+    }
+  ],
+  "ruleSets": []
+}

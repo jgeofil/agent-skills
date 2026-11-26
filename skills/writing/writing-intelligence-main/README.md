@@ -596,3 +596,39 @@ Two companion files sit beside the licence and neither of them narrows it. [`NOT
 ---
 
 *v1.0 proved AI-sounding prose can be defeated by compilation instead of cosmetic cleanup. v2.0 proved fiction can be engineered as a living architecture. v3.0 proved authorship can be governed without being flattened. v4.0 proved it can be held accountable. v5.0 proved it can be inspected by someone who has no reason to trust you. **v6.0 proves it can be changed — by several people, across time, under authority — without anybody losing track of what is still true.***
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 28 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/ARGUMENT_GRAPH\|ARGUMENT_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/AUTHORSHIP_GRAPH\|AUTHORSHIP_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTONOMOUS_EXECUTION\|AUTONOMOUS_EXECUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CANONICAL_HASHING\|CANONICAL_HASHING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CAPABILITY_SECURITY\|CAPABILITY_SECURITY]] |
+> | [[skills/writing/writing-intelligence-main/CHEATSHEET\|CHEATSHEET]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONCEPT_REGISTRY\|CONCEPT_REGISTRY]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COUNTERFACTUAL_SIMULATION\|COUNTERFACTUAL_SIMULATION]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/EVIDENCE_ANCHORS\|EVIDENCE_ANCHORS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/EXECUTABLE_MEANING\|EXECUTABLE_MEANING]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/JUDGMENT_TIER\|JUDGMENT_TIER]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MERGE_PROTOCOL\|MERGE_PROTOCOL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/MULTIMODAL\|MULTIMODAL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/NON_GOALS\|NON_GOALS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/NON_GOALS\|NON_GOALS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/POLICY_AS_CODE\|POLICY_AS_CODE]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/PROOF_CARRYING_RELEASE\|PROOF_CARRYING_RELEASE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_OBLIGATIONS\|PROOF_OBLIGATIONS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/RIGHTS_AND_CONSENT\|RIGHTS_AND_CONSENT]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_DIFF\|SEMANTIC_DIFF]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_IR\|SEMANTIC_IR]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/STALENESS\|STALENESS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/STORYWORLD_OS\|STORYWORLD_OS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/WORKSPACE\|WORKSPACE]] |
+<!-- /vault-operator:incoming-links sha="5eb6bb01" -->

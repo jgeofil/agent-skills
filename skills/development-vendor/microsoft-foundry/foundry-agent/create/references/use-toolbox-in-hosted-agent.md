@@ -137,3 +137,26 @@ Verification checklist:
 - [Toolbox Docs](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/toolbox)
 - [Configure tools in a toolbox](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/toolbox#configure-tools)
 - [Supported Toolbox Scenarios (sample-side reference)](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/SUPPORTED_TOOLBOX_SCENARIOS.md)
+<<<<<<< HEAD
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 12 Notes link here
+> | Note |
+> | --- |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/agent-tools\|agent-tools]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/create-hosted\|create-hosted]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog\|foundry-tool-catalog]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-code-interpreter\|tool-code-interpreter]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-custom-oauth\|tool-mcp-custom-oauth]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-key-auth\|tool-mcp-key-auth]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-noauth\|tool-mcp-noauth]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-openapi\|tool-openapi]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-tool-search\|tool-tool-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-web-search\|tool-web-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-work-iq\|tool-work-iq]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/toolbox\|toolbox]] |
+<!-- /vault-operator:incoming-links sha="65861f34" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4

@@ -1,0 +1,11 @@
+{
+  "script-launcher:run-script": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "B"
+    }
+  ]
+}

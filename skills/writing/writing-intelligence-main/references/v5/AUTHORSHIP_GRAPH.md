@@ -548,3 +548,33 @@ That last pair of lines is Law C in its executable form. The tool says what it c
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 22 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/ARGUMENT_GRAPH\|ARGUMENT_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTONOMOUS_EXECUTION\|AUTONOMOUS_EXECUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/BITEMPORAL_STATE\|BITEMPORAL_STATE]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CANONICAL_HASHING\|CANONICAL_HASHING]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONCEPT_REGISTRY\|CONCEPT_REGISTRY]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/EVIDENCE_ANCHORS\|EVIDENCE_ANCHORS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/EXECUTABLE_MEANING\|EXECUTABLE_MEANING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MERGE_PROTOCOL\|MERGE_PROTOCOL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MIGRATION_V5_TO_V6\|MIGRATION_V5_TO_V6]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/MULTIMODAL\|MULTIMODAL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PACKAGE_SYSTEM\|PACKAGE_SYSTEM]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_CAPSULES\|PROOF_CAPSULES]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/PROOF_CARRYING_RELEASE\|PROOF_CARRYING_RELEASE]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_DIFF\|SEMANTIC_DIFF]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_IR\|SEMANTIC_IR]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_IR\|SEMANTIC_IR]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_VERSION_CONTROL\|SEMANTIC_VERSION_CONTROL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/STALENESS\|STALENESS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/STORYWORLD_OS\|STORYWORLD_OS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/WORKSPACE\|WORKSPACE]] |
+<!-- /vault-operator:incoming-links sha="6ec532c3" -->

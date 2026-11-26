@@ -150,3 +150,21 @@ Report the final verdict under the reviewer's own disposition word and at its ac
 After the last correction, spawn the shipped documenter, `impeccable-documenter` (`impeccable_documenter` in codex), with the project root, artifact path, direction contract, PRODUCT.md, [document.md](document.md), and write boundary. Without subagents, load [degraded/documenter.md](degraded/documenter.md) and [document.md](document.md) before writing. Verify the outcome: new worlds and approved system changes require token-bearing DESIGN.md **and** `.impeccable/design.json`, not prose alone. Ordinary extensions compare the finished build against the incumbent system, preserve its files, and report the evidence checked; report pre-existing drift without repairing it unasked. Recheck after later edits. Finish only when review and documentation are complete.
 
 On a comp-led build, record the final review disposition with `.agents/skills/impeccable/scripts/impeccable build-phase finish --disposition <ship|fix|rebuild|recapture>` before the final response. A refused `ship` is an unfinished build; report the outstanding phase with the verdict. Any edit after the last captured gate, a fix for a hook finding after `ship` included, voids that capture: run `finish --disposition ship` again before you stop, which rechecks the current files against the gate and names any recapture it needs. Never record `fix` to end a run over an open gate: take the route the gate names, and when the user leaves it open, report that phase as open.
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 10 Notes link here
+> | Note |
+> | --- |
+> | [[skills/development/impeccable/reference/colorize\|colorize]] |
+> | [[skills/development/impeccable/reference/craft\|craft]] |
+> | [[skills/development/impeccable/reference/document\|document]] |
+> | [[skills/development/impeccable/reference/init\|init]] |
+> | [[skills/development/impeccable/reference/layout\|layout]] |
+> | [[skills/development/impeccable/reference/region-map\|region-map]] |
+> | [[skills/development/impeccable/reference/shape\|shape]] |
+> | [[skills/development/impeccable/SKILL\|SKILL]] |
+> | [[skills/development/impeccable/reference/typeset\|typeset]] |
+> | [[skills/development/impeccable/reference/visualize\|visualize]] |
+<!-- /vault-operator:incoming-links sha="24a79d74" -->

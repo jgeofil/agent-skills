@@ -353,3 +353,24 @@ Run `azd ai agent doctor --output json` to surface failing checks with `suggesti
 - Invoke the deployed agent -> [invoke/invoke.md](../invoke/invoke.md)
 - Evaluate / optimize -> [observe/observe.md](../observe/observe.md)
 - Diagnose failures -> [troubleshoot/troubleshoot.md](../troubleshoot/troubleshoot.md)
+<<<<<<< HEAD
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 10 Notes link here
+> | Note |
+> | --- |
+> | [[skills/development-vendor/microsoft-foundry/project/create/create-foundry-project\|create-foundry-project]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/create-managed-harness\|create-managed-harness]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/create-prompt\|create-prompt]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/deploy/deploy\|deploy]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/quick-start-hosted\|quick-start-hosted]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/references/re-host\|re-host]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/routine/routine\|routine]] |
+> | [[skills/development-vendor/microsoft-foundry/models/deploy-model/SKILL\|SKILL]] |
+> | [[skills/development-vendor/microsoft-foundry/SKILL\|SKILL]] |
+> | [[skills/development-vendor/microsoft-foundry/references/standard-agent-setup\|standard-agent-setup]] |
+<!-- /vault-operator:incoming-links sha="244fa38b" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4

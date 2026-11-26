@@ -465,3 +465,26 @@ The consequence is that a valid capsule and a current release are different asse
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 15 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/examples/v6/04-a-capsule-a-stranger-verifies\|04-a-capsule-a-stranger-verifies]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTONOMOUS_EXECUTION\|AUTONOMOUS_EXECUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/BUILD_MANIFEST\|BUILD_MANIFEST]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CAPABILITY_SECURITY\|CAPABILITY_SECURITY]] |
+> | [[skills/writing/writing-intelligence-main/CONTRIBUTING\|CONTRIBUTING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/FEDERATION\|FEDERATION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MIGRATION_V5_TO_V6\|MIGRATION_V5_TO_V6]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PACKAGE_SYSTEM\|PACKAGE_SYSTEM]] |
+> | [[skills/writing/writing-intelligence-main/examples/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/RELIABILITY_RENDERING\|RELIABILITY_RENDERING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/SKILL\|SKILL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="22c761ea" -->

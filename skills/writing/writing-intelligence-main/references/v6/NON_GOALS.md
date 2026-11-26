@@ -432,3 +432,21 @@ Read next:
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 10 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v6/BUILD_MANIFEST\|BUILD_MANIFEST]] |
+> | [[skills/writing/writing-intelligence-main/CHEATSHEET\|CHEATSHEET]] |
+> | [[skills/writing/writing-intelligence-main/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/RELIABILITY_RENDERING\|RELIABILITY_RENDERING]] |
+> | [[skills/writing/writing-intelligence-main/ROADMAP\|ROADMAP]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/SKILL\|SKILL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="5576b9a8" -->

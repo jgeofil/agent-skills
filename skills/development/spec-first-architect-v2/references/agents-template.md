@@ -34,7 +34,7 @@ Files in this repository are strictly partitioned into **Permanent Authoritative
 1. **No Direct Edits in `dist/`:** Files inside `dist/<cell>/` are machine-compiled artifacts locked with `chmod 0444` and attested by `dist/<cell>/.spec-lock.json`. Never run `chmod +w` to hand-edit or apply tactical band-aids to `dist/`.
 2. **Pre-Synthesis Test Freezing:** Always run `python3 scripts/regen_guard.py prepare <cell>` before synthesizing a cell. This wipes `dist/<cell>/`, locks the upstream SHA-256 of `contracts/`, `specs/`, and `tests/` in `scratch/.freeze_<cell>.json`, and generates `scratch/context_<cell>.md`.
 3. **The Two-Strike Repair Limit:** During synthesis, at most **2 automated repair attempts** are permitted. Modifying `tests/`, `contracts/`, or `specs/` during a repair retry will cause `regen_guard.py seal <cell>` to abort with `[TEST/SPEC TAMPER DETECTED]`. If attempt 2 fails, run `python3 scripts/regen_guard.py unlock <cell>` and fix the ambiguity in `specs/`.
-4. **Topological Rebuild Enforcement:** After editing any shared file in `contracts/`, run `python3 scripts/regen_guard.py stale` and regenerate all impacted cells in the exact topological order reported.
+4. **Topological Rebuild Enforcement:** After editing any shared file in `contracts/`, run `python3 scripts/regen_guard.py stale` and regenerate all impacted cells in the exact topological order reported. Pre-commit and CI must enforce both `regen_guard.py verify` and `regen_guard.py stale --fail-on-stale` (and Python repos must override Ruff's default `exclude` in `pyproject.toml` so `dist/` is not silently skipped).
 
 ---
 
@@ -59,8 +59,8 @@ python3 scripts/regen_guard.py prepare <cell>
 
 # 3. Synthesize dist/<cell>/ in a single pass from scratch/context_<cell>.md
 
-# 4. Run static typechecks and verification suite
-# Python: uv run ruff check && uv run pyright && uv run pytest
+# 4. Run linting, formatting, strict typechecks, and verification suite
+# Python: uv run ruff check . && uv run ruff format --check . && uv run pyright contracts/ dist/ scripts/ && uv run pytest
 # TS:     bun x biome check . && bun x tsc --noEmit && bun test
 
 # 5. Audit budgets, verify test freeze, write .spec-lock.json, and chmod 0444
@@ -101,5 +101,5 @@ python3 scripts/regen_guard.py seal <cell> [--adapter | --entrypoint]
 - [ ] `main`: CLI contract tests written -> `prepare main` -> Synthesized `--dry-run` entrypoint -> `seal main --entrypoint`
 - [ ] `deploy/Dockerfile` and `deploy/docker-compose.yml` authored
 - [ ] `README.md` operational runbook authored (env table, IAM, dry-run, deploy)
-- [ ] Final verification gate: `python3 scripts/regen_guard.py verify` and `python3 scripts/regen_guard.py stale` report 0 errors and 0 stale cells
+- [ ] Final verification gate: lint/format, strict typecheck, tests, `python3 scripts/regen_guard.py verify`, `python3 scripts/regen_guard.py stale --fail-on-stale`, and container `--dry-run --once` smoke test all pass
 ```

@@ -262,3 +262,22 @@ Read next:
 - [`NON_GOALS.md`](NON_GOALS.md) — the permanent refusals
 - [`../v4/SURFACES.md`](../v4/SURFACES.md) — the superseded v4 document
 - [`../../docs/INSTALL.md`](../../docs/INSTALL.md) — every install surface and what each can do
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 11 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COMPILER_MODEL\|COMPILER_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/docs/INSTALL\|INSTALL]] |
+> | [[skills/writing/writing-intelligence-main/docs/MIGRATION_v4_to_v5\|MIGRATION_v4_to_v5]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/NON_GOALS\|NON_GOALS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/RELIABILITY_TYPES\|RELIABILITY_TYPES]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="5d1ba996" -->

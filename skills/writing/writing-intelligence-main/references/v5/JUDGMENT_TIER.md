@@ -368,3 +368,26 @@ The `Ran (judgment): none` line in every proof output this repository produces i
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 15 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/ARGUMENT_GRAPH\|ARGUMENT_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTHORITY_MODEL\|AUTHORITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTONOMOUS_EXECUTION\|AUTONOMOUS_EXECUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/BUILD_MANIFEST\|BUILD_MANIFEST]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CAPABILITY_SECURITY\|CAPABILITY_SECURITY]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COUNTERFACTUAL_SIMULATION\|COUNTERFACTUAL_SIMULATION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MERGE_PROTOCOL\|MERGE_PROTOCOL]] |
+> | [[skills/writing/writing-intelligence-main/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/RELIABILITY_RENDERING\|RELIABILITY_RENDERING]] |
+> | [[skills/writing/writing-intelligence-main/ROADMAP\|ROADMAP]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_DIFF\|SEMANTIC_DIFF]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+<!-- /vault-operator:incoming-links sha="41a53181" -->

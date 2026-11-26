@@ -1,0 +1,10 @@
+{
+  "pinned": [
+    "workspace:export-pdf",
+    "open-with-default-app:show",
+    "enhanced-annotations:insert-a-comment",
+    "editor:toggle-comments",
+    "enhanced-annotations:enable-decoration",
+    "enhanced-annotations:disable-decoration"
+  ]
+}

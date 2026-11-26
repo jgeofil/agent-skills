@@ -1,1 +1,6 @@
-{}
+{
+  "showRibbon": true,
+  "accentColor": "#85ff0a",
+  "cssTheme": "Minimalists Paradise",
+  "theme": "moonstone"
+}

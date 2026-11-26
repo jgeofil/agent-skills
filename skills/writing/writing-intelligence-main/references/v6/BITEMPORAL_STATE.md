@@ -360,3 +360,21 @@ The last row is the one that cannot be answered without a knowledge axis, and it
 *A correction does not make the earlier report false. It makes it superseded, and those are different words because they are different facts.*
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 10 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v6/BUILD_MANIFEST\|BUILD_MANIFEST]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/EXECUTABLE_MEANING\|EXECUTABLE_MEANING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_IR\|SEMANTIC_IR]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_VERSION_CONTROL\|SEMANTIC_VERSION_CONTROL]] |
+> | [[skills/writing/writing-intelligence-main/SKILL\|SKILL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="264c1432" -->

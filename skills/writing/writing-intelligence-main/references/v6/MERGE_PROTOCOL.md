@@ -677,3 +677,31 @@ Merge is scored the way the diff engine is scored in [`../v5/SEMANTIC_DIFF.md`](
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 20 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/examples/v6/02-the-merge-that-refused\|02-the-merge-that-refused]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/ARGUMENT_GRAPH\|ARGUMENT_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/BITEMPORAL_STATE\|BITEMPORAL_STATE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/BUILD_MANIFEST\|BUILD_MANIFEST]] |
+> | [[skills/writing/writing-intelligence-main/CHEATSHEET\|CHEATSHEET]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COMPILER_MODEL\|COMPILER_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COUNTERFACTUAL_SIMULATION\|COUNTERFACTUAL_SIMULATION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/FEDERATION\|FEDERATION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/NON_GOALS\|NON_GOALS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PACKAGE_SYSTEM\|PACKAGE_SYSTEM]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_OBLIGATIONS\|PROOF_OBLIGATIONS]] |
+> | [[skills/writing/writing-intelligence-main/examples/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/RELIABILITY_RENDERING\|RELIABILITY_RENDERING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_SOURCE_MAPS\|SEMANTIC_SOURCE_MAPS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_VERSION_CONTROL\|SEMANTIC_VERSION_CONTROL]] |
+> | [[skills/writing/writing-intelligence-main/SKILL\|SKILL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="44eadbdf" -->

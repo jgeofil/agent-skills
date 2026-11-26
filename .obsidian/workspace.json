@@ -16,8 +16,33 @@
               "icon": "cpu",
               "title": "Agentfiles"
             }
+          },
+          {
+            "id": "b96262cee54ca05a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "prompts/rules/BASIC_RULES.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "BASIC_RULES"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -169,16 +194,26 @@
             "state": {
               "type": "git-view",
               "state": {},
-              "icon": "git-pull-request",
-              "title": "Source Control"
+              "icon": "lucide-ghost",
+              "title": "git-view"
+            }
+          },
+          {
+            "id": "7bc3087a7908f3e2",
+            "type": "leaf",
+            "state": {
+              "type": "obsidian-agent-sidebar",
+              "state": {},
+              "icon": "square-slash",
+              "title": "Vault Operator"
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",
-    "width": 873.3984375
+    "width": 337.1171875
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -190,47 +225,59 @@
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
       "obsidian-git:Open Git source control": false,
-      "agentfiles:Agentfiles": false
+      "agentfiles:Agentfiles": false,
+      "ai-skills-manager:Open AI Skills Manager": false,
+      "vault-operator:Vault Operator": false,
+      "voice:Voice read text": false,
+      "voice:Open Voice player": false,
+      "mermaid-tools:Open Mermaid Toolbar": false,
+      "obsidian-excalidraw-plugin:New drawing": false,
+      "color-preview:Open panel": false,
+      "ai-tagger-universe:Analyze and tag current note": false,
+      "ai-tagger-universe:View tag relationships network": false,
+      "agent-client:Open agent client": false
     }
   },
-  "active": "08b2637948850dfb",
+  "active": "5901d04aecb328a4",
   "lastOpenFiles": [
+    "skills/work-with-kombai/SKILL.md",
+    "skills/work-with-kombai",
+    "prompts/rules/BASIC_RULES.md",
+    "prompts/rules",
+    "skills/emil-design-eng/SKILL.md",
+    "skills/emil-design-eng",
+    "skills/break-ui/SKILL.md",
+    "skills/break-ui/CATALOG.md",
+    "skills/break-ui",
+    "skills/shadcn/assets/showcase/state-matrix.tsx",
+    "skills/shadcn/assets/showcase/preview-states.css",
+    "skills/shadcn/assets/showcase/color-pair.tsx",
+    "skills/shadcn/rules/forms.md",
+    "skills/shadcn/rules/styling.md",
+    "skills/shadcn/rules/icons.md",
+    "skills/shadcn/rules/composition.md",
+    "skills/shadcn/rules/chat.md",
+    "skills/shadcn/rules/base-vs-radix.md",
+    "skills/shadcn/evals/evals.json",
+    "skills/shadcn/scripts/showcase-coverage.mjs",
+    "skills/shadcn/assets/shadcn.png",
+    "skills/shadcn/assets/showcase",
+    "skills/shadcn/assets/shadcn-small.png",
+    "skills/shadcn/registry.md",
+    "skills/shadcn/mcp.md",
+    "skills/shadcn/design-system.md",
+    "skills/shadcn/design-system-page.md",
+    "skills/shadcn/customization.md",
+    "skills/shadcn/cli.md",
+    "skills/shadcn/SKILL.md",
+    "skills/ui-ux-pro-max/references/quick-reference.md",
+    "skills/ui-ux-pro-max/references/pro-rules.md",
+    "skills/ui-ux-pro-max/SKILL.md",
     "drafts/workflow.md",
     "drafts/state_machine.md",
     "drafts/SKILL (2).md",
     "drafts/SKILL (1).md",
     "drafts/SKILL.md",
-    "drafts/README.md",
-    "drafts/Propose a sale playbooks for_ Agentic AI implemen....md",
-    "drafts/prompt_alignment.md",
-    "drafts/DATA_MODEL.md",
-    "drafts/changelog.md",
-    "drafts/ai-artifacts.md",
-    "drafts",
-    "skills/gay-erotic-fiction-writer/SKILL.md",
-    "skills/gay-erotic-fiction-writer",
-    "skills/development/merge-conflict-resolver-workspace/test-repos/simple-content-conflict/tests/__pycache__/test_handler.cpython-314-pytest-9.0.2.pyc",
-    "skills/development/merge-conflict-resolver-workspace/test-repos/simple-content-conflict/tests/__pycache__",
-    "skills/development/merge-conflict-resolver-workspace/test-repos/feature-merge-ordering/tests/__pycache__/test_processor.cpython-314-pytest-9.0.2.pyc",
-    "skills/development/merge-conflict-resolver-workspace/test-repos/feature-merge-ordering/tests/__pycache__",
-    "skills/development/merge-conflict-resolver-workspace/test-repos/changelog-context-conflict/tests/__pycache__/test_validator.cpython-314-pytest-9.0.2.pyc",
-    "skills/development/merge-conflict-resolver-workspace/test-repos/changelog-context-conflict/tests/__pycache__",
-    "skills/development/merge-conflict-resolver-workspace/iteration-1/simple-content-conflict/without_skill/repo/tests/__pycache__/test_handler.cpython-314-pytest-9.0.2.pyc",
-    "skills/development/merge-conflict-resolver-workspace/iteration-1/simple-content-conflict/without_skill/repo/tests/__pycache__",
-    "skills/information/free-dev-resources/SKILL.md",
-    "skills/gay-male-heat/references/sudowrite-plugin.md",
-    "skills/gay-male-heat/SKILL.md",
-    "skills/gay-male-heat/CHANGELOG.md",
-    "skills/erotic-character-system/references/scene-evaluation.md",
-    "skills/erotic-character-system/references/pairing.md",
-    "skills/erotic-character-system/references/kink-integration.md",
-    "skills/erotic-character-system/references/hybrid.md",
-    "skills/erotic-character-system/references/hedonic.md",
-    "skills/erotic-character-system/references/frameworks.md",
-    "skills/erotic-character-system/references/fifteen-dimensions.md",
-    "skills/erotic-character-system/references/conflicted.md",
-    "skills/erotic-character-system/references/INDEX.md",
-    "skills/erotic-character-system/SKILL.md",
     "skills-repo/gcp-agent-two/agent_pattern.webp",
     "Webwright/assets/webwright_logo.svg",
     "Webwright/assets/trajectory-compare.png",
@@ -238,8 +285,6 @@
     "Webwright/assets/odysseys_eval_step100.png",
     "skills/skills/skills-create-find/skill-installer/assets/skill-installer.png",
     "skills/skills/skills-create-find/skill-installer/assets/skill-installer-small.svg",
-    "skills/skills/skills-create-find/skill-creator/assets/skill-creator.png",
-    "skills/skills/skills-create-find/skill-creator/assets/skill-creator-small.svg",
-    "skills/skills/git-github-review/gh-address-comments/assets/github.png"
+    "skills/skills/skills-create-find/skill-creator/assets/skill-creator.png"
   ]
 }

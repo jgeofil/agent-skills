@@ -474,3 +474,31 @@ The hygiene stage is [`../v4/SOURCE_HYGIENE.md`](../v4/SOURCE_HYGIENE.md) applie
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 20 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/AUTHORSHIP_GRAPH\|AUTHORSHIP_GRAPH]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CANONICAL_HASHING\|CANONICAL_HASHING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CAPABILITY_SECURITY\|CAPABILITY_SECURITY]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONCEPT_REGISTRY\|CONCEPT_REGISTRY]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/EXECUTABLE_MEANING\|EXECUTABLE_MEANING]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MERGE_PROTOCOL\|MERGE_PROTOCOL]] |
+> | [[skills/writing/writing-intelligence-main/docs/MIGRATION_v4_to_v5\|MIGRATION_v4_to_v5]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/MULTIMODAL\|MULTIMODAL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/PROOF_CARRYING_RELEASE\|PROOF_CARRYING_RELEASE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_OBLIGATIONS\|PROOF_OBLIGATIONS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/RIGHTS_AND_CONSENT\|RIGHTS_AND_CONSENT]] |
+> | [[skills/writing/writing-intelligence-main/ROADMAP\|ROADMAP]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SEMANTIC_IR\|SEMANTIC_IR]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_SOURCE_MAPS\|SEMANTIC_SOURCE_MAPS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/STALENESS\|STALENESS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="73b1cce6" -->

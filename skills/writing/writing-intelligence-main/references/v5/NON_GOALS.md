@@ -273,3 +273,24 @@ Read next:
 - [`SURFACES.md`](SURFACES.md) — what each surface may and may not imply
 - [`../v4/NON_GOALS.md`](../v4/NON_GOALS.md) — the v4 originals
 - [`../../README.md`](../../README.md) — the project
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 13 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v6/AUTONOMOUS_EXECUTION\|AUTONOMOUS_EXECUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/CONSTITUTION\|CONSTITUTION]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/EXECUTABLE_MEANING\|EXECUTABLE_MEANING]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/JUDGMENT_TIER\|JUDGMENT_TIER]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/NON_GOALS\|NON_GOALS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/RELIABILITY_TYPES\|RELIABILITY_TYPES]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/RIGHTS_AND_CONSENT\|RIGHTS_AND_CONSENT]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SECURITY_MODEL\|SECURITY_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+<!-- /vault-operator:incoming-links sha="7cb9d125" -->

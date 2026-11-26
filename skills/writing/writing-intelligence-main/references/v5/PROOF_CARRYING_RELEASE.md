@@ -486,3 +486,26 @@ Two of those rows are honest today rather than aspirational, and they are worth 
 ---
 
 *Author: Antonio T. Smith Jr. · Density6 LLC · MIT.*
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 15 Notes link here
+> | Note |
+> | --- |
+> | [[skills/writing/writing-intelligence-main/references/v5/ARCHITECTURE\|ARCHITECTURE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/COMPILER_MODEL\|COMPILER_MODEL]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/EXECUTABLE_MEANING\|EXECUTABLE_MEANING]] |
+> | [[skills/writing/writing-intelligence-main/docs/INSTALL\|INSTALL]] |
+> | [[skills/writing/writing-intelligence-main/docs/MIGRATION_v4_to_v5\|MIGRATION_v4_to_v5]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/MIGRATION_V5_TO_V6\|MIGRATION_V5_TO_V6]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/POLICY_AS_CODE\|POLICY_AS_CODE]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_CAPSULES\|PROOF_CAPSULES]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/PROOF_OBLIGATIONS\|PROOF_OBLIGATIONS]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/README\|README]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SEMANTIC_SOURCE_MAPS\|SEMANTIC_SOURCE_MAPS]] |
+> | [[skills/writing/writing-intelligence-main/references/v6/SURFACES\|SURFACES]] |
+> | [[skills/writing/writing-intelligence-main/USER_GUIDE\|USER_GUIDE]] |
+> | [[skills/writing/writing-intelligence-main/references/v5/WORKSPACE\|WORKSPACE]] |
+<!-- /vault-operator:incoming-links sha="4eb8e0a6" -->

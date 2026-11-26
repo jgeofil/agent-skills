@@ -1,0 +1,16 @@
+{
+  "tools": {},
+  "watchEnabled": true,
+  "watchDebounceMs": 500,
+  "deepSearchDefault": true,
+  "deepSearchScope": "both",
+  "favorites": [],
+  "collections": {},
+  "customScanPaths": [
+    "/home/jgf2/wikis/product-dev"
+  ],
+  "namingMode": "auto",
+  "projectScanEnabled": true,
+  "projectsHomeDir": "",
+  "packageRunner": "bunx"
+}

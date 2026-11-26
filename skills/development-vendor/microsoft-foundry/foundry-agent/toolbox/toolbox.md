@@ -106,3 +106,27 @@ Toolboxes speak **MCP** (JSON-RPC 2.0 over HTTP POST). For protocol methods, too
 - [Tool Catalog](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)
 - [Foundry Toolkit (VS Code)](https://code.visualstudio.com/docs/intelligentapps/tool-catalog)
 - [Foundry Portal](https://ai.azure.com/)
+<<<<<<< HEAD
+
+
+<!-- vault-operator:incoming-links -->
+
+> [!relation-in]- 13 Notes link here
+> | Note |
+> | --- |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/azd-guidance/references/azd-ai-cli\|azd-ai-cli]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/create-hosted\|create-hosted]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-azure-ai-search\|tool-azure-ai-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-browser-automation\|tool-browser-automation]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-code-interpreter\|tool-code-interpreter]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-fabric-iq\|tool-fabric-iq]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-file-search\|tool-file-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-openapi\|tool-openapi]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-toolbox\|tool-toolbox]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-web-search\|tool-web-search]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/tool-work-iq\|tool-work-iq]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/toolbox/references/toolbox-azd\|toolbox-azd]] |
+> | [[skills/development-vendor/microsoft-foundry/foundry-agent/create/references/use-toolbox-in-hosted-agent\|use-toolbox-in-hosted-agent]] |
+<!-- /vault-operator:incoming-links sha="4ba40ca5" -->
+=======
+>>>>>>> e76b096d657c7375608f04efa349e8e82e41c8b4

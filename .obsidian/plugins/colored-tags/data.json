@@ -1,0 +1,34 @@
+{
+  "palette": {
+    "seed": 0,
+    "selected": "custom",
+    "custom": "001d41-00dde0-8ce788-f5ff33-ff3f0a-b71112-910041-360b51"
+  },
+  "mixColors": true,
+  "transition": true,
+  "accessibility": {
+    "highTextContrast": false
+  },
+  "knownTags": {
+    "2563eb": 1,
+    "3b82f6": 2,
+    "aaguid": 3,
+    "d1d5db": 4,
+    "detecting-at-rules-without-supports-at-rule": 5,
+    "dev-alerts": 6,
+    "dev-general": 7,
+    "dev-help": 8,
+    "dev-onboarding": 9,
+    "dev-releases": 10,
+    "e5e7eb": 11,
+    "f3f4f6": 12,
+    "ffffff": 13,
+    "fixes": 14,
+    "incidents": 15,
+    "opensource": 16,
+    "supports-atproperty": 17,
+    "supports-container-types": 18
+  },
+  "tagColors": {},
+  "_version": 4
+}
