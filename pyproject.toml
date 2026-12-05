@@ -1,0 +1,13 @@
+[project]
+name = "agent-skills"
+version = "0.0.0"
+
+[tool.codeflash]
+module-root = "."
+tests-root = "tests"
+formatter-cmds = ["ruff check --exit-zero --fix $file", "ruff format $file"]
+
+[tool.uv.workspace]
+members = [
+    "skills/writing/writing-intelligence-main",
+]
