@@ -5,3 +5,6 @@ node_modules/
 .ruff_cache/
 .mypy_cache/
 .vault-operator
+node_modules/
+.venv
+**/.temp
