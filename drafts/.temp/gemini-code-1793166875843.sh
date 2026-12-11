@@ -1,1 +1,0 @@
-docker compose -f deploy/docker-compose.yml logs -f
