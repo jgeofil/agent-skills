@@ -1,6 +1,9 @@
 [project]
 name = "agent-skills"
 version = "0.0.0"
+dependencies = [
+    "shepherd-ai>=0.3.1",
+]
 
 [tool.codeflash]
 module-root = "."
