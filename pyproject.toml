@@ -1,6 +1,9 @@
 [project]
 name = "agent-skills"
 version = "0.0.0"
+dependencies = [
+    "httpx>=0.29.0",
+]
 
 [tool.codeflash]
 module-root = "."
