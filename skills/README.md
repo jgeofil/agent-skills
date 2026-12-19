@@ -54,6 +54,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [free-dev-resources](development/free-dev-resources/) | skill | private | Jeremy Georges-Filteau |
 | [graphify](development/graphify/) | skill | private | Jeremy Georges-Filteau |
 | [new-repo](development/new-repo/) | skill | private | Jeremy Georges-Filteau |
+| [onboard](development/onboard/) | skill | private | Jeremy Georges-Filteau |
 | [openspec](development/openspec/) | skill | private | Jeremy Georges-Filteau |
 | [python-coding](development/python-repo-rules/) | skill | private | Jeremy Georges-Filteau |
 | [shell](development/shell/) | skill | private | Jeremy Georges-Filteau |
@@ -72,7 +73,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [treg-tool-gateway](general/treg/) | skill | private | Jeremy Georges-Filteau |
 | [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
 | [migrate-to-skills](migrate-to-skills/) | skill | private | Jeremy Georges-Filteau |
-| [onboard](onboard/) | skill | private | Jeremy Georges-Filteau |
 | [openspec](openspec/openspec/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-apply-change](openspec/openspec-apply-change/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-archive-change](openspec/openspec-archive-change/) | skill | private | Jeremy Georges-Filteau |
