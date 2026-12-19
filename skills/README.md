@@ -27,11 +27,11 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [autopilot](autopilot/) | skill | private | Jeremy Georges-Filteau |
 | [canvas](canvas/) | skill | private | Jeremy Georges-Filteau |
 | [Character Design Manual](character-design-manual/) | skill | private | Jeremy Georges-Filteau |
-| [deploy-with-vercel](deploy-with-vercel/) | skill | private | Jeremy Georges-Filteau |
 | [break-ui](development-frontend/break-ui/) | skill | private | Jeremy Georges-Filteau |
 | [modern-web-guidance](development-frontend/modern-web-guidance/) | skill | private | Jeremy Georges-Filteau |
 | [code-review-and-quality](development-review/code-review-and-quality/) | skill | private | Jeremy Georges-Filteau |
 | [reduce-cognitive-complexity](development-review/reduce-cognitive-complexity/) | skill | private | Jeremy Georges-Filteau |
+| [deploy-with-vercel](development/deploy-with-vercel/) | skill | private | Jeremy Georges-Filteau |
 | [egm-bootstrap](development/elephant-goldfish-model-main/skills/egm-bootstrap/) | skill | private | Jeremy Georges-Filteau |
 | [egm-brainstorm](development/elephant-goldfish-model-main/skills/egm-brainstorm/) | skill | private | Jeremy Georges-Filteau |
 | [egm-draft](development/elephant-goldfish-model-main/skills/egm-draft/) | skill | private | Jeremy Georges-Filteau |
