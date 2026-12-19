@@ -72,6 +72,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [share](general/share/) | skill | private | Jeremy Georges-Filteau |
 | [treg-tool-gateway](general/treg/) | skill | private | Jeremy Georges-Filteau |
 | [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
+| [rename-chat](metaskills/rename-chat/) | skill | private | Jeremy Georges-Filteau |
 | [statusline](metaskills/statusline/) | skill | private | Jeremy Georges-Filteau |
 | [openspec](openspec/openspec/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-apply-change](openspec/openspec-apply-change/) | skill | private | Jeremy Georges-Filteau |
@@ -86,7 +87,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [openspec-sync-specs](openspec/openspec-sync-specs/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-update-change](openspec/openspec-update-change/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-verify-change](openspec/openspec-verify-change/) | skill | private | Jeremy Georges-Filteau |
-| [rename-chat](rename-chat/) | skill | private | Jeremy Georges-Filteau |
 | [freestyle-docs](sandboxes/freestyle-docs/) | skill | private | Jeremy Georges-Filteau |
 | [instabox](sandboxes/instabox/) | skill | private | Jeremy Georges-Filteau |
 | [instabox-basic-setup](sandboxes/instabox-basic-setup/) | skill | private | Jeremy Georges-Filteau |
