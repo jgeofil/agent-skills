@@ -59,3 +59,16 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [goal](goal/) | skill | private | Jeremy Georges-Filteau |
 | [loop](loop/) | skill | private | Jeremy Georges-Filteau |
 | [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
+| [openspec](openspec/openspec/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-apply-change](openspec/openspec-apply-change/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-archive-change](openspec/openspec-archive-change/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-bulk-archive-change](openspec/openspec-bulk-archive-change/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-continue-change](openspec/openspec-continue-change/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-explore](openspec/openspec-explore/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-ff-change](openspec/openspec-ff-change/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-new-change](openspec/openspec-new-change/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-onboard](openspec/openspec-onboard/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-propose](openspec/openspec-propose/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-sync-specs](openspec/openspec-sync-specs/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-update-change](openspec/openspec-update-change/) | skill | private | Jeremy Georges-Filteau |
+| [openspec-verify-change](openspec/openspec-verify-change/) | skill | private | Jeremy Georges-Filteau |
