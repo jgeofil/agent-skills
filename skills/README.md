@@ -40,6 +40,8 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [modern-web-guidance](development-frontend/modern-web-guidance/) | skill | private | Jeremy Georges-Filteau |
 | [code-review-and-quality](development-review/code-review-and-quality/) | skill | private | Jeremy Georges-Filteau |
 | [reduce-cognitive-complexity](development-review/reduce-cognitive-complexity/) | skill | private | Jeremy Georges-Filteau |
+| [review](development-review/review/) | skill | private | Jeremy Georges-Filteau |
+| [review-bugbot](development-review/review-bugbot/) | skill | private | Jeremy Georges-Filteau |
 | [review-security](development-review/review-security/) | skill | private | Jeremy Georges-Filteau |
 | [split-to-prs](development-review/split-to-prs/) | skill | private | Jeremy Georges-Filteau |
 | [deploy-with-vercel](development/deploy-with-vercel/) | skill | private | Jeremy Georges-Filteau |
@@ -89,8 +91,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [openspec-verify-change](openspec/openspec-verify-change/) | skill | private | Jeremy Georges-Filteau |
 | [origin](origin/) | skill | private | Jeremy Georges-Filteau |
 | [rename-chat](rename-chat/) | skill | private | Jeremy Georges-Filteau |
-| [review](review/) | skill | private | Jeremy Georges-Filteau |
-| [review-bugbot](review-bugbot/) | skill | private | Jeremy Georges-Filteau |
 | [freestyle-docs](sandboxes/freestyle-docs/) | skill | private | Jeremy Georges-Filteau |
 | [instabox](sandboxes/instabox/) | skill | private | Jeremy Georges-Filteau |
 | [instabox-basic-setup](sandboxes/instabox-basic-setup/) | skill | private | Jeremy Georges-Filteau |
