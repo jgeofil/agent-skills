@@ -72,6 +72,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [share](general/share/) | skill | private | Jeremy Georges-Filteau |
 | [treg-tool-gateway](general/treg/) | skill | private | Jeremy Georges-Filteau |
 | [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
+| [statusline](metaskills/statusline/) | skill | private | Jeremy Georges-Filteau |
 | [openspec](openspec/openspec/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-apply-change](openspec/openspec-apply-change/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-archive-change](openspec/openspec-archive-change/) | skill | private | Jeremy Georges-Filteau |
@@ -92,7 +93,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [instabox-move-repo](sandboxes/instabox-move-repo/) | skill | private | Jeremy Georges-Filteau |
 | [instabox-snapshots](sandboxes/instabox-snapshots/) | skill | private | Jeremy Georges-Filteau |
 | [modal](sandboxes/modal/) | skill | private | Jeremy Georges-Filteau |
-| [statusline](statusline/) | skill | private | Jeremy Georges-Filteau |
 | [orca-cli](teams-and-harnesses/orca-cli/) | skill | private | Jeremy Georges-Filteau |
 | [computer-use](teams-and-harnesses/orca/computer-use/) | skill | private | Jeremy Georges-Filteau |
 | [orca-cli](teams-and-harnesses/orca/orca-cli/) | skill | private | Jeremy Georges-Filteau |
