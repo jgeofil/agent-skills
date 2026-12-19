@@ -5,7 +5,11 @@
   "semver": "0.0.1",
   "type": "skill",
   "visibility": "private",
-  "tags": [],
+  "tags": [
+    "cursor-harness",
+    "sdk",
+    "agents"
+  ],
   "author": {
     "name": "Jeremy Georges-Filteau",
     "username": null

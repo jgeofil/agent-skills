@@ -21,6 +21,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [google-agents-cli-publish](agent-sdks/google-agents-cli-publish/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-scaffold](agent-sdks/google-agents-cli-scaffold/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-workflow](agent-sdks/google-agents-cli-workflow/) | skill | private | Jeremy Georges-Filteau |
+| [cursor-js-py-sdks](agent-sdks/sdk/) | skill | private | Jeremy Georges-Filteau |
 | [cinetic](audio-visual/cinetic/) | skill | private | Jeremy Georges-Filteau |
 | [earshot](audio-visual/earshot/) | skill | private | Jeremy Georges-Filteau |
 | [real-sound](audio-visual/real-sound/) | skill | private | Jeremy Georges-Filteau |
@@ -89,7 +90,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [instabox-move-repo](sandboxes/instabox-move-repo/) | skill | private | Jeremy Georges-Filteau |
 | [instabox-snapshots](sandboxes/instabox-snapshots/) | skill | private | Jeremy Georges-Filteau |
 | [modal](sandboxes/modal/) | skill | private | Jeremy Georges-Filteau |
-| [sdk](sdk/) | skill | private | Jeremy Georges-Filteau |
 | [share](share/) | skill | private | Jeremy Georges-Filteau |
 | [shell](shell/) | skill | private | Jeremy Georges-Filteau |
 | [split-to-prs](split-to-prs/) | skill | private | Jeremy Georges-Filteau |
