@@ -29,10 +29,10 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [cinetic](audio-visual/cinetic/) | skill | private | Jeremy Georges-Filteau |
 | [earshot](audio-visual/earshot/) | skill | private | Jeremy Georges-Filteau |
 | [real-sound](audio-visual/real-sound/) | skill | private | Jeremy Georges-Filteau |
-| [automate](automate/) | skill | private | Jeremy Georges-Filteau |
 | [Character Design Manual](character-design-manual/) | skill | private | Jeremy Georges-Filteau |
 | [visualize](design/visualize/) | skill | private | Jeremy Georges-Filteau |
 | [work-with-kombai](design/work-with-kombai/) | skill | private | Jeremy Georges-Filteau |
+| [automate](development-ai/automate/) | skill | private | Jeremy Georges-Filteau |
 | [orchestration](development-ai/orchestration/) | skill | private | Jeremy Georges-Filteau |
 | [write-kaggle-benchmarks](development-ai/write-kaggle-benchmarks/) | skill | private | Jeremy Georges-Filteau |
 | [break-ui](development-frontend/break-ui/) | skill | private | Jeremy Georges-Filteau |
