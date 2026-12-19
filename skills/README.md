@@ -95,7 +95,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [instabox-move-repo](sandboxes/instabox-move-repo/) | skill | private | Jeremy Georges-Filteau |
 | [instabox-snapshots](sandboxes/instabox-snapshots/) | skill | private | Jeremy Georges-Filteau |
 | [modal](sandboxes/modal/) | skill | private | Jeremy Georges-Filteau |
-| [orca-cli](teams-and-harnesses/orca-cli/) | skill | private | Jeremy Georges-Filteau |
 | [orca-cli](teams-and-harnesses/orca/orca-cli/) | skill | private | Jeremy Georges-Filteau |
 | [orca-linear](teams-and-harnesses/orca/orca-linear/) | skill | private | Jeremy Georges-Filteau |
 | [character-design-manual](writing/character-design-manual/) | skill | private | Jeremy Georges-Filteau |
