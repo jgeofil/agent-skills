@@ -7,6 +7,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | Skill | Type | Visibility | Author |
 | --- | --- | --- | --- |
 | [agent-sdk-create-agent](agent-sdks/agent-sdk-create-agent/) | skill | private | Jeremy Georges-Filteau |
+| [computer-use](agent-sdks/computer-use/) | skill | private | Jeremy Georges-Filteau |
 | [create-hook](agent-sdks/create-hook/) | skill | private | Jeremy Georges-Filteau |
 | [create-rule](agent-sdks/create-rule/) | skill | private | Jeremy Georges-Filteau |
 | [create-skill](agent-sdks/create-skill/) | skill | private | Jeremy Georges-Filteau |
@@ -23,6 +24,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [google-agents-cli-workflow](agent-sdks/google-agents-cli-workflow/) | skill | private | Jeremy Georges-Filteau |
 | [orca-cli](agent-sdks/orca-cli/) | skill | private | Jeremy Georges-Filteau |
 | [orca-linear](agent-sdks/orca-linear/) | skill | private | Jeremy Georges-Filteau |
+| [orca-per-workspace-env](agent-sdks/orca-per-workspace-env/) | skill | private | Jeremy Georges-Filteau |
 | [cursor-js-py-sdks](agent-sdks/sdk/) | skill | private | Jeremy Georges-Filteau |
 | [update-cursor-cli-config](agent-sdks/update-cli-config/) | skill | private | Jeremy Georges-Filteau |
 | [update-cursor-settings](agent-sdks/update-cursor-settings/) | skill | private | Jeremy Georges-Filteau |
@@ -94,10 +96,8 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [instabox-snapshots](sandboxes/instabox-snapshots/) | skill | private | Jeremy Georges-Filteau |
 | [modal](sandboxes/modal/) | skill | private | Jeremy Georges-Filteau |
 | [orca-cli](teams-and-harnesses/orca-cli/) | skill | private | Jeremy Georges-Filteau |
-| [computer-use](teams-and-harnesses/orca/computer-use/) | skill | private | Jeremy Georges-Filteau |
 | [orca-cli](teams-and-harnesses/orca/orca-cli/) | skill | private | Jeremy Georges-Filteau |
 | [orca-linear](teams-and-harnesses/orca/orca-linear/) | skill | private | Jeremy Georges-Filteau |
-| [orca-per-workspace-env](teams-and-harnesses/orca/orca-per-workspace-env/) | skill | private | Jeremy Georges-Filteau |
 | [orchestration](teams-and-harnesses/orca/orchestration/) | skill | private | Jeremy Georges-Filteau |
 | [character-design-manual](writing/character-design-manual/) | skill | private | Jeremy Georges-Filteau |
 | [directness-auditor-v2](writing/directness-auditor-v2/) | skill | private | Jeremy Georges-Filteau |
