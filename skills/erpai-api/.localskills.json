@@ -1,0 +1,18 @@
+{
+  "id": "046584e0-fc09-4144-95b4-a23aadbdc29f",
+  "publicId": "EZE1VUkK1v",
+  "version": 1,
+  "semver": "0.0.1",
+  "type": "skill",
+  "visibility": "private",
+  "tags": [],
+  "author": {
+    "name": "Jeremy Georges-Filteau",
+    "username": null
+  },
+  "versionAuthor": {
+    "name": "Jeremy Georges-Filteau",
+    "username": null
+  },
+  "requiredMcpServers": []
+}

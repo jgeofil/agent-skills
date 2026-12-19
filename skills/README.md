@@ -1,0 +1,61 @@
+<!-- Managed by localskills — this index is regenerated on every sync; edit skills, not this file. -->
+
+# Skills
+
+Mirrored from localskills. This index is regenerated on every sync; edit the skill files, not this table.
+
+| Skill | Type | Visibility | Author |
+| --- | --- | --- | --- |
+| [agent-sdk-create-agent](agent-sdk-create-agent/) | skill | private | Jeremy Georges-Filteau |
+| [crewai-agent-architect](agent-sdks/crewai-agent-architect/) | skill | private | Jeremy Georges-Filteau |
+| [gemini-api-cli](agent-sdks/gemini-api-cli/) | skill | private | Jeremy Georges-Filteau |
+| [google-agents-cli-adk-code](agent-sdks/google-agents-cli-adk-code/) | skill | private | Jeremy Georges-Filteau |
+| [google-agents-cli-deploy](agent-sdks/google-agents-cli-deploy/) | skill | private | Jeremy Georges-Filteau |
+| [google-agents-cli-eval](agent-sdks/google-agents-cli-eval/) | skill | private | Jeremy Georges-Filteau |
+| [google-agents-cli-observability](agent-sdks/google-agents-cli-observability/) | skill | private | Jeremy Georges-Filteau |
+| [google-agents-cli-publish](agent-sdks/google-agents-cli-publish/) | skill | private | Jeremy Georges-Filteau |
+| [google-agents-cli-scaffold](agent-sdks/google-agents-cli-scaffold/) | skill | private | Jeremy Georges-Filteau |
+| [google-agents-cli-workflow](agent-sdks/google-agents-cli-workflow/) | skill | private | Jeremy Georges-Filteau |
+| [cinetic](audio-visual/cinetic/) | skill | private | Jeremy Georges-Filteau |
+| [earshot](audio-visual/earshot/) | skill | private | Jeremy Georges-Filteau |
+| [real-sound](audio-visual/real-sound/) | skill | private | Jeremy Georges-Filteau |
+| [automate](automate/) | skill | private | Jeremy Georges-Filteau |
+| [autopilot](autopilot/) | skill | private | Jeremy Georges-Filteau |
+| [canvas](canvas/) | skill | private | Jeremy Georges-Filteau |
+| [Character Design Manual](character-design-manual/) | skill | private | Jeremy Georges-Filteau |
+| [create-hook](create-hook/) | skill | private | Jeremy Georges-Filteau |
+| [create-rule](create-rule/) | skill | private | Jeremy Georges-Filteau |
+| [create-skill](create-skill/) | skill | private | Jeremy Georges-Filteau |
+| [create-subagent](create-subagent/) | skill | private | Jeremy Georges-Filteau |
+| [deploy-with-vercel](deploy-with-vercel/) | skill | private | Jeremy Georges-Filteau |
+| [break-ui](development-frontend/break-ui/) | skill | private | Jeremy Georges-Filteau |
+| [modern-web-guidance](development-frontend/modern-web-guidance/) | skill | private | Jeremy Georges-Filteau |
+| [code-review-and-quality](development-review/code-review-and-quality/) | skill | private | Jeremy Georges-Filteau |
+| [reduce-cognitive-complexity](development-review/reduce-cognitive-complexity/) | skill | private | Jeremy Georges-Filteau |
+| [egm-bootstrap](development/elephant-goldfish-model-main/skills/egm-bootstrap/) | skill | private | Jeremy Georges-Filteau |
+| [egm-brainstorm](development/elephant-goldfish-model-main/skills/egm-brainstorm/) | skill | private | Jeremy Georges-Filteau |
+| [egm-draft](development/elephant-goldfish-model-main/skills/egm-draft/) | skill | private | Jeremy Georges-Filteau |
+| [egm-drift-report](development/elephant-goldfish-model-main/skills/egm-drift-report/) | skill | private | Jeremy Georges-Filteau |
+| [egm-lite](development/elephant-goldfish-model-main/skills/egm-lite/) | skill | private | Jeremy Georges-Filteau |
+| [egm-resolve](development/elephant-goldfish-model-main/skills/egm-resolve/) | skill | private | Jeremy Georges-Filteau |
+| [egm-review](development/elephant-goldfish-model-main/skills/egm-review/) | skill | private | Jeremy Georges-Filteau |
+| [egm-review-loop](development/elephant-goldfish-model-main/skills/egm-review-loop/) | skill | private | Jeremy Georges-Filteau |
+| [flox](development/flox/) | skill | private | Jeremy Georges-Filteau |
+| [flox-debug](development/flox-debug/) | skill | private | Jeremy Georges-Filteau |
+| [free-dev-resources](development/free-dev-resources/) | skill | private | Jeremy Georges-Filteau |
+| [graphify](development/graphify/) | skill | private | Jeremy Georges-Filteau |
+| [openspec](development/openspec/) | skill | private | Jeremy Georges-Filteau |
+| [python-coding](development/python-repo-rules/) | skill | private | Jeremy Georges-Filteau |
+| [spec-first-architect-v2](development/spec-first-architect-v2/) | skill | private | Jeremy Georges-Filteau |
+| [Directness Auditor V2](directness-auditor-v2/) | skill | private | Jeremy Georges-Filteau |
+| [Erotic Character System](erotic-character-system/) | skill | private | Jeremy Georges-Filteau |
+| [erpai-api](erpai-api/) | skill | private | Jeremy Georges-Filteau |
+| [Gay Erotic Fiction Writer](gay-erotic-fiction-writer/) | skill | private | Jeremy Georges-Filteau |
+| [Gay Male Heat](gay-male-heat/) | skill | private | Jeremy Georges-Filteau |
+| [composio](general/composio/) | skill | private | Jeremy Georges-Filteau |
+| [criticmarkup](general/criticmarkup/) | skill | private | Jeremy Georges-Filteau |
+| [marketplace-fee-calculator](general/marketplace-fee-calculator/) | skill | private | Jeremy Georges-Filteau |
+| [treg](general/treg/) | skill | private | Jeremy Georges-Filteau |
+| [goal](goal/) | skill | private | Jeremy Georges-Filteau |
+| [loop](loop/) | skill | private | Jeremy Georges-Filteau |
+| [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
