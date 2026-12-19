@@ -105,7 +105,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [orca-linear](teams-and-harnesses/orca/orca-linear/) | skill | private | Jeremy Georges-Filteau |
 | [orca-per-workspace-env](teams-and-harnesses/orca/orca-per-workspace-env/) | skill | private | Jeremy Georges-Filteau |
 | [orchestration](teams-and-harnesses/orca/orchestration/) | skill | private | Jeremy Georges-Filteau |
-| [treg](treg/) | skill | private | Jeremy Georges-Filteau |
+| [treg-tool-gateway](treg/) | skill | private | Jeremy Georges-Filteau |
 | [character-design-manual](writing/character-design-manual/) | skill | private | Jeremy Georges-Filteau |
 | [directness-auditor-v2](writing/directness-auditor-v2/) | skill | private | Jeremy Georges-Filteau |
 | [erotic-character-system](writing/erotic-character-system/) | skill | private | Jeremy Georges-Filteau |
