@@ -62,10 +62,10 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [Gay Male Heat](gay-male-heat/) | skill | private | Jeremy Georges-Filteau |
 | [composio](general/composio/) | skill | private | Jeremy Georges-Filteau |
 | [criticmarkup](general/criticmarkup/) | skill | private | Jeremy Georges-Filteau |
+| [loop](general/loop/) | skill | private | Jeremy Georges-Filteau |
 | [marketplace-fee-calculator](general/marketplace-fee-calculator/) | skill | private | Jeremy Georges-Filteau |
 | [treg-tool-gateway](general/treg/) | skill | private | Jeremy Georges-Filteau |
 | [goal](goal/) | skill | private | Jeremy Georges-Filteau |
-| [loop](loop/) | skill | private | Jeremy Georges-Filteau |
 | [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
 | [migrate-to-skills](migrate-to-skills/) | skill | private | Jeremy Georges-Filteau |
 | [new-repo](new-repo/) | skill | private | Jeremy Georges-Filteau |
