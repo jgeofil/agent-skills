@@ -38,6 +38,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [modern-web-guidance](development-frontend/modern-web-guidance/) | skill | private | Jeremy Georges-Filteau |
 | [code-review-and-quality](development-review/code-review-and-quality/) | skill | private | Jeremy Georges-Filteau |
 | [reduce-cognitive-complexity](development-review/reduce-cognitive-complexity/) | skill | private | Jeremy Georges-Filteau |
+| [split-to-prs](development-review/split-to-prs/) | skill | private | Jeremy Georges-Filteau |
 | [deploy-with-vercel](development/deploy-with-vercel/) | skill | private | Jeremy Georges-Filteau |
 | [egm-bootstrap](development/elephant-goldfish-model-main/skills/egm-bootstrap/) | skill | private | Jeremy Georges-Filteau |
 | [egm-brainstorm](development/elephant-goldfish-model-main/skills/egm-brainstorm/) | skill | private | Jeremy Georges-Filteau |
@@ -53,6 +54,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [graphify](development/graphify/) | skill | private | Jeremy Georges-Filteau |
 | [openspec](development/openspec/) | skill | private | Jeremy Georges-Filteau |
 | [python-coding](development/python-repo-rules/) | skill | private | Jeremy Georges-Filteau |
+| [shell](development/shell/) | skill | private | Jeremy Georges-Filteau |
 | [spec-first-architect-v2](development/spec-first-architect-v2/) | skill | private | Jeremy Georges-Filteau |
 | [Directness Auditor V2](directness-auditor-v2/) | skill | private | Jeremy Georges-Filteau |
 | [Erotic Character System](erotic-character-system/) | skill | private | Jeremy Georges-Filteau |
@@ -96,8 +98,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [instabox-snapshots](sandboxes/instabox-snapshots/) | skill | private | Jeremy Georges-Filteau |
 | [modal](sandboxes/modal/) | skill | private | Jeremy Georges-Filteau |
 | [share](share/) | skill | private | Jeremy Georges-Filteau |
-| [shell](shell/) | skill | private | Jeremy Georges-Filteau |
-| [split-to-prs](split-to-prs/) | skill | private | Jeremy Georges-Filteau |
 | [statusline](statusline/) | skill | private | Jeremy Georges-Filteau |
 | [orca-cli](teams-and-harnesses/orca-cli/) | skill | private | Jeremy Georges-Filteau |
 | [computer-use](teams-and-harnesses/orca/computer-use/) | skill | private | Jeremy Georges-Filteau |
