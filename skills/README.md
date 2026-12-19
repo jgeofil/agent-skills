@@ -30,7 +30,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [earshot](audio-visual/earshot/) | skill | private | Jeremy Georges-Filteau |
 | [real-sound](audio-visual/real-sound/) | skill | private | Jeremy Georges-Filteau |
 | [automate](automate/) | skill | private | Jeremy Georges-Filteau |
-| [canvas](canvas/) | skill | private | Jeremy Georges-Filteau |
 | [Character Design Manual](character-design-manual/) | skill | private | Jeremy Georges-Filteau |
 | [visualize](design/visualize/) | skill | private | Jeremy Georges-Filteau |
 | [work-with-kombai](design/work-with-kombai/) | skill | private | Jeremy Georges-Filteau |
@@ -63,6 +62,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [Gay Erotic Fiction Writer](gay-erotic-fiction-writer/) | skill | private | Jeremy Georges-Filteau |
 | [Gay Male Heat](gay-male-heat/) | skill | private | Jeremy Georges-Filteau |
 | [autopilot](general/autopilot/) | skill | private | Jeremy Georges-Filteau |
+| [canvas](general/canvas/) | skill | private | Jeremy Georges-Filteau |
 | [composio](general/composio/) | skill | private | Jeremy Georges-Filteau |
 | [criticmarkup](general/criticmarkup/) | skill | private | Jeremy Georges-Filteau |
 | [goal](general/goal/) | skill | private | Jeremy Georges-Filteau |
