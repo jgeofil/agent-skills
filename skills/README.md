@@ -21,6 +21,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [google-agents-cli-publish](agent-sdks/google-agents-cli-publish/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-scaffold](agent-sdks/google-agents-cli-scaffold/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-workflow](agent-sdks/google-agents-cli-workflow/) | skill | private | Jeremy Georges-Filteau |
+| [orca-cli](agent-sdks/orca-cli/) | skill | private | Jeremy Georges-Filteau |
 | [cursor-js-py-sdks](agent-sdks/sdk/) | skill | private | Jeremy Georges-Filteau |
 | [update-cursor-cli-config](agent-sdks/update-cli-config/) | skill | private | Jeremy Georges-Filteau |
 | [update-cursor-settings](agent-sdks/update-cursor-settings/) | skill | private | Jeremy Georges-Filteau |
@@ -62,10 +63,10 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [Gay Male Heat](gay-male-heat/) | skill | private | Jeremy Georges-Filteau |
 | [composio](general/composio/) | skill | private | Jeremy Georges-Filteau |
 | [criticmarkup](general/criticmarkup/) | skill | private | Jeremy Georges-Filteau |
+| [goal](general/goal/) | skill | private | Jeremy Georges-Filteau |
 | [loop](general/loop/) | skill | private | Jeremy Georges-Filteau |
 | [marketplace-fee-calculator](general/marketplace-fee-calculator/) | skill | private | Jeremy Georges-Filteau |
 | [treg-tool-gateway](general/treg/) | skill | private | Jeremy Georges-Filteau |
-| [goal](goal/) | skill | private | Jeremy Georges-Filteau |
 | [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
 | [migrate-to-skills](migrate-to-skills/) | skill | private | Jeremy Georges-Filteau |
 | [new-repo](new-repo/) | skill | private | Jeremy Georges-Filteau |
@@ -83,7 +84,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [openspec-sync-specs](openspec/openspec-sync-specs/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-update-change](openspec/openspec-update-change/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-verify-change](openspec/openspec-verify-change/) | skill | private | Jeremy Georges-Filteau |
-| [orca-cli](orca-cli/) | skill | private | Jeremy Georges-Filteau |
 | [orca-linear](orca-linear/) | skill | private | Jeremy Georges-Filteau |
 | [orchestration](orchestration/) | skill | private | Jeremy Georges-Filteau |
 | [origin](origin/) | skill | private | Jeremy Georges-Filteau |
