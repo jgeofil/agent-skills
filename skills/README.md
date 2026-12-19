@@ -62,8 +62,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [python-coding](development/python-repo-rules/) | skill | private | Jeremy Georges-Filteau |
 | [shell](development/shell/) | skill | private | Jeremy Georges-Filteau |
 | [spec-first-architect-v2](development/spec-first-architect-v2/) | skill | private | Jeremy Georges-Filteau |
-| [Directness Auditor V2](directness-auditor-v2/) | skill | private | Jeremy Georges-Filteau |
-| [Erotic Character System](erotic-character-system/) | skill | private | Jeremy Georges-Filteau |
 | [Gay Male Heat](gay-male-heat/) | skill | private | Jeremy Georges-Filteau |
 | [autopilot](general/autopilot/) | skill | private | Jeremy Georges-Filteau |
 | [canvas](general/canvas/) | skill | private | Jeremy Georges-Filteau |
