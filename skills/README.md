@@ -12,6 +12,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [create-skill](agent-sdks/create-skill/) | skill | private | Jeremy Georges-Filteau |
 | [create-subagent](agent-sdks/create-subagent/) | skill | private | Jeremy Georges-Filteau |
 | [crewai-agent-architect](agent-sdks/crewai-agent-architect/) | skill | private | Jeremy Georges-Filteau |
+| [erpai-api](agent-sdks/erpai-api/) | skill | private | Jeremy Georges-Filteau |
 | [gemini-api-cli](agent-sdks/gemini-api-cli/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-adk-code](agent-sdks/google-agents-cli-adk-code/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-deploy](agent-sdks/google-agents-cli-deploy/) | skill | private | Jeremy Georges-Filteau |
@@ -49,7 +50,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [spec-first-architect-v2](development/spec-first-architect-v2/) | skill | private | Jeremy Georges-Filteau |
 | [Directness Auditor V2](directness-auditor-v2/) | skill | private | Jeremy Georges-Filteau |
 | [Erotic Character System](erotic-character-system/) | skill | private | Jeremy Georges-Filteau |
-| [erpai-api](erpai-api/) | skill | private | Jeremy Georges-Filteau |
 | [Gay Erotic Fiction Writer](gay-erotic-fiction-writer/) | skill | private | Jeremy Georges-Filteau |
 | [Gay Male Heat](gay-male-heat/) | skill | private | Jeremy Georges-Filteau |
 | [composio](general/composio/) | skill | private | Jeremy Georges-Filteau |
