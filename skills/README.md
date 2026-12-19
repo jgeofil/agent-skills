@@ -62,7 +62,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [python-coding](development/python-repo-rules/) | skill | private | Jeremy Georges-Filteau |
 | [shell](development/shell/) | skill | private | Jeremy Georges-Filteau |
 | [spec-first-architect-v2](development/spec-first-architect-v2/) | skill | private | Jeremy Georges-Filteau |
-| [Gay Male Heat](gay-male-heat/) | skill | private | Jeremy Georges-Filteau |
 | [autopilot](general/autopilot/) | skill | private | Jeremy Georges-Filteau |
 | [canvas](general/canvas/) | skill | private | Jeremy Georges-Filteau |
 | [composio](general/composio/) | skill | private | Jeremy Georges-Filteau |
@@ -86,7 +85,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [openspec-sync-specs](openspec/openspec-sync-specs/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-update-change](openspec/openspec-update-change/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-verify-change](openspec/openspec-verify-change/) | skill | private | Jeremy Georges-Filteau |
-| [origin](origin/) | skill | private | Jeremy Georges-Filteau |
 | [rename-chat](rename-chat/) | skill | private | Jeremy Georges-Filteau |
 | [freestyle-docs](sandboxes/freestyle-docs/) | skill | private | Jeremy Georges-Filteau |
 | [instabox](sandboxes/instabox/) | skill | private | Jeremy Georges-Filteau |
