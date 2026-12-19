@@ -29,6 +29,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [autopilot](autopilot/) | skill | private | Jeremy Georges-Filteau |
 | [canvas](canvas/) | skill | private | Jeremy Georges-Filteau |
 | [Character Design Manual](character-design-manual/) | skill | private | Jeremy Georges-Filteau |
+| [write-kaggle-benchmarks](development-ai/write-kaggle-benchmarks/) | skill | private | Jeremy Georges-Filteau |
 | [break-ui](development-frontend/break-ui/) | skill | private | Jeremy Georges-Filteau |
 | [modern-web-guidance](development-frontend/modern-web-guidance/) | skill | private | Jeremy Georges-Filteau |
 | [code-review-and-quality](development-review/code-review-and-quality/) | skill | private | Jeremy Georges-Filteau |
@@ -105,7 +106,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [update-cursor-settings](update-cursor-settings/) | skill | private | Jeremy Georges-Filteau |
 | [visualize](visualize/) | skill | private | Jeremy Georges-Filteau |
 | [work-with-kombai](work-with-kombai/) | skill | private | Jeremy Georges-Filteau |
-| [write-kaggle-benchmarks](write-kaggle-benchmarks/) | skill | private | Jeremy Georges-Filteau |
 | [character-design-manual](writing/character-design-manual/) | skill | private | Jeremy Georges-Filteau |
 | [directness-auditor-v2](writing/directness-auditor-v2/) | skill | private | Jeremy Georges-Filteau |
 | [erotic-character-system](writing/erotic-character-system/) | skill | private | Jeremy Georges-Filteau |
