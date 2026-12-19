@@ -22,6 +22,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [google-agents-cli-scaffold](agent-sdks/google-agents-cli-scaffold/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-workflow](agent-sdks/google-agents-cli-workflow/) | skill | private | Jeremy Georges-Filteau |
 | [orca-cli](agent-sdks/orca-cli/) | skill | private | Jeremy Georges-Filteau |
+| [orca-linear](agent-sdks/orca-linear/) | skill | private | Jeremy Georges-Filteau |
 | [cursor-js-py-sdks](agent-sdks/sdk/) | skill | private | Jeremy Georges-Filteau |
 | [update-cursor-cli-config](agent-sdks/update-cli-config/) | skill | private | Jeremy Georges-Filteau |
 | [update-cursor-settings](agent-sdks/update-cursor-settings/) | skill | private | Jeremy Georges-Filteau |
@@ -34,6 +35,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [Character Design Manual](character-design-manual/) | skill | private | Jeremy Georges-Filteau |
 | [visualize](design/visualize/) | skill | private | Jeremy Georges-Filteau |
 | [work-with-kombai](design/work-with-kombai/) | skill | private | Jeremy Georges-Filteau |
+| [orchestration](development-ai/orchestration/) | skill | private | Jeremy Georges-Filteau |
 | [write-kaggle-benchmarks](development-ai/write-kaggle-benchmarks/) | skill | private | Jeremy Georges-Filteau |
 | [break-ui](development-frontend/break-ui/) | skill | private | Jeremy Georges-Filteau |
 | [modern-web-guidance](development-frontend/modern-web-guidance/) | skill | private | Jeremy Georges-Filteau |
@@ -84,8 +86,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [openspec-sync-specs](openspec/openspec-sync-specs/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-update-change](openspec/openspec-update-change/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-verify-change](openspec/openspec-verify-change/) | skill | private | Jeremy Georges-Filteau |
-| [orca-linear](orca-linear/) | skill | private | Jeremy Georges-Filteau |
-| [orchestration](orchestration/) | skill | private | Jeremy Georges-Filteau |
 | [origin](origin/) | skill | private | Jeremy Georges-Filteau |
 | [rename-chat](rename-chat/) | skill | private | Jeremy Georges-Filteau |
 | [review](review/) | skill | private | Jeremy Georges-Filteau |
