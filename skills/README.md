@@ -7,6 +7,8 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | Skill | Type | Visibility | Author |
 | --- | --- | --- | --- |
 | [agent-sdk-create-agent](agent-sdk-create-agent/) | skill | private | Jeremy Georges-Filteau |
+| [create-skill](agent-sdks/create-skill/) | skill | private | Jeremy Georges-Filteau |
+| [create-subagent](agent-sdks/create-subagent/) | skill | private | Jeremy Georges-Filteau |
 | [crewai-agent-architect](agent-sdks/crewai-agent-architect/) | skill | private | Jeremy Georges-Filteau |
 | [gemini-api-cli](agent-sdks/gemini-api-cli/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-adk-code](agent-sdks/google-agents-cli-adk-code/) | skill | private | Jeremy Georges-Filteau |
@@ -25,8 +27,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [Character Design Manual](character-design-manual/) | skill | private | Jeremy Georges-Filteau |
 | [create-hook](create-hook/) | skill | private | Jeremy Georges-Filteau |
 | [create-rule](create-rule/) | skill | private | Jeremy Georges-Filteau |
-| [create-skill](create-skill/) | skill | private | Jeremy Georges-Filteau |
-| [create-subagent](create-subagent/) | skill | private | Jeremy Georges-Filteau |
 | [deploy-with-vercel](deploy-with-vercel/) | skill | private | Jeremy Georges-Filteau |
 | [break-ui](development-frontend/break-ui/) | skill | private | Jeremy Georges-Filteau |
 | [modern-web-guidance](development-frontend/modern-web-guidance/) | skill | private | Jeremy Georges-Filteau |
