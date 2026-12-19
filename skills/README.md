@@ -22,6 +22,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [google-agents-cli-scaffold](agent-sdks/google-agents-cli-scaffold/) | skill | private | Jeremy Georges-Filteau |
 | [google-agents-cli-workflow](agent-sdks/google-agents-cli-workflow/) | skill | private | Jeremy Georges-Filteau |
 | [cursor-js-py-sdks](agent-sdks/sdk/) | skill | private | Jeremy Georges-Filteau |
+| [update-cursor-settings](agent-sdks/update-cursor-settings/) | skill | private | Jeremy Georges-Filteau |
 | [cinetic](audio-visual/cinetic/) | skill | private | Jeremy Georges-Filteau |
 | [earshot](audio-visual/earshot/) | skill | private | Jeremy Georges-Filteau |
 | [real-sound](audio-visual/real-sound/) | skill | private | Jeremy Georges-Filteau |
@@ -105,7 +106,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [orchestration](teams-and-harnesses/orca/orchestration/) | skill | private | Jeremy Georges-Filteau |
 | [treg](treg/) | skill | private | Jeremy Georges-Filteau |
 | [update-cli-config](update-cli-config/) | skill | private | Jeremy Georges-Filteau |
-| [update-cursor-settings](update-cursor-settings/) | skill | private | Jeremy Georges-Filteau |
 | [character-design-manual](writing/character-design-manual/) | skill | private | Jeremy Georges-Filteau |
 | [directness-auditor-v2](writing/directness-auditor-v2/) | skill | private | Jeremy Georges-Filteau |
 | [erotic-character-system](writing/erotic-character-system/) | skill | private | Jeremy Georges-Filteau |
