@@ -71,7 +71,7 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [marketplace-fee-calculator](general/marketplace-fee-calculator/) | skill | private | Jeremy Georges-Filteau |
 | [share](general/share/) | skill | private | Jeremy Georges-Filteau |
 | [treg-tool-gateway](general/treg/) | skill | private | Jeremy Georges-Filteau |
-| [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
+| [memorax-code](metaskills/memorax-code/) | skill | private | Jeremy Georges-Filteau |
 | [rename-chat](metaskills/rename-chat/) | skill | private | Jeremy Georges-Filteau |
 | [statusline](metaskills/statusline/) | skill | private | Jeremy Georges-Filteau |
 | [openspec](openspec/openspec/) | skill | private | Jeremy Georges-Filteau |
