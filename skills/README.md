@@ -33,12 +33,14 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [visualize](design/visualize/) | skill | private | Jeremy Georges-Filteau |
 | [work-with-kombai](design/work-with-kombai/) | skill | private | Jeremy Georges-Filteau |
 | [automate](development-ai/automate/) | skill | private | Jeremy Georges-Filteau |
+| [migrate-to-skills](development-ai/migrate-to-skills/) | skill | private | Jeremy Georges-Filteau |
 | [orchestration](development-ai/orchestration/) | skill | private | Jeremy Georges-Filteau |
 | [write-kaggle-benchmarks](development-ai/write-kaggle-benchmarks/) | skill | private | Jeremy Georges-Filteau |
 | [break-ui](development-frontend/break-ui/) | skill | private | Jeremy Georges-Filteau |
 | [modern-web-guidance](development-frontend/modern-web-guidance/) | skill | private | Jeremy Georges-Filteau |
 | [code-review-and-quality](development-review/code-review-and-quality/) | skill | private | Jeremy Georges-Filteau |
 | [reduce-cognitive-complexity](development-review/reduce-cognitive-complexity/) | skill | private | Jeremy Georges-Filteau |
+| [review-security](development-review/review-security/) | skill | private | Jeremy Georges-Filteau |
 | [split-to-prs](development-review/split-to-prs/) | skill | private | Jeremy Georges-Filteau |
 | [deploy-with-vercel](development/deploy-with-vercel/) | skill | private | Jeremy Georges-Filteau |
 | [egm-bootstrap](development/elephant-goldfish-model-main/skills/egm-bootstrap/) | skill | private | Jeremy Georges-Filteau |
@@ -72,7 +74,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [marketplace-fee-calculator](general/marketplace-fee-calculator/) | skill | private | Jeremy Georges-Filteau |
 | [treg-tool-gateway](general/treg/) | skill | private | Jeremy Georges-Filteau |
 | [memorax-code](memorax-code/) | skill | private | Jeremy Georges-Filteau |
-| [migrate-to-skills](migrate-to-skills/) | skill | private | Jeremy Georges-Filteau |
 | [openspec](openspec/openspec/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-apply-change](openspec/openspec-apply-change/) | skill | private | Jeremy Georges-Filteau |
 | [openspec-archive-change](openspec/openspec-archive-change/) | skill | private | Jeremy Georges-Filteau |
@@ -90,7 +91,6 @@ Mirrored from localskills. This index is regenerated on every sync; edit the ski
 | [rename-chat](rename-chat/) | skill | private | Jeremy Georges-Filteau |
 | [review](review/) | skill | private | Jeremy Georges-Filteau |
 | [review-bugbot](review-bugbot/) | skill | private | Jeremy Georges-Filteau |
-| [review-security](review-security/) | skill | private | Jeremy Georges-Filteau |
 | [freestyle-docs](sandboxes/freestyle-docs/) | skill | private | Jeremy Georges-Filteau |
 | [instabox](sandboxes/instabox/) | skill | private | Jeremy Georges-Filteau |
 | [instabox-basic-setup](sandboxes/instabox-basic-setup/) | skill | private | Jeremy Georges-Filteau |
