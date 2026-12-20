@@ -1,25 +1,86 @@
 # .github/workflows/publish.yml
-name: Push skill to LocalSkills
+name: Push changed skills to LocalSkills
 
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'skills/**'
+      - '!skills/README.md'
+      - '!skills/**/.localskills.json'
   workflow_dispatch:
+    inputs:
+      skills:
+        description: "Comma-separated skill paths (e.g. automate, writing/gay-male-heat) or 'all'; leave empty to push skills changed in HEAD"
+        required: false
+        type: string
+        default: ''
+      bump:
+        description: 'Version bump for existing skills'
+        required: false
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+
+concurrency:
+  group: localskills-publish
+  cancel-in-progress: false
 
 permissions:
   id-token: write
   contents: read
+
 jobs:
   publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.actor != 'localskills-sh[bot]' && !startsWith(github.event.head_commit.message, 'chore(localskills):'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install -g @localskills/cli
+        with:
+          fetch-depth: 2
+
+      - id: detect
+        name: Detect changed skills
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          INPUT_SKILLS: ${{ inputs.skills }}
+        run: |
+          python3 .github/scripts/push_changed_skills.py \
+            --check \
+            --before "$BEFORE_SHA" \
+            --after "$AFTER_SHA" \
+            --skills "$INPUT_SKILLS"
+
+      - name: Install LocalSkills CLI
+        if: steps.detect.outputs.has_changes == 'true'
+        run: npm install -g @localskills/cli
+
       - uses: actions/github-script@v7
         id: oidc
+        if: steps.detect.outputs.has_changes == 'true'
         with:
           script: return await core.getIDToken('https://localskills.sh')
           result-encoding: string
-      - run: |
-          localskills login --oidc-token "${{ steps.oidc.outputs.result }}" --team jgf
-          localskills push skill.md --skill my-skill --patch
+
+      - name: Login and push changed skills
+        if: steps.detect.outputs.has_changes == 'true'
+        env:
+          OIDC_TOKEN: ${{ steps.oidc.outputs.result }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          INPUT_SKILLS: ${{ inputs.skills }}
+          BUMP: ${{ inputs.bump || 'patch' }}
+        run: |
+          localskills login --oidc-token "$OIDC_TOKEN" --team jgf
+          python3 .github/scripts/push_changed_skills.py \
+            --team jgf \
+            --bump "$BUMP" \
+            --before "$BEFORE_SHA" \
+            --after "$AFTER_SHA" \
+            --skills "$INPUT_SKILLS"

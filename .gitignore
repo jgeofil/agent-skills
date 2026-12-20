@@ -8,3 +8,4 @@ node_modules/
 node_modules/
 .venv
 **/.temp
+**/**/__pycache__/
