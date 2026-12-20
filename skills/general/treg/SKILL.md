@@ -25,7 +25,7 @@ or the CLI is enough, and having both is fine.
 1. **You can see treg's MCP tools** (`catalog_search`, `catalog_get`, `call`, `balance`,
    `my_tools`): treg is connected. Use them and install nothing; every `treg` command on this page
    maps onto a tool (see "Over MCP" below). A tool that answers "not authenticated" means the human
-   signs in through the app's MCP or connector settings (in Claude Code: `/mcp`, pick treg,
+   signs in through the app's MCP or connector settings (in Codex: `/mcp`, pick treg,
    Authenticate).
 2. **`treg` runs in your terminal**: run `treg`. It prints the account, the active team and your
    role, the balance, the team's own tools and the next commands to run; a blocker (not signed in,
