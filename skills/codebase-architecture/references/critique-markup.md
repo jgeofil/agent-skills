@@ -1,17 +1,19 @@
 ---
 name: criticmarkup
 description: >
-  Convert CriticMarkup Markdown (additions, deletions, substitutions, comments,
-  highlights using brace-plus/minus/tilde/angle/equals markers) into styled HTML
-  review documents or PDF, and optionally accept or reject edits to plain
-  Markdown. Use whenever the user mentions CriticMarkup, Critic Markup, tracked
-  changes in Markdown, editorial markup in .md files, converting CM or critic
-  markup to HTML or PDF, reviewing redlines, or opening markup with Original /
-  Edited / Markup views. Also use when they paste critic-style braces in a draft
-  and want a browser-ready review file — even if they only say "render the
-  edits" or "show track changes as HTML." Prefer this skill over generic
-  Markdown conversion when CriticMarkup syntax is present.
+    Convert CriticMarkup Markdown (additions, deletions, substitutions, comments,
+    highlights using brace-plus/minus/tilde/angle/equals markers) into styled HTML
+    review documents or PDF, and optionally accept or reject edits to plain
+    Markdown. Use whenever the user mentions CriticMarkup, Critic Markup, tracked
+    changes in Markdown, editorial markup in .md files, converting CM or critic
+    markup to HTML or PDF, reviewing redlines, or opening markup with Original /
+    Edited / Markup views. Also use when they paste critic-style braces in a draft
+    and want a browser-ready review file — even if they only say "render the
+    edits" or "show track changes as HTML." Prefer this skill over generic
+    Markdown conversion when CriticMarkup syntax is present.
 ---
+
+<!-- @format -->
 
 # CriticMarkup → HTML / PDF
 
@@ -41,24 +43,24 @@ python scripts/critic_convert.py path/to/file.md
 ```
 
 3. Open the HTML in a browser (or pass `-b`). Use the top nav:
-   - **Markup** — color-coded edits + comment popovers
-   - **Original** — before edits
-   - **Edited** — after edits
+    - **Markup** — color-coded edits + comment popovers
+    - **Original** — before edits
+    - **Edited** — after edits
 
 4. Deliver the output path(s) to the user. Summarize what was converted
    (counts of add/del/sub/comment if easy to tally).
 
 ### Common flags
 
-| Goal | Command |
-|------|---------|
-| Custom output path | `python scripts/critic_convert.py src.md -o out.html` |
-| Open in browser | `... -b` |
-| markdown2 engine | `... -m2` (requires `markdown2` package) |
-| Custom CSS (full chrome replace) | `... -css theme.css` |
-| PDF | `... -o out.pdf` or `... --pdf` |
-| Accept all edits → plain MD | `... --accept -o accepted.md` |
-| Reject all edits → plain MD | `... --reject -o original.md` |
+| Goal                             | Command                                               |
+| -------------------------------- | ----------------------------------------------------- |
+| Custom output path               | `python scripts/critic_convert.py src.md -o out.html` |
+| Open in browser                  | `... -b`                                              |
+| markdown2 engine                 | `... -m2` (requires `markdown2` package)              |
+| Custom CSS (full chrome replace) | `... -css theme.css`                                  |
+| PDF                              | `... -o out.pdf` or `... --pdf`                       |
+| Accept all edits → plain MD      | `... --accept -o accepted.md`                         |
+| Reject all edits → plain MD      | `... --reject -o original.md`                         |
 
 **HTML vs PDF layout**
 
@@ -79,7 +81,7 @@ If PDF fails, still produce HTML and tell the user how to print-to-PDF from the 
   no remote jQuery).
 - Processing order matters (deletes → adds → mark+comment → marks → comments →
   subs → Markdown). Do not reorder without reading the script.
-- Critic tags become real HTML (`<ins>`, `<del>`, `<mark>`) *before* Markdown
+- Critic tags become real HTML (`<ins>`, `<del>`, `<mark>`) _before_ Markdown
   conversion so paragraph structure stays sane.
 - Custom `-css` replaces the default stylesheet **and** disables the built-in
   nav/JS chrome (same behavior as the original CLI). Document that for users
@@ -100,8 +102,8 @@ When helping the user:
 ## Quick smoke test
 
 ```bash
-python scripts/critic_convert.py references/sample.md -o /tmp/critic_sample.html
+python scripts/critic_convert.py critique-sample.md -o /tmp/critic_sample.html
 ```
 
-(If `references/sample.md` is missing, create a tiny fixture with one of each
+(If `critique-sample.md` is missing, create a tiny fixture with one of each
 marker type and convert that.)
