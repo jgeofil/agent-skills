@@ -1,7 +1,10 @@
 [project]
 name = "agent-skills"
 version = "0.0.0"
-dependencies = ["httpx>=0.29.0"]
+dependencies = [
+    "codeflash>=0.20.6",
+    "httpx>=0.29.0",
+]
 description = "Shared agent skills for use by agents"
 authors = [{name = "Jeremy George", email = "jeremy.geo@gmail.com"}]
 license = "MIT"
