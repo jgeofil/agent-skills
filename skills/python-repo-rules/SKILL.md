@@ -5,16 +5,19 @@ description: Use before starting, taking over, continuing any python project and
 
 <!-- @format -->
 
-## Setup
+## Setup and configuration
 
-- Rules and guidelines for setting up any Python codebase or maintaining it [references/python-codebase-setup.md].
-- Github CI action template [references/ci.yaml]
+- [Rules and guidelines for setting up any Python codebase or maintaining it](references/python-codebase-setup.md)
+- [Github CI action template](references/ci.yaml)
+- [UV Package Manager](references/uv.md)
 
-## Documentation
+## Optimizations and performance
 
-- UV Package Manager [references/uv.md]
-- Testing Python [references/testing-python.md]
+- [Parallelization](references/python-parallelization.md)
+- [Memory Optimization](references/memory-optimization.md)
+- [Workload Balancing](references/workload-balancing.md)
+- [Distributed Workload Patterns](references/distributed-workload-patterns.md)
 
-## Tasks and developing new features
+## Testing, resolving issues, reviewing changes and maintenance
 
-## Resolving issues, reviewing changes and maintenance
+- [Testing Python](references/testing-python.md)
