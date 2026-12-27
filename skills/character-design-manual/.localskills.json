@@ -1,8 +1,8 @@
 {
   "id": "c4d1b3f8-40ef-4ac9-a685-0334d9aaed1c",
   "publicId": "YlSrJe72fo",
-  "version": 1,
-  "semver": "0.0.1",
+  "version": 2,
+  "semver": "0.0.2",
   "type": "skill",
   "visibility": "private",
   "tags": [],
