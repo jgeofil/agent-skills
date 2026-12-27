@@ -1,5 +1,3 @@
-<!-- @format -->
-
 # CriticMarkup syntax
 
 Source: [criticmarkup.com](http://criticmarkup.com)
@@ -60,6 +58,7 @@ Paragraph break addition:
 5. Free comments
 6. Substitutions
 7. Markdown → HTML
+
 
 Comments should be processed after highlight+comment pairs so attached notes stay bound to marks.
 
