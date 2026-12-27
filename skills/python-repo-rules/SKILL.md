@@ -13,6 +13,7 @@ description: Use before starting, taking over, continuing any python project and
 ## Documentation
 
 - UV Package Manager [references/uv.md]
+- Testing Python [references/testing-python.md]
 
 ## Tasks and developing new features
 
