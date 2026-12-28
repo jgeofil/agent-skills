@@ -59,7 +59,6 @@ Paragraph break addition:
 6. Substitutions
 7. Markdown → HTML
 
-
 Comments should be processed after highlight+comment pairs so attached notes stay bound to marks.
 
 ## View modes (HTML chrome)
@@ -94,3 +93,14 @@ A free-standing note: {>>Overall tone looks good.<<}
 - Keep this item
 - {--Remove this bullet--}
 - {++Add this bullet++}
+
+| Mode | Shows |
+|------|--------|
+| **Markup** | All edits color-coded; comments as ‡ popovers |
+| **Original** | Pre-edit text (hides insertions / comments) |
+| **Edited** | Post-edit text (hides deletions / comments) |
+
+## Accept / reject (plain Markdown)
+
+- `--accept` keeps additions and substitution *new* text; drops deletions and comments  
+- `--reject` keeps deletions’ content and substitution *old* text; drops additions and comments  
