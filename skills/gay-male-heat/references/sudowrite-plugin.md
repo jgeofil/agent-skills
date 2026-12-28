@@ -1,3 +1,5 @@
+<!-- @format -->
+
 # Sudowrite plugin
 
 Read this only when the user wants a Sudowrite plugin, custom tool prompt, or equivalent instruction block — not when they want a scene.
@@ -51,7 +53,7 @@ Source text (notes, beats, or a draft):
 If there is no highlight, use preceding text:
 {{ preceding_text }}
 
-TASK
+INSTRUCTIONS
 1. Read the user instructions first. Deliver the acts and dynamic they named. Do not substitute a softer scene.
 2. Notes or beats: write the full sex scene.
 3. Existing scene: rewrite in this register. Keep POV, tense, and plot facts. Strip female-gaze diction.
