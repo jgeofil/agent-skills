@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-12-27
+
+### Summary
+Adapted `skills/automate/` from Cursor/Grok Build Automations to Gemini Managed Agents (`antigravity-preview-09-2026`), supporting `gemini-api` CLI provisioning, a reusable standalone Python provisioning/lifecycle script, a 3-way trigger mode choice (`cron`, `github-actions`, `cloud-run`), and a verification loop.
+
+### Added
+- Added `skills/automate/references/api-and-cli.md` documenting Gemini Managed Agents `v1beta` schemas, supported models, reserved agent ID prefixes, `gemini-api` CLI commands, and the `gemini-api` v0.7.0 `triggers create` caveat.
+- Added `skills/automate/references/templates.md` with sample `automation.json` specs, a GitHub Actions bridge workflow template (`runs-on: ubuntu-latest`, `astral-sh/setup-uv`), and a Cloud Run HMAC-verified webhook receiver template.
+- Added executable PEP 723 script `skills/automate/scripts/provision_managed_agent.py` supporting offline `validate`/`dry-run`, `test`, `provision` (with credential check and `--paused`/`--update`), `run-now`, `status`, `pause`, `resume`, and `delete`.
+- Added hermetic unit tests in `tests/test_automate_provision.py` covering validation rules, secret redaction, credential extraction, offline dry-runs, and mocked provisioning/lifecycle flows.
+
+### Changed
+- Rewrote `skills/automate/SKILL.md` for Gemini Managed Agents with interactive trigger mode selection (`cron`, `github-actions`, `cloud-run`), zero-secret Managed Credentials and egress allowlist gates, dual CLI + Python artifact generation, and a dry-run/test/live verification loop (preserving `skills/automate/.localskills.json` untouched).
+
 ## [PR-9](https://github.com/jgeofil/agent-skills/pull/9) - 2026-10-29
 
 ### Summary
