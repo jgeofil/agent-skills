@@ -53,22 +53,23 @@ def test_uppercase_conversion(input, expected):
 
 Don't parameterize unrelated behaviors. If the test logic differs, write separate tests.
 
-## Project-Specific Rules
+## General Testing Rules
 
-### No async markers needed
+### Respect the repository's `asyncio_mode`
 
-This project uses `asyncio_mode = "auto"` globally. Write async tests without decorators:
+Check `pyproject.toml` or `pytest.ini` before writing async tests:
+
+- If `asyncio_mode = "auto"` is configured, omit `@pytest.mark.asyncio`.
+- Otherwise (including `STRICT` mode, the `pytest-asyncio` default), decorate async tests with `@pytest.mark.asyncio` or configure `asyncio_mode` consistently with the project.
 
 ```python
-# Correct
+import pytest
+
+# When asyncio_mode = "strict" (default)
+@pytest.mark.asyncio
 async def test_async_operation():
     result = await some_async_function()
     assert result == expected
-
-# Wrong - don't add this
-@pytest.mark.asyncio
-async def test_async_operation():
-    ...
 ```
 
 ### Imports at module level
@@ -78,40 +79,21 @@ Put ALL imports at the top of the file:
 ```python
 # Correct
 import pytest
-from fastmcp import FastMCP
-from fastmcp.client import Client
+from my_pkg.service import Service
 
 async def test_something():
-    mcp = FastMCP("test")
+    service = Service()
     ...
 
-# Wrong - no local imports
+# Wrong - no local imports unless breaking a genuine optional-dependency import
 async def test_something():
-    from fastmcp import FastMCP  # Don't do this
+    from my_pkg.service import Service  # Don't do this
     ...
 ```
 
-### Use in-memory transport for testing
+### Prefer hermetic in-process fakes and fixtures
 
-Pass FastMCP servers directly to clients:
-
-```python
-from fastmcp import FastMCP
-from fastmcp.client import Client
-
-mcp = FastMCP("TestServer")
-
-@mcp.tool
-def greet(name: str) -> str:
-    return f"Hello, {name}!"
-
-async def test_greet_tool():
-    async with Client(mcp) as client:
-        result = await client.call_tool("greet", {"name": "World"})
-        assert result[0].text == "Hello, World!"
-```
-
-Only use HTTP transport when explicitly testing network features.
+Keep unit tests fast and isolated from live networks, ambient env vars, and local `.env` files. Test against in-process clients, fakes, or `tmp_path` fixtures, and only spin up live HTTP/external transports in explicit integration tests.
 
 ### Inline snapshots for complex data
 
@@ -216,9 +198,9 @@ uv run pytest -m "not integration" # Exclude integration tests
 Before submitting tests:
 
 - [ ] Each test tests one thing
-- [ ] No `@pytest.mark.asyncio` decorators
+- [ ] Async markers match the project's `asyncio_mode` configuration
 - [ ] Imports at module level
 - [ ] Descriptive test names
-- [ ] Using in-memory transport (not HTTP) unless testing networking
+- [ ] Hermetic in-process fakes/fixtures (no live network or ambient `.env` leakage)
 - [ ] Parameterization for variations of same behavior
 - [ ] Separate tests for different behaviors

@@ -18,7 +18,11 @@ This skill provides a `dialogue_graph` module to easily build valid dialogue tre
 
 ## How to use
 
-Import the module:
+Import the module from `scripts/`:
+
+```bash
+PYTHONPATH=skills/dialogue-graph/scripts uv run python your_script.py
+```
 
 ```python
 from dialogue_graph import Graph, Node, Edge
@@ -80,7 +84,7 @@ errors = graph.validate()
 Generate a PNG/SVG graph diagram.
 
 ```python
-# Requires: pip install graphviz
+# Requires: uv run --with graphviz ... (or uv add graphviz)
 # Also requires Graphviz binary: https://graphviz.org/download/
 
 graph.visualize('dialogue_graph')  # Creates dialogue_graph.png

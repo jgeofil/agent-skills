@@ -225,10 +225,6 @@ snapshot = tracemalloc.take_snapshot()
 top_stats = snapshot.statistics('lineno')
 ```
 
-## Advanced Memory Optimization Techniques
-
-- [Advanced Memory Patterns](references/advanced-memory-optimization.md)
-
 ## Verification Checklist
 
 Before finalizing optimized code:

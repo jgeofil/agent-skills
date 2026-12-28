@@ -13,7 +13,7 @@ For general code reviews follow [Review Code and Quality](./resources/review-and
 
 ### CI workflow tasks
 
-- [Split large PRs into smaller PRs](./resources/split-prs.md)
+- [Split large PRs into smaller PRs](./resources/split-to-prs.md)
 - [Analyze CI Failures](./resources/analyze-ci.md)
 
 ### Code Quality

@@ -2,7 +2,9 @@
 
 Reference for provisioning and managing **Gemini Managed Agents** (`v1beta`) via the `gemini-api` CLI and the `google-genai` Python SDK.
 
-> **CLI version note (`gemini-api` v0.7.0):** `gemini-api triggers` supports `list`, `get`, `run`, `list-executions`, `update`, and `delete`, **not** `triggers create`. Always create cron triggers via the generated Python script (`client.triggers.create(...)`) or REST `POST https://generativelanguage.googleapis.com/v1beta/triggers`. Check `gemini-api triggers --help` on newer CLI versions before assuming `triggers create` exists.
+> **CLI & SDK version note:**
+> - `gemini-api` v0.7.0 `triggers` supports `list`, `get`, `run`, `list-executions`, `update`, and `delete`, **not** `triggers create`. Always create cron triggers via the generated Python script (`client.triggers.create(...)`) or REST `POST https://generativelanguage.googleapis.com/v1beta/triggers`. Check `gemini-api triggers --help` on newer CLI versions before assuming `triggers create` exists.
+> - The `google-genai` Python SDK lacks `client.agents.update`, so `provision_managed_agent.py provision --update` sends REST `PATCH /v1beta/agents/{id}` (without `"id"` in the body) and skips creating a duplicate cron trigger unless `--create-trigger` is passed.
 
 ---
 
@@ -74,12 +76,14 @@ Stored credentials are **write-only**; once created, secret values are never ret
 gemini-api credentials list -o json
 gemini-api credentials get <credential-id> -o json
 
-# Create bearer token credential (read secret from env var, never hardcode)
-printf '{"id":"github-production","type":"bearer_token","token":"%s"}\n' "$GITHUB_TOKEN" \
+# Create bearer token credential (read secret from env var via jq, never hardcode)
+jq -n --arg token "$GITHUB_TOKEN" \
+  '{id: "github-production", type: "bearer_token", token: $token}' \
   | gemini-api credentials create --body @-
 
-# Create environment variable credential (always scope trusted_domains!)
-printf '{"id":"slack-bot-token","type":"environment_variable","value":"%s","trusted_domains":["slack.com"]}\n' "$SLACK_BOT_TOKEN" \
+# Create environment variable credential (always include injection_location and scope trusted_domains!)
+jq -n --arg value "$SLACK_BOT_TOKEN" \
+  '{id: "slack-bot-token", type: "environment_variable", value: $value, injection_location: "header", trusted_domains: ["slack.com"]}' \
   | gemini-api credentials create --body @-
 
 # Update / delete
@@ -200,10 +204,12 @@ Only **remote streamable HTTP** MCP servers are supported (local `stdio` servers
   "type": "mcp_server",
   "name": "linear",
   "url": "https://mcp.linear.app/mcp",
-  "headers": {
-    "Authorization": "Bearer <prefer-managed-credential-or-proxy>"
-  },
-  "allowed_tools": ["list_issues", "get_issue"]
+  "credential": "linear-api-token",
+  "allowed_tools": [
+    {
+      "tools": ["list_issues", "get_issue"]
+    }
+  ]
 }
 ```
 
@@ -220,7 +226,7 @@ Triggers are **cron-only** natively and start in `active` status. Each execution
 | `execution_timeout_seconds` | integer | No | Per-run timeout in seconds (default: `600`) |
 | `interaction` | object | Yes | `CreateInteractionRequest` (`agent`, `input`, optional `environment`, optional `tools`) |
 
-Key response fields: `id`, `status` (`active`, `paused`, or `disabled`), `next_run_time` (ISO 8601), `consecutive_failure_count`.
+Key response fields: `id`, `status` (`active`, `paused`, or `error`), `next_run_time` (ISO 8601), `consecutive_failure_count`.
 
 ### Terminal Interaction Statuses
 

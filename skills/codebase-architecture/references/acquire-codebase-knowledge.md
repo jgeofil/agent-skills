@@ -58,7 +58,7 @@ If the user supplies a focus area (for example: "architecture only" or "testing 
     **Quick start:** If you have the path inline:
 
     ```bash
-    python3 /absolute/path/to/skills/acquire-codebase-knowledge/scripts/scan.py --output .codebase-scan.txt
+    python3 /absolute/path/to/skills/codebase-architecture/scripts/scan.py --output .codebase-scan.txt
     ```
 
 2. Search for `PRD`, `TRD`, `README`, `ROADMAP`, `SPEC`, `DESIGN` files and read them.

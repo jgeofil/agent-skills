@@ -19,9 +19,12 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import re
 import sys
 import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -72,6 +75,7 @@ RESERVED_AGENT_ID_PREFIXES = (
 
 _AGENT_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 _MCP_NAME_RE = re.compile(r"^[a-z0-9_-]+$")
+_ALLOWED_TOOL_MODES = frozenset({"auto", "any", "none", "validated"})
 _SENSITIVE_KEY_TOKENS = (
     "authorization",
     "token",
@@ -82,7 +86,9 @@ _SENSITIVE_KEY_TOKENS = (
     "client_secret",
     "refresh_token",
 )
+_NON_SECRET_KEYS = frozenset({"max_total_tokens"})
 _REDACTED = "[REDACTED]"
+_AGENTS_API_BASE = "https://generativelanguage.googleapis.com/v1beta/agents"
 
 
 def _create_client() -> Any:
@@ -90,6 +96,33 @@ def _create_client() -> Any:
     from google import genai
 
     return genai.Client(http_options={"api_version": "v1beta"})
+
+
+def _update_agent_rest(agent_id: str, update_body: dict[str, Any]) -> dict[str, Any]:
+    """Update a managed agent via REST PATCH because the Python SDK lacks `agents.update`."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    access_token = os.environ.get("GEMINI_ACCESS_TOKEN", "").strip()
+    if not api_key and not access_token:
+        raise ValueError("Set GEMINI_API_KEY or GEMINI_ACCESS_TOKEN to update a managed agent.")
+
+    url = f"{_AGENTS_API_BASE}/{urllib.parse.quote(agent_id, safe='')}"
+    headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+    }
+    if api_key:
+        headers["x-goog-api-key"] = api_key
+    else:
+        headers["Authorization"] = f"Bearer {access_token}"
+
+    data = json.dumps(update_body).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers=headers, method="PATCH")
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        raw = resp.read().decode("utf-8")
+    if not raw.strip():
+        return {"id": agent_id}
+    parsed = json.loads(raw)
+    return parsed if isinstance(parsed, dict) else {"id": agent_id}
 
 
 def load_spec(config_path: str | None) -> dict[str, Any]:
@@ -142,7 +175,12 @@ def _validate_environment(
                         )
 
 
-def _validate_tools(tools: Any, errors: list[str]) -> None:
+def _validate_tools(
+    tools: Any,
+    *,
+    allow_inline_transform: bool,
+    errors: list[str],
+) -> None:
     if tools is None:
         return
     if not isinstance(tools, list):
@@ -164,6 +202,47 @@ def _validate_tools(tools: Any, errors: list[str]) -> None:
                 errors.append(
                     f"agent.tools[{idx}].url ({url!r}) must be a remote https:// streamable HTTP MCP endpoint."
                 )
+            allowed_tools = tool.get("allowed_tools")
+            if allowed_tools is not None:
+                if not isinstance(allowed_tools, list):
+                    errors.append(
+                        f"agent.tools[{idx}].allowed_tools must be a list of objects (e.g. [{{'tools': [...]}}])."
+                    )
+                else:
+                    for a_idx, entry in enumerate(allowed_tools):
+                        if not isinstance(entry, dict):
+                            errors.append(
+                                f"agent.tools[{idx}].allowed_tools[{a_idx}] must be an object "
+                                "(use [{'tools': ['tool_a', ...]}], not a flat list of strings)."
+                            )
+                            continue
+                        mode = entry.get("mode")
+                        if mode is not None and mode not in _ALLOWED_TOOL_MODES:
+                            errors.append(
+                                f"agent.tools[{idx}].allowed_tools[{a_idx}].mode ({mode!r}) must be one of: "
+                                f"{', '.join(sorted(_ALLOWED_TOOL_MODES))}."
+                            )
+                        tool_names = entry.get("tools")
+                        if tool_names is not None and (
+                            not isinstance(tool_names, list) or not all(isinstance(t, str) for t in tool_names)
+                        ):
+                            errors.append(f"agent.tools[{idx}].allowed_tools[{a_idx}].tools must be a list of strings.")
+            headers = tool.get("headers")
+            if headers is not None:
+                if not isinstance(headers, dict):
+                    errors.append(f"agent.tools[{idx}].headers must be an object.")
+                elif not allow_inline_transform:
+                    for header_key, header_val in headers.items():
+                        lower_key = str(header_key).lower()
+                        is_sensitive_key = any(tok in lower_key for tok in _SENSITIVE_KEY_TOKENS)
+                        is_auth_scheme = isinstance(header_val, str) and header_val.strip().lower().startswith(
+                            ("bearer ", "basic ")
+                        )
+                        if is_sensitive_key or is_auth_scheme:
+                            errors.append(
+                                f"agent.tools[{idx}].headers[{header_key!r}] contains inline auth headers; "
+                                "use a managed 'credential' ID instead or set 'allow_inline_transform': true."
+                            )
 
 
 def _validate_cron_trigger(spec: dict[str, Any], errors: list[str]) -> None:
@@ -228,7 +307,7 @@ def validate_spec(spec: dict[str, Any]) -> list[str]:
     if model is not None and model not in SUPPORTED_MODELS:
         errors.append(f"agent.model ({model!r}) is not in supported models: {', '.join(SUPPORTED_MODELS)}.")
 
-    _validate_tools(agent.get("tools"), errors)
+    _validate_tools(agent.get("tools"), allow_inline_transform=allow_inline_transform, errors=errors)
     _validate_environment(
         agent.get("base_environment"),
         "agent.base_environment",
@@ -273,24 +352,53 @@ def _collect_env_credentials(env: Any, found: set[str]) -> None:
                     found.add(cred.strip())
 
 
+def _collect_tool_credentials(tools: Any, found: set[str]) -> None:
+    if not isinstance(tools, list):
+        return
+    for tool in tools:
+        if isinstance(tool, dict):
+            cred = tool.get("credential")
+            if isinstance(cred, str) and cred.strip():
+                found.add(cred.strip())
+
+
 def extract_credential_ids(spec: dict[str, Any]) -> set[str]:
     """Collect all managed credential IDs referenced in the spec."""
     found: set[str] = set()
     agent = spec.get("agent")
     if isinstance(agent, dict):
         _collect_env_credentials(agent.get("base_environment"), found)
+        _collect_tool_credentials(agent.get("tools"), found)
 
     trigger = spec.get("trigger")
     if isinstance(trigger, dict):
         interaction = trigger.get("interaction")
         if isinstance(interaction, dict):
             _collect_env_credentials(interaction.get("environment"), found)
+            _collect_tool_credentials(interaction.get("tools"), found)
 
     return found
 
 
+def _build_agent_config(agent: dict[str, Any]) -> dict[str, Any] | None:
+    raw_config = agent.get("agent_config")
+    model = agent.get("model")
+    if isinstance(raw_config, dict):
+        config = copy.deepcopy(raw_config)
+        if model:
+            config["model"] = model
+        config.setdefault("type", "antigravity")
+        return config
+    if model:
+        return {
+            "type": "antigravity",
+            "model": model,
+        }
+    return None
+
+
 def build_agent_payload(spec: dict[str, Any]) -> dict[str, Any]:
-    """Build the `agents.create` / `agents.update` request payload."""
+    """Build the `agents.create` / REST `agents.update` request payload."""
     agent = spec["agent"]
     payload: dict[str, Any] = {
         "id": agent["id"],
@@ -298,13 +406,9 @@ def build_agent_payload(spec: dict[str, Any]) -> dict[str, Any]:
     }
     if agent.get("description"):
         payload["description"] = agent["description"]
-    if agent.get("model"):
-        payload["agent_config"] = {
-            "type": "antigravity",
-            "model": agent["model"],
-        }
-    elif agent.get("agent_config"):
-        payload["agent_config"] = copy.deepcopy(agent["agent_config"])
+    agent_config = _build_agent_config(agent)
+    if agent_config is not None:
+        payload["agent_config"] = agent_config
     if agent.get("system_instruction"):
         payload["system_instruction"] = agent["system_instruction"]
     if agent.get("tools") is not None:
@@ -367,8 +471,9 @@ def build_test_interaction_payload(
     }
     if agent.get("system_instruction"):
         payload["system_instruction"] = agent["system_instruction"]
-    if agent.get("model"):
-        payload["agent_config"] = {"type": "antigravity", "model": agent["model"]}
+    agent_config = _build_agent_config(agent)
+    if agent_config is not None:
+        payload["agent_config"] = agent_config
     if agent.get("tools") is not None:
         payload["tools"] = copy.deepcopy(agent["tools"])
     if agent.get("base_environment") is not None:
@@ -386,7 +491,14 @@ def redact_payload(obj: Any) -> Any:
         result: dict[str, Any] = {}
         for key, value in obj.items():
             lower_key = str(key).lower()
-            if any(tok in lower_key for tok in _SENSITIVE_KEY_TOKENS):
+            is_credential_ref = (
+                isinstance(value, dict) and set(value.keys()) == {"credential"} and isinstance(value["credential"], str)
+            )
+            if (
+                lower_key not in _NON_SECRET_KEYS
+                and not is_credential_ref
+                and any(tok in lower_key for tok in _SENSITIVE_KEY_TOKENS)
+            ):
                 result[key] = _REDACTED
             else:
                 result[key] = redact_payload(value)
@@ -395,7 +507,7 @@ def redact_payload(obj: Any) -> Any:
         return [redact_payload(item) for item in obj]
     if isinstance(obj, str):
         stripped = obj.strip()
-        if stripped.startswith(("Bearer ", "Basic ")):
+        if stripped.lower().startswith(("bearer ", "basic ")):
             return f"{stripped.split(' ', 1)[0]} {_REDACTED}"
     return obj
 
@@ -413,17 +525,30 @@ def _to_plain(obj: Any) -> Any:
 
 
 def _list_existing_credential_ids(client: Any) -> set[str]:
-    resp = client.credentials.list()
-    items = getattr(resp, "credentials", None)
-    if items is None and isinstance(resp, dict):
-        items = resp.get("credentials", [])
-    if items is None:
-        items = list(resp) if hasattr(resp, "__iter__") else []
     ids: set[str] = set()
-    for item in items:
-        cred_id = item.get("id") if isinstance(item, dict) else getattr(item, "id", None)
-        if cred_id:
-            ids.add(str(cred_id))
+    page_token: str | None = None
+    seen_tokens: set[str] = set()
+
+    while True:
+        resp = client.credentials.list(page_token=page_token) if page_token else client.credentials.list()
+        items = getattr(resp, "credentials", None)
+        if items is None and isinstance(resp, dict):
+            items = resp.get("credentials", [])
+        if items is None:
+            items = list(resp) if hasattr(resp, "__iter__") else []
+        for item in items:
+            cred_id = item.get("id") if isinstance(item, dict) else getattr(item, "id", None)
+            if cred_id:
+                ids.add(str(cred_id))
+
+        next_token = getattr(resp, "next_page_token", None)
+        if next_token is None and isinstance(resp, dict):
+            next_token = resp.get("next_page_token")
+        if not next_token or not isinstance(next_token, str) or next_token in seen_tokens:
+            break
+        seen_tokens.add(next_token)
+        page_token = next_token
+
     return ids
 
 
@@ -476,6 +601,10 @@ def cmd_dry_run(args: argparse.Namespace) -> int:
 
 
 def cmd_test(args: argparse.Namespace) -> int:
+    if args.poll_interval <= 0:
+        raise ValueError("--poll-interval must be positive.")
+    if args.timeout <= 0:
+        raise ValueError("--timeout must be positive.")
     spec = load_spec(args.config)
     _ensure_valid(spec)
     payload = build_test_interaction_payload(
@@ -520,11 +649,13 @@ def cmd_provision(args: argparse.Namespace) -> int:
 
     agent_payload = build_agent_payload(spec)
     if args.update:
-        agent_resp = client.agents.update(**agent_payload)
+        update_body = {k: v for k, v in agent_payload.items() if k != "id"}
+        updated_agent = _update_agent_rest(agent_payload["id"], update_body)
+        agent_id = updated_agent.get("id", agent_payload["id"])
     else:
         agent_resp = client.agents.create(**agent_payload)
+        agent_id = getattr(agent_resp, "id", agent_payload["id"])
 
-    agent_id = getattr(agent_resp, "id", agent_payload["id"])
     output: dict[str, Any] = {
         "agent_id": agent_id,
         "trigger_mode": spec["trigger_mode"],
@@ -533,7 +664,7 @@ def cmd_provision(args: argparse.Namespace) -> int:
         "next_run_time": None,
     }
 
-    if spec["trigger_mode"] == "cron":
+    if spec["trigger_mode"] == "cron" and (not args.update or args.create_trigger):
         trigger_payload = build_trigger_payload(spec)
         trigger_resp = client.triggers.create(**trigger_payload)
         trigger_id = getattr(trigger_resp, "id", None)
@@ -650,7 +781,14 @@ def build_parser() -> argparse.ArgumentParser:
     test_p.set_defaults(func=cmd_test)
 
     prov_p = sub.add_parser("provision", help="Create or update the managed agent (and cron trigger if applicable).")
-    prov_p.add_argument("--update", action="store_true", help="Update an existing agent instead of creating.")
+    prov_p.add_argument(
+        "--update", action="store_true", help="Update an existing agent via REST PATCH instead of creating."
+    )
+    prov_p.add_argument(
+        "--create-trigger",
+        action="store_true",
+        help="Also create a new cron trigger when used with --update.",
+    )
     prov_p.add_argument("--paused", action="store_true", help="Immediately pause the newly created cron trigger.")
     prov_p.add_argument("--skip-credential-check", action="store_true", help="Skip checking referenced credentials.")
     prov_p.set_defaults(func=cmd_provision)

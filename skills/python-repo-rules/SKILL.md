@@ -9,7 +9,7 @@ description: Use before starting, taking over, continuing any python project and
 
 - [Rules and guidelines for setting up any Python codebase or maintaining it](references/python-codebase-setup.md)
 - [Github CI action template](references/ci.yaml)
-- [UV Package Manager](references/uv.md)
+- [UV Package Manager](references/uv-package-manager.md)
 
 ## Optimizations and performance
 
