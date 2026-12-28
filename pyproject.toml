@@ -3,7 +3,6 @@ name = "agent-skills"
 version = "0.0.0"
 dependencies = [
     "codeflash>=0.20.6",
-    "graphviz>=0.21",
     "httpx>=0.29.0",
 ]
 description = "Shared agent skills for use by agents"

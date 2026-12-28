@@ -72,7 +72,7 @@ Use concrete, measurable criteria. Avoid "fast", "easy", or "intuitive".
 
 You **MUST** follow this exact structure for the output:
 
-- [PRD Template](assets/templates/PRD-FORMAT.md)
+- [PRD Template](../assets/templates/PRD-FORMAT.md)
 
 ## Example: Intelligent Search System
 

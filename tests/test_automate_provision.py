@@ -344,6 +344,241 @@ def test_test_command_polls_until_completed(tmp_path: Path, capsys: pytest.Captu
     assert out["output_text"] == "All checks green."
 
 
+def _make_urlopen_response(body: str) -> MagicMock:
+    resp = MagicMock()
+    resp.read.return_value = body.encode("utf-8")
+    resp.__enter__.return_value = resp
+    resp.__exit__.return_value = False
+    return resp
+
+
+def test_validate_spec_rejects_unsupported_model() -> None:
+    spec = _gh_actions_spec()
+    spec["agent"]["model"] = "gemini-unknown-model"
+    errors = pma.validate_spec(spec)
+    assert any("model" in err.lower() for err in errors)
+
+
+@pytest.mark.parametrize("bad_id", ["Bad_ID", "-leading-dash"])
+def test_validate_spec_rejects_invalid_agent_id_regex(bad_id: str) -> None:
+    spec = _gh_actions_spec()
+    spec["agent"]["id"] = bad_id
+    errors = pma.validate_spec(spec)
+    assert any("agent.id" in err for err in errors)
+
+
+def test_validate_spec_mcp_allowed_tools_requires_objects() -> None:
+    spec = _cron_spec()
+    spec["agent"]["tools"][1]["allowed_tools"] = ["list_issues", "get_issue"]
+    errors = pma.validate_spec(spec)
+    assert any("allowed_tools" in err for err in errors)
+
+    spec["agent"]["tools"][1]["allowed_tools"] = [{"tools": ["list_issues", "get_issue"], "mode": "auto"}]
+    assert pma.validate_spec(spec) == []
+
+
+def test_validate_spec_rejects_inline_sensitive_mcp_headers_unless_allowed() -> None:
+    spec = _cron_spec()
+    spec["agent"]["tools"][1]["headers"] = {"Authorization": "Bearer secret-tok"}
+    errors = pma.validate_spec(spec)
+    assert any("headers" in err.lower() for err in errors)
+
+    spec["allow_inline_transform"] = True
+    assert pma.validate_spec(spec) == []
+
+
+def test_extract_credential_ids_includes_mcp_tool_credential() -> None:
+    spec = _cron_spec()
+    spec["agent"]["tools"][1]["credential"] = "linear-api-token"
+    spec["trigger"]["interaction"]["tools"] = [
+        {"type": "mcp_server", "name": "jira", "url": "https://jira.example.com/mcp", "credential": "jira-oauth"}
+    ]
+    ids = pma.extract_credential_ids(spec)
+    assert ids == {"github-production", "slack-bot-token", "slack-api-token", "linear-api-token", "jira-oauth"}
+
+
+def test_redact_payload_preserves_non_secret_and_credential_refs() -> None:
+    payload = {
+        "agent_config": {"type": "antigravity", "max_total_tokens": "50000"},
+        "env": {
+            "SLACK_BOT_TOKEN": {"credential": "slack-bot-token"},
+            "RAW_SECRET_TOKEN": "raw-value",
+        },
+        "headers": {"X-Auth": "bearer lowercase-secret"},
+    }
+    redacted = pma.redact_payload(payload)
+    assert redacted["agent_config"]["max_total_tokens"] == "50000"
+    assert redacted["env"]["SLACK_BOT_TOKEN"] == {"credential": "slack-bot-token"}
+    assert redacted["env"]["RAW_SECRET_TOKEN"] == "[REDACTED]"
+    assert redacted["headers"]["X-Auth"] == "bearer [REDACTED]"
+
+
+def test_build_test_interaction_payload_preserves_agent_config_without_model() -> None:
+    spec = _gh_actions_spec()
+    del spec["agent"]["model"]
+    spec["agent"]["agent_config"] = {"type": "antigravity", "max_total_tokens": "25000"}
+
+    payload = pma.build_test_interaction_payload(spec)
+    assert payload["agent_config"] == {"type": "antigravity", "max_total_tokens": "25000"}
+
+
+def test_list_existing_credential_ids_paginates_next_page_token() -> None:
+    client = MagicMock()
+    client.credentials.list.side_effect = [
+        SimpleNamespace(credentials=[SimpleNamespace(id="cred-1")], next_page_token="page-2"),
+        SimpleNamespace(credentials=[SimpleNamespace(id="cred-2")], next_page_token=None),
+    ]
+
+    found = pma._list_existing_credential_ids(client)
+
+    assert found == {"cred-1", "cred-2"}
+    assert client.credentials.list.call_count == 2
+    client.credentials.list.assert_any_call()
+    client.credentials.list.assert_any_call(page_token="page-2")
+
+
+def test_provision_update_uses_rest_patch_and_skips_trigger_by_default(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cfg = _write_config(tmp_path, _cron_spec())
+    client = _mock_client(existing_creds=["github-production", "slack-bot-token", "slack-api-token"])
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-test-key")
+    captured_requests: list[Any] = []
+
+    def fake_urlopen(req: Any, timeout: int = 60) -> MagicMock:
+        captured_requests.append(req)
+        return _make_urlopen_response(json.dumps({"id": "pr-triage-bot"}))
+
+    with (
+        patch.object(pma, "_create_client", return_value=client),
+        patch.object(pma.urllib.request, "urlopen", side_effect=fake_urlopen),
+    ):
+        rc = pma.main(["--config", cfg, "provision", "--update"])
+
+    assert rc == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["agent_id"] == "pr-triage-bot"
+    assert out["trigger_id"] is None
+    assert len(captured_requests) == 1
+    req = captured_requests[0]
+    assert req.get_method() == "PATCH"
+    assert req.full_url.endswith("/v1beta/agents/pr-triage-bot")
+    sent_body = json.loads(req.data.decode("utf-8"))
+    assert "id" not in sent_body
+    client.agents.create.assert_not_called()
+    client.triggers.create.assert_not_called()
+
+
+def test_provision_update_with_create_trigger_creates_trigger(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cfg = _write_config(tmp_path, _cron_spec())
+    client = _mock_client(existing_creds=["github-production", "slack-bot-token", "slack-api-token"])
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-test-key")
+
+    with (
+        patch.object(pma, "_create_client", return_value=client),
+        patch.object(
+            pma.urllib.request, "urlopen", return_value=_make_urlopen_response(json.dumps({"id": "pr-triage-bot"}))
+        ),
+    ):
+        rc = pma.main(["--config", cfg, "provision", "--update", "--create-trigger"])
+
+    assert rc == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["trigger_id"] == "trig-123"
+    client.triggers.create.assert_called_once()
+
+
+def test_update_agent_rest_requires_env_credentials() -> None:
+    with pytest.raises(ValueError, match="GEMINI_API_KEY"):
+        pma._update_agent_rest("pr-triage-bot", {"description": "updated"})
+
+
+def test_test_command_returns_nonzero_on_failed_status_and_timeout(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    cfg = _write_config(tmp_path, _cron_spec())
+    client = _mock_client()
+    client.interactions.create.return_value = SimpleNamespace(
+        id="int-fail", status="failed", environment_id="env-1", output_text="boom"
+    )
+
+    with patch.object(pma, "_create_client", return_value=client):
+        rc = pma.main(["--config", cfg, "test"])
+
+    assert rc == 1
+    assert json.loads(capsys.readouterr().out)["status"] == "failed"
+
+    client.interactions.create.return_value = SimpleNamespace(
+        id="int-slow", status="in_progress", environment_id="env-1", output_text=None
+    )
+    with (
+        patch.object(pma, "_create_client", return_value=client),
+        patch.object(pma.time, "monotonic", side_effect=[0.0, 20.0]),
+    ):
+        rc = pma.main(["--config", cfg, "test", "--timeout", "10"])
+
+    assert rc == 1
+    assert "Timed out" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("flag,value", [("--poll-interval", "0"), ("--timeout", "-1")])
+def test_test_command_rejects_non_positive_timing_options(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    flag: str,
+    value: str,
+) -> None:
+    cfg = _write_config(tmp_path, _cron_spec())
+    rc = pma.main(["--config", cfg, "test", flag, value])
+    assert rc == 2
+    assert "positive" in capsys.readouterr().err.lower()
+
+
+def test_run_now_without_trigger_id_invokes_saved_agent(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    cfg = _write_config(tmp_path, _cron_spec())
+    client = _mock_client()
+    client.interactions.create.return_value = SimpleNamespace(id="int-direct", status="queued")
+
+    with patch.object(pma, "_create_client", return_value=client):
+        rc = pma.main(["--config", cfg, "run-now", "--prompt", "Check health now."])
+
+    assert rc == 0
+    assert json.loads(capsys.readouterr().out) == {"interaction_id": "int-direct", "status": "queued"}
+    client.interactions.create.assert_called_once_with(
+        agent="pr-triage-bot",
+        input="Check health now.",
+        background=True,
+    )
+    client.triggers.run.assert_not_called()
+
+
+def test_delete_requires_trigger_or_agent_flag(capsys: pytest.CaptureFixture[str]) -> None:
+    rc = pma.main(["delete"])
+    assert rc == 2
+    assert "--trigger-id" in capsys.readouterr().err
+
+
+def test_load_spec_inline_and_missing(monkeypatch: pytest.MonkeyPatch) -> None:
+    with pytest.raises(ValueError, match="INLINE_SPEC"):
+        pma.load_spec(None)
+
+    inline = _gh_actions_spec()
+    monkeypatch.setattr(pma, "INLINE_SPEC", inline)
+    loaded = pma.load_spec(None)
+    assert loaded == inline
+    assert loaded is not inline
+
+
 def test_lifecycle_commands_run_now_status_pause_resume_delete(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],

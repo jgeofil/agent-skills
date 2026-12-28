@@ -94,7 +94,7 @@ Run these steps in order:
    uv run automations/<agent-id>/provision.py --config automations/<agent-id>/automation.json dry-run
    ```
    When `gemini-api` is installed, also preview agent creation with `gemini-api agent create --body @agent.json --dry-run`. Show the user a concise summary of the redacted payloads.
-2. **Verify Credentials & Allowlist** — Run `gemini-api credentials list -o json` (or let `provision` check automatically). If any referenced credential ID is missing, print the exact safe `printf ... | gemini-api credentials create --body @-` command reading from an env var (see [api-and-cli.md](./references/api-and-cli.md)) and wait for the user to create it.
+2. **Verify Credentials & Allowlist** — Run `gemini-api credentials list -o json` (or let `provision` check automatically). If any referenced credential ID is missing, print the exact safe `jq -n --arg ... | gemini-api credentials create --body @-` command reading from an env var (see [api-and-cli.md](./references/api-and-cli.md)) and wait for the user to create it.
 3. **Optional One-Shot Test Interaction** *(Recommended)* — Before activating recurring execution, run:
    ```sh
    uv run automations/<agent-id>/provision.py --config automations/<agent-id>/automation.json test
@@ -102,7 +102,7 @@ Run these steps in order:
    Confirm `status: "completed"` and verify sources, credentials, allowlist, and output quality. Fix any issues before proceeding.
 4. **Provision (after explicit confirmation)**:
    - Provision the managed agent via `gemini-api agent create` (or `uv run ... provision`).
-   - For **cron-only**, create the trigger via `uv run automations/<agent-id>/provision.py --config automations/<agent-id>/automation.json provision` (pass `--paused` if the user wants it created paused first; add `--update` if updating an existing agent).
+   - For **cron-only**, create the trigger via `uv run automations/<agent-id>/provision.py --config automations/<agent-id>/automation.json provision` (pass `--paused` if the user wants it created paused first; `--update` updates an existing agent via REST `PATCH /v1beta/agents/{id}` and skips creating a duplicate cron trigger unless `--create-trigger` is passed).
    - For **github-actions**, note that the user must add `GEMINI_API_KEY` to repository secrets before pushing the workflow.
    - For **cloud-run**, provide or run (with confirmation) the Secret Manager + `gcloud run deploy` commands from [templates.md](./references/templates.md), then verify `/healthz`.
 5. **Live Verification & Final Report**:

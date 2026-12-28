@@ -21,7 +21,7 @@ Turn CriticMarkup-annotated Markdown into a reviewable HTML document (with
 Markup / Original / Edited views) or PDF. Also resolve markup to plain Markdown
 by accepting or rejecting edits.
 
-Syntax reference: read `references/syntax.md` when markers are unfamiliar.
+Syntax reference: read `references/critique-syntax.md` when markers are unfamiliar.
 
 ## When this skill applies
 
@@ -102,8 +102,8 @@ When helping the user:
 ## Quick smoke test
 
 ```bash
-python scripts/critic_convert.py critique-sample.md -o /tmp/critic_sample.html
+python scripts/critic_convert.py references/critique-sample.md -o /tmp/critic_sample.html
 ```
 
-(If `critique-sample.md` is missing, create a tiny fixture with one of each
+(If `references/critique-sample.md` is missing, create a tiny fixture with one of each
 marker type and convert that.)

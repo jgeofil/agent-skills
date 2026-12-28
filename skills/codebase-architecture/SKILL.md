@@ -11,7 +11,7 @@ Follow instructions in [Acquire codebase knowledge](./references/acquire-codebas
 
 ### Fast Context
 
-Dispatch the FastContext agent in [Fast Context](./references/fast-context.md) to quickly find relevant code locations in an existing codebase for cold-start orientation, broad cross-file localization, or when a direct search failed. Skip it when the exact file or symbol is already named.
+Dispatch the FastContext agent in [Fast Context](./agents/fast-context.md) to quickly find relevant code locations in an existing codebase for cold-start orientation, broad cross-file localization, or when a direct search failed. Skip it when the exact file or symbol is already named.
 
 ### Comprehensive Architecture Documentation
 

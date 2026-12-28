@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 from typing import Any
 
@@ -67,13 +69,15 @@ class Graph:
             Path to the generated file
 
         Requires:
-            pip install graphviz
+            uv add graphviz (or uv run --with graphviz ...)
             Also requires Graphviz system binary: https://graphviz.org/download/
         """
         try:
             from graphviz import Digraph
         except ImportError as exc:
-            raise ImportError("graphviz package required. Install with: pip install graphviz") from exc
+            raise ImportError(
+                "graphviz package required. Install with: uv add graphviz (or run via uv run --with graphviz ...)"
+            ) from exc
 
         dot = Digraph(comment="Dialogue Graph", format=format)
         dot.attr(rankdir="TB", splines="ortho", nodesep="0.5", ranksep="0.8")
@@ -117,7 +121,9 @@ class Graph:
             if edge_text:
                 if "[" in edge_text and "]" in edge_text:
                     # Skill check edge
-                    dot.edge(edge.source, edge.target, label=edge_text, color="darkblue", fontcolor="darkblue", style="bold")
+                    dot.edge(
+                        edge.source, edge.target, label=edge_text, color="darkblue", fontcolor="darkblue", style="bold"
+                    )
                 else:
                     dot.edge(edge.source, edge.target, label=edge_text, color="gray40", fontcolor="gray40")
             else:
@@ -128,23 +134,25 @@ class Graph:
         return output_path
 
     @staticmethod
-    def from_json(json_str: str) -> "Graph":
+    def from_json(json_str: str) -> Graph:
         """Load a Graph from JSON string."""
         data = json.loads(json_str)
         return Graph.from_dict(data)
 
     @staticmethod
-    def from_dict(data: dict) -> "Graph":
+    def from_dict(data: dict) -> Graph:
         """Load a Graph from a dictionary."""
         graph = Graph()
         for n in data.get("nodes", []):
-            graph.nodes[n["id"]] = Node(id=n["id"], text=n.get("text", ""), speaker=n.get("speaker", ""), type=n.get("type", "line"))
+            graph.add_node(
+                Node(id=n["id"], text=n.get("text", ""), speaker=n.get("speaker", ""), type=n.get("type", "line"))
+            )
         for e in data.get("edges", []):
             graph.edges.append(Edge(source=e["from"], target=e["to"], text=e.get("text", "")))
         return graph
 
     @staticmethod
-    def from_file(filepath: str) -> "Graph":
+    def from_file(filepath: str) -> Graph:
         """Load a Graph from a JSON file."""
         with open(filepath, encoding="utf-8") as f:
             return Graph.from_json(f.read())
