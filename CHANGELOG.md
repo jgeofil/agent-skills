@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-12-27
+
+### Summary
+Consolidated development, review, architecture, and Python reference skills; adapted `skills/automate/` to Gemini Managed Agents (`antigravity-preview-09-2026`); added `skills/dialogue-graph/`, `skills/codebase-architecture/`, and `skills/code-review-pr-ci/`; and removed deprecated skill directories and `team-skills/`.
+
+### Added
+- Added `skills/automate/references/api-and-cli.md`, `skills/automate/references/templates.md`, and executable PEP 723 script `skills/automate/scripts/provision_managed_agent.py` supporting offline `validate`/`dry-run`, `test`, `provision` (paginated credential checks, REST `PATCH` `--update`, `--create-trigger`, `--paused`), `run-now`, `status`, `pause`, `resume`, and `delete`.
+- Added `skills/code-review-pr-ci/` consolidating code review, PR splitting, cognitive complexity reduction, PR autopilot (`agents/pr-autopilot.md`), and a portable GitHub CLI CI failure guide (`resources/analyze-ci.md`).
+- Added `skills/codebase-architecture/` combining codebase discovery (`scripts/scan.py`), architecture blueprints, PRD, domain modeling, CriticMarkup conversion (`scripts/critic_convert.py`, `references/critique-sample.md`), templates, and `agents/fast-context.md`.
+- Added `skills/dialogue-graph/` with importable `scripts/dialogue_graph.py` (optional `graphviz` dependency documented via `uv` instead of root `pyproject.toml`).
+- Added `skills/python-repo-rules/references/` guides for `uv` (`uv-package-manager.md`), generalized pytest guidance (`testing-python.md`), parallelization, memory optimization, workload balancing, and distributed workloads.
+- Added hermetic unit tests in `tests/test_automate_provision.py`, `tests/test_codebase_scan.py`, and `tests/test_dialogue_graph.py`.
+
+### Fixed
+- Fixed Gemini Managed Agents schema validation and docs in `skills/automate/`: `mcp_server.allowed_tools` object array shape, required `injection_location` on `environment_variable` credentials with `jq`-safe creation commands, trigger `status` enum (`active`/`paused`/`error`), MCP tool credential extraction, inline sensitive header checks, `agent_config` preservation in `test`, and false-positive secret redaction.
+- Fixed Cloud Run webhook bridge template in `skills/automate/references/templates.md` to enforce a 1 MiB body limit, call `client.aio.interactions.create`, frame untrusted payloads as data, and document replay-window checks.
+- Fixed `skills/codebase-architecture/scripts/scan.py` git repo detection, glob expansion, duplicate container output, reachable performance marker checks, streaming manifest previews, word-boundary TODO matching with early cutoff, and executable permissions.
+- Fixed broken internal links across `skills/code-review-pr-ci/SKILL.md`, `skills/codebase-architecture/`, and `skills/python-repo-rules/SKILL.md`, and restored `skills/spec-first-architect/SKILL.md` `metadata.version` to `"2.1"`.
+- Restored `.localskills.json` on Orca/orchestration skills and reverted unintended EOF-only diffs on untouched skills and `skills/README.md` so `.github/workflows/publish.yml` pushes cleanly.
+
+### Changed
+- Rewrote `skills/automate/SKILL.md` for Gemini Managed Agents with interactive trigger mode selection (`cron`, `github-actions`, `cloud-run`), zero-secret Managed Credentials and egress allowlist gates, dual CLI + Python artifacts, and a verification loop.
+- Renamed `skills/spec-first-architect-v2/` to `skills/spec-first-architect/` and updated Orca skill guides (`skills/orca-cli/`, `skills/orca-computer-use/`, `skills/orca-linear/`, `skills/orca-per-workspace-env/`, `skills/orchestration/`) and `skills/gay-male-heat/references/sudowrite-plugin.md`.
+
+### Removed
+- Removed deprecated duplicate nested skill directories across `skills/` and removed `team-skills/grilling/`, `team-skills/orchestration/`, and `team-skills/research/`.
+- Removed empty `skills/python-repo-rules/references/advanced-memory-optimization.md` and unused root `graphviz` dependency from `pyproject.toml` / `uv.lock`.
+
 ## [PR-9](https://github.com/jgeofil/agent-skills/pull/9) - 2026-10-29
 
 ### Summary
