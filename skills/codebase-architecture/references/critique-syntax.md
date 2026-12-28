@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 <!-- @format -->
 
+=======
+>>>>>>> 00777bf9be221216a7a848e0c73c591c43e06ccb
 # CriticMarkup syntax
 
 Source: [criticmarkup.com](http://criticmarkup.com)
@@ -53,6 +56,7 @@ Paragraph break addition:
 
 ## Processing order (converter)
 
+<<<<<<< HEAD
 1. Deletions
 2. Additions
 3. Highlight + comment pairs
@@ -60,6 +64,15 @@ Paragraph break addition:
 5. Free comments
 6. Substitutions
 7. Markdown → HTML
+=======
+1. Deletions  
+2. Additions  
+3. Highlight + comment pairs  
+4. Standalone highlights  
+5. Free comments  
+6. Substitutions  
+7. Markdown → HTML  
+>>>>>>> 00777bf9be221216a7a848e0c73c591c43e06ccb
 
 Comments should be processed after highlight+comment pairs so attached notes stay bound to marks.
 
@@ -67,6 +80,7 @@ Comments should be processed after highlight+comment pairs so attached notes sta
 
 The default HTML wrapper includes a nav bar:
 
+<<<<<<< HEAD
 | Mode         | Shows                                         |
 | ------------ | --------------------------------------------- |
 | **Markup**   | All edits color-coded; comments as ‡ popovers |
@@ -95,3 +109,15 @@ A free-standing note: {>>Overall tone looks good.<<}
 - Keep this item
 - {--Remove this bullet--}
 - {++Add this bullet++}
+=======
+| Mode | Shows |
+|------|--------|
+| **Markup** | All edits color-coded; comments as ‡ popovers |
+| **Original** | Pre-edit text (hides insertions / comments) |
+| **Edited** | Post-edit text (hides deletions / comments) |
+
+## Accept / reject (plain Markdown)
+
+- `--accept` keeps additions and substitution *new* text; drops deletions and comments  
+- `--reject` keeps deletions’ content and substitution *old* text; drops additions and comments  
+>>>>>>> 00777bf9be221216a7a848e0c73c591c43e06ccb
